@@ -26,7 +26,7 @@ public class PedidoAdaptador {
                 pedidoDTO.getFecha(),
                 pedidoDTO.getEstado(),
                 pedidoDTO.getTotal(),
-                pedidoDTO.getCliente(),
+                ClienteAdaptador.covertirAEntidad(pedidoDTO.getCliente()),
                 pedidoDTO.getDetalles()
         );
     }
@@ -42,7 +42,7 @@ public class PedidoAdaptador {
                 pedido.getFecha(),
                 pedido.getEstado(),
                 pedido.getTotal(),
-                pedido.getCliente(),
+                ClienteAdaptador.covertirADTO(pedido.getCliente()),
                 pedido.getDetalles()
         );
         
