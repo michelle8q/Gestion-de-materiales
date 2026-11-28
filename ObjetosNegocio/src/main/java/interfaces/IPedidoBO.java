@@ -5,11 +5,12 @@
 package interfaces;
 
 import dtos.PedidoDTO;
+import excepciones.NegocioException;
 
 /**
  * Interfaz/Contrato de pedidoBo.
  * @author cinca
  */
 public interface IPedidoBO {
-    PedidoDTO guardarPedido(PedidoDTO pedido);
+    PedidoDTO guardarPedido(PedidoDTO pedido) throws NegocioException;
 }

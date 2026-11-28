@@ -5,6 +5,7 @@
 package Entidades;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -16,13 +17,17 @@ public class Pedido {
     private Date fecha;
     private String estado;
     private float total;
+    private Cliente cliente;
+    private List<DetallePedido> detalles;
 
-    public Pedido(int idPedido, String tipoEntrega, Date fecha, String estado, float total) {
+    public Pedido(int idPedido, String tipoEntrega, Date fecha, String estado, float total, Cliente cliente, List<DetallePedido> detalles) {
         this.idPedido = idPedido;
         this.tipoEntrega = tipoEntrega;
         this.fecha = fecha;
         this.estado = estado;
         this.total = total;
+        this.cliente = cliente;
+        this.detalles = detalles;
     }
 
     public int getIdPedido() {
@@ -64,6 +69,22 @@ public class Pedido {
     public void setTotal(float total) {
         this.total = total;
     }
-    
-    
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public List<DetallePedido> getDetalles() {
+        return detalles;
+    }
+
+    public void setDetalles(List<DetallePedido> detalles) {
+        this.detalles = detalles;
+    }
+
+
 }

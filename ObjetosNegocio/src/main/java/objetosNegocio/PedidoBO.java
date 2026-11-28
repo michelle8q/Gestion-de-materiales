@@ -4,8 +4,13 @@
  */
 package objetosNegocio;
 
+import Entidades.Pedido;
+import adapters.PedidoAdaptador;
 import almacen.Almacen;
+import daos.PedidoDAO;
 import dtos.PedidoDTO;
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import interfaces.IPedidoBO;
 
 /**
@@ -14,6 +19,7 @@ import interfaces.IPedidoBO;
  */
 public class PedidoBO implements IPedidoBO {
     private static PedidoBO instancia;
+    private PedidoDAO pedidoDAO = PedidoDAO.getInstance();
     
     private PedidoBO() {
         
@@ -27,8 +33,14 @@ public class PedidoBO implements IPedidoBO {
     }
        
     @Override
-    public PedidoDTO guardarPedido(PedidoDTO pedido) {
-        return Almacen.guardarPedido(pedido);
+    public PedidoDTO guardarPedido(PedidoDTO pedido) throws NegocioException {
+        try {
+            Pedido almacenado = pedidoDAO.guardarPedido(PedidoAdaptador.covertirAEntidad(pedido));
+            return PedidoAdaptador.convertirADTO(almacenado);
+            
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     }
     
 }

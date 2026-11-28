@@ -4,6 +4,7 @@
  */
 package almacen;
 
+import Entidades.Pedido;
 import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
 import dtos.DetallePaqueteDTO;
@@ -30,7 +31,7 @@ public class Almacen {
     private static List<DireccionDTO> direcciones = new ArrayList<>();
     private static List<PropuestaMaterialesDTO> propuestas = new ArrayList<>();
     private static List<CotizacionDTO> cotizaciones = new ArrayList<>();
-    private static List<PedidoDTO> pedidos = new ArrayList<>();
+    private static List<Pedido> pedidos = new ArrayList<>();
     private static List<OrdenEntregaDTO> ordenesEntrega = new ArrayList<>();
     private static List<MaterialDTO> materiales = new ArrayList<>();
     private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
@@ -190,7 +191,7 @@ public class Almacen {
         return orden;
     }
     
-    public static PedidoDTO guardarPedido(PedidoDTO pedido) {
+    public static Pedido guardarPedido(Pedido pedido) {
         if(pedido == null) {           
            return null;
         }

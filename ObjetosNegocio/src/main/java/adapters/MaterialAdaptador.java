@@ -8,6 +8,6 @@ package adapters;
  *
  * @author cinca
  */
-public class PedidoAdapter {
+public class MaterialAdaptador {
     
 }
