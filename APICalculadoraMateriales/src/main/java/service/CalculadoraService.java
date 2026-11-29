@@ -44,6 +44,10 @@ public class CalculadoraService {
 
         for (DetalleMaterialDTO detalle : solicitud.getMateriales()) {
 
+            if (detalle == null) {
+                throw new IllegalArgumentException("La lista contiene un material inválido.");
+            }
+            
             float cantidadPorUnidad = detalle.getCantidadPorUnidad();
 
             if (!Float.isFinite(cantidadPorUnidad)

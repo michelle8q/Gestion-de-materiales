@@ -147,12 +147,36 @@ public class PanelPaquete extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAgregarPaqueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarPaqueteActionPerformed
-        if (txtLongitud.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "no puede quedar null la longitud");
-            return;
+        try {
+            if (paquete == null) {
+                JOptionPane.showMessageDialog(this, "No se ha seleccionado un paquete.");
+                return;
+            }
+
+            String textoLongitud = txtLongitud.getText().trim();
+
+            if (textoLongitud.isEmpty()) {
+                JOptionPane.showMessageDialog(this,"Debes ingresar la longitud.");
+                return;
+            }
+
+            float longitud = Float.parseFloat(
+                textoLongitud.replace(',', '.')
+            );
+
+            if (!Float.isFinite(longitud) || longitud <= 0) {
+                JOptionPane.showMessageDialog(this, "La longitud debe ser mayor que cero.");
+                return;
+            }
+
+            navegador.agregarPaqueteCarrito(paquete, longitud);
+
+            JOptionPane.showMessageDialog(this, "Paquete agregado al carrito correctamente.");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa una longitud numérica válida.");
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(this, "No fue posible agregar el paquete: " + e.getMessage());
         }
-        //navegador.agregarAlCarrito();
-        navegador.agregarPaqueteCarrito(this.paquete);
     }//GEN-LAST:event_btnAgregarPaqueteActionPerformed
 
     public void setPaquete(PaqueteDTO p) {

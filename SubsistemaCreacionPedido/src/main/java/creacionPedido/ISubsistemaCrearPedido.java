@@ -29,8 +29,8 @@ public interface ISubsistemaCrearPedido {
     void iniciarVenta(ClienteDTO cliente);
     
     void agregarAlCarrito(MaterialDTO material, int cantidad);
-
-    void agregarAlCarrito(PaqueteDTO paqueteInstancia);
+    
+    void agregarAlCarrito(PaqueteDTO paqueteInstancia, float medidaSolicitada);
 
     boolean eliminarDelCarrito(DetallePropuestaDTO detalle);
     
@@ -73,5 +73,5 @@ public interface ISubsistemaCrearPedido {
     ClienteDTO registrarCliente(ClienteDTO cliente) throws CreacionPedidoException;
 
     ClienteDTO obtenerClienteActual();
-
+    
 }

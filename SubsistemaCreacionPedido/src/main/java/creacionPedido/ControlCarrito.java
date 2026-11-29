@@ -5,7 +5,9 @@
 package creacionPedido;
 
 
+import dto.MaterialRequeridoDTO;
 import dtos.ClienteDTO;
+import dtos.DetallePaqueteDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.MaterialDTO;
 import dtos.PaqueteDTO;
@@ -101,19 +103,35 @@ public class ControlCarrito {
         actualizarPropuesta();
     }
 
-    public void AgregarAlCarrito(PaqueteDTO paqueteInstancia) {
-        List<PaqueteDTO> paquetes = paqueteBO.obtenerPaquetes();
+    public void agregarMaterialesCalculados(PaqueteDTO paqueteInstancia, List<MaterialRequeridoDTO> materialesCalculados) {
+        if (paqueteInstancia == null || materialesCalculados == null || materialesCalculados.isEmpty()) {
+            throw new IllegalArgumentException("El paquete o los materiales calculados no son válidos.");
+        }
 
-        for(int i = 0; i < paquetes.size(); i++){
-            if (paquetes.get(i).getIdPaquete() == paqueteInstancia.getIdPaquete()){
-                for (int j = 0; j < paqueteInstancia.getDetalles().size(); j++) {
-                    AgregarAlCarrito(paqueteInstancia.getDetalles().get(j).getMaterial(), paqueteInstancia.getDetalles().get(j).getCantidadMaterial());
-                }
-                return; // para salir en cuanto encuentre todos los materiales
+        for (MaterialRequeridoDTO requerido : materialesCalculados) {
+            if (requerido == null || !Float.isFinite(requerido.getCantidadRequerida()) || requerido.getCantidadRequerida() <= 0) {
+                throw new IllegalArgumentException("La cantidad calculada no es válida.");
             }
+
+            MaterialDTO materialOriginal = null;
+
+            for (DetallePaqueteDTO detalle : paqueteInstancia.getDetalles()) {
+                MaterialDTO material = detalle.getMaterial();
+
+                if (material != null && material.getIdMaterial() == requerido.getIdMaterial()) {
+                    materialOriginal = material;
+                    break;
+                }
+            }
+
+            if (materialOriginal == null) {
+                throw new IllegalStateException("No se encontró el material calculado.");
+            }
+
+            int cantidad = (int) Math.ceil(requerido.getCantidadRequerida());
+            AgregarAlCarrito(materialOriginal, cantidad);
         }
     }
-
      /**
      * Recalcula el subtotal y la cantidad de productos de la propuesta activa.
      * 

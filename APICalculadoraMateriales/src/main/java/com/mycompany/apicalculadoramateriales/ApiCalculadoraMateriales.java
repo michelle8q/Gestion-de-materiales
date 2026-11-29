@@ -11,9 +11,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * @author ACER
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {
+    "com.mycompany.apicalculadoramateriales",
+    "controller",
+    "service"
+})
 public class ApiCalculadoraMateriales {
-
     public static void main(String[] args) {
         SpringApplication.run(ApiCalculadoraMateriales.class, args);
     }

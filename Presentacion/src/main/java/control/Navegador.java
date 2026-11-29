@@ -189,11 +189,12 @@ public class Navegador {
         agregarAlCarrito(m, 1);
     }
 
-    public void agregarPaqueteCarrito(PaqueteDTO p) {
-        if (p == null) {
+    public void agregarPaqueteCarrito(PaqueteDTO paquete, float longitud) {
+        if (paquete == null || longitud <= 0) {
             return;
         }
-        subsistemaCrearPedido.agregarAlCarrito(p);
+
+        subsistemaCrearPedido.agregarAlCarrito(paquete, longitud);
         refrescarCarrito();
     }
 

@@ -4,6 +4,9 @@
  */
 package creacionPedido;
 
+import calculadoraMateriales.CalculadoraMaterialesFachada;
+import calculadoraMateriales.ICalculadoraMateriales;
+import dto.MaterialRequeridoDTO;
 import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
 import dtos.DetallePropuestaDTO;
@@ -28,6 +31,8 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
    
     private GestorCotizacion gestorCotizacion;
     private GestorPedido gestorPedido;
+    
+    private final ICalculadoraMateriales calculadoraMateriales;
 
     /**
      * Crea la fachade creacion de pedidos e inicializa el
@@ -39,6 +44,8 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
         gestorCotizacion = new GestorCotizacion();
         gestorPedido = new GestorPedido();
         validadorCliente = new ValidadorCliente();
+        
+        this.calculadoraMateriales = new CalculadoraMaterialesFachada();
     }
     
     @Override
@@ -59,14 +66,20 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     }
 
     /**
-     * Pide al control del carrito agregar el material/material indicado.
+     * Pide al control del carrito agregar los materiales del paquete.
      *
      * @param paqueteInstancia paquete que esta en la instancia de cada panel
+     * @param medidaSolicitada medida del paquete solicitada por el cliente
      */
     @Override
-    public void agregarAlCarrito(PaqueteDTO paqueteInstancia) {
-        controlCarrito.AgregarAlCarrito(paqueteInstancia);
-
+    public void agregarAlCarrito(PaqueteDTO paqueteInstancia, float medidaSolicitada) {
+        
+        if (paqueteInstancia == null || medidaSolicitada <= 0 || !Float.isFinite(medidaSolicitada)) {
+            throw new IllegalArgumentException("El paquete o la medida solicitada no son válidos.");
+        }
+        
+        List<MaterialRequeridoDTO> materialesCalculados = calculadoraMateriales.calcularMateriales(paqueteInstancia, medidaSolicitada);
+        controlCarrito.agregarMaterialesCalculados(paqueteInstancia, materialesCalculados);
     }
 
     /**
@@ -205,5 +218,4 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
         return validadorCliente.obtenerClienteActual();
     }
 
-    
 }
