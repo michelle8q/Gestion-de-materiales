@@ -6,20 +6,27 @@ package calculadoraMateriales;
 
 import dto.DetallePaqueteInfraestructuraDTO;
 import dto.MaterialCalculadoInfraestructuraDTO;
-import dto.MaterialInfrastructuraDTO;
 import dto.MaterialRequeridoDTO;
 import dtos.DetallePaqueteDTO;
 import dtos.MaterialDTO;
-import java.math.BigDecimal;
 
 /**
  *
  * @author Jorge
  */
 public class AdaptadorMaterialInfraestructura {
-    public DetallePaqueteInfraestructuraDTO convertirMaterialAInfraestructura(DetallePaqueteDTO detalle) {
+    public DetallePaqueteInfraestructuraDTO convertirMaterialAInfraestructura(DetallePaqueteDTO detalle, float medidaBase) {
+        if (detalle == null || detalle.getMaterial() == null) {
+            throw new IllegalArgumentException("El detalle del paquete no es válido.");
+        }
+
+        if (medidaBase <= 0) {
+            throw new IllegalArgumentException("La medida base debe ser mayor que cero.");
+        }
+
         MaterialDTO material = detalle.getMaterial();
-        return new DetallePaqueteInfraestructuraDTO(material.getIdMaterial(), material.getNombre(), (float) detalle.getCantidadMaterial(), material.getUnidadMedida());
+        float cantidadPorUnidad = detalle.getCantidadMaterial() / medidaBase;
+        return new DetallePaqueteInfraestructuraDTO(material.getIdMaterial(), material.getNombre(), cantidadPorUnidad, material.getUnidadMedida());
     }
 
     public MaterialRequeridoDTO convertirMaterialANegocio(MaterialCalculadoInfraestructuraDTO material) {

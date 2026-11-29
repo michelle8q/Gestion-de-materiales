@@ -11,7 +11,6 @@ import dto.RespuestaCalculoPaqueteDTO;
 import dto.SolicitudCalculoPaqueteDTO;
 import dtos.DetallePaqueteDTO;
 import dtos.PaqueteDTO;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,7 +33,7 @@ public class AdaptadorPaquetesInfraestructura {
         List<DetallePaqueteInfraestructuraDTO> materiales = new ArrayList<>();
 
         for (DetallePaqueteDTO detalle : paquete.getDetalles()) {
-            materiales.add(adaptadorMaterial.convertirMaterialAInfraestructura(detalle));
+            materiales.add(adaptadorMaterial.convertirMaterialAInfraestructura(detalle, paquete.getMedida()));
         }
 
         return new SolicitudCalculoPaqueteDTO(paquete.getIdPaquete(), medidaSolicitada, paquete.getUnidadMedida(), materiales);
