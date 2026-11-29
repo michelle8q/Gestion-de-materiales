@@ -4,20 +4,22 @@
  */
 package almacen;
 
+import Entidades.Cliente;
+import Entidades.DetallePaquete;
+import Entidades.DetallePropuesta;
+import Entidades.Material;
+import Entidades.Paquete;
 import Entidades.Pedido;
+import Entidades.PropuestaMateriales;
 import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
-import dtos.DetallePaqueteDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
-import dtos.MaterialDTO;
 import dtos.OrdenEntregaDTO;
-import dtos.PaqueteDTO;
 import dtos.PedidoDTO;
 import dtos.PropuestaMaterialesDTO;
 import dtos.SolicitudReposicionDTO;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -29,11 +31,11 @@ public class Almacen {
     
     private static List<ClienteDTO> clientes = new ArrayList<>();
     private static List<DireccionDTO> direcciones = new ArrayList<>();
-    private static List<PropuestaMaterialesDTO> propuestas = new ArrayList<>();
+    private static List<PropuestaMateriales> propuestas = new ArrayList<>();
     private static List<CotizacionDTO> cotizaciones = new ArrayList<>();
     private static List<Pedido> pedidos = new ArrayList<>();
     private static List<OrdenEntregaDTO> ordenesEntrega = new ArrayList<>();
-    private static List<MaterialDTO> materiales = new ArrayList<>();
+    private static List<Material> materiales = new ArrayList<>();
     private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
     private static int siguienteIdSolicitudReposicion = 1;
     
@@ -42,10 +44,10 @@ public class Almacen {
     static {
         clientes.add(new ClienteDTO(1, "Michelle", "Castillo", "Vizcarra", "1234567890"));
         direcciones.add(new DireccionDTO(1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
-        materiales.add(new MaterialDTO(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block"));
-        materiales.add(new MaterialDTO(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
-        materiales.add(new MaterialDTO(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
-        materiales.add(new MaterialDTO(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento"));
+        materiales.add(new Material(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block"));
+        materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
+        materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
+        materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento"));
         
     }
     
@@ -96,15 +98,15 @@ public class Almacen {
     }
     
     
-    public static List<MaterialDTO> obtenerMateriales() {
+    public static List<Material> obtenerMateriales() {
         return new ArrayList<>(materiales);
     }
 
-    public static MaterialDTO buscarMaterial(String nombre){
+    public static Material buscarMaterial(String nombre){
         if(nombre == null) {
            return null;
         }
-        for(MaterialDTO material: obtenerMateriales()){
+        for(Material material: obtenerMateriales()){
             if(material.getNombre() != null && material.getNombre().toLowerCase().contains(nombre.toLowerCase())){
                 return material;
             }
@@ -112,26 +114,26 @@ public class Almacen {
         return null;
     }
 
-    public static List<PaqueteDTO> obtenerPaquetes() {
-        List<DetallePaqueteDTO> detallespaqueteDto = new ArrayList<>();
+    public static List<Paquete> obtenerPaquetes() {
+        List<DetallePaquete> detallespaquete = new ArrayList<>();
         // o sea que la barda usa 50 blocks de construccion y 10 bultos de cemento
-        detallespaqueteDto.add(new DetallePaqueteDTO(obtenerMateriales().get(0), 50));
-        detallespaqueteDto.add(new DetallePaqueteDTO(obtenerMateriales().get(2), 10));
+        detallespaquete.add(new DetallePaquete(obtenerMateriales().get(0), 50));
+        detallespaquete.add(new DetallePaquete(obtenerMateriales().get(2), 10));
         
-        List<PaqueteDTO> paquetesDto = new ArrayList<>();
-        paquetesDto.add(new PaqueteDTO(1, "Barda de block 10m", 10, "m", "Barda", detallespaqueteDto));
-        return paquetesDto;
+        List<Paquete> paquetes = new ArrayList<>();
+        paquetes.add(new Paquete(1, "Barda de block 10m", 10, "m", "Barda", detallespaquete));
+        return paquetes;
     }
     
-    public PropuestaMaterialesDTO buscarPropuestaPendiente(ClienteDTO cliente) {
+    public PropuestaMateriales buscarPropuestaPendiente(Cliente cliente) {
         if (cliente == null) {
             return null;
         }
 
         for (int i = 0; i < propuestas.size(); i++) {
-            PropuestaMaterialesDTO propuesta = propuestas.get(i);
+            PropuestaMateriales propuesta = propuestas.get(i);
 
-            if (propuesta.getCliente() != null && propuesta.getCliente().getId() == cliente.getId() && "PENDIENTE".equals(propuesta.getEstado())) {
+            if (propuesta.getCliente() != null && propuesta.getCliente().getIdCliente() == cliente.getIdCliente() && "PENDIENTE".equals(propuesta.getEstado())) {
                 return propuesta;
             }
         }
@@ -139,13 +141,13 @@ public class Almacen {
         return null;
     }
     
-    public static PropuestaMaterialesDTO obtenerPropuestaMock() {
+    public static PropuestaMateriales obtenerPropuestaMock() {
         
-        List<DetallePropuestaDTO> detallesPropuestaDto = new ArrayList<>();
+        List<DetallePropuesta> detallesPropuesta = new ArrayList<>();
         
-        detallesPropuestaDto.add(new DetallePropuestaDTO(obtenerMateriales().get(0), 50, 12f));
-        detallesPropuestaDto.add(new DetallePropuestaDTO(obtenerMateriales().get(2), 10, 50f));
-        return new PropuestaMaterialesDTO(1100f, 60, detallesPropuestaDto);
+        detallesPropuesta.add(new DetallePropuesta(obtenerMateriales().get(0), 50, 12f));
+        detallesPropuesta.add(new DetallePropuesta(obtenerMateriales().get(2), 10, 50f));
+        return new PropuestaMateriales(1100f, 60, detallesPropuesta);
     }
     
     public static List<DireccionDTO> obtenerDirecciones(int idCliente) {
@@ -170,7 +172,7 @@ public class Almacen {
         return direcciones.add(direccion);
     }
     
-    public static boolean actualizarPropuesta(PropuestaMaterialesDTO propuestaActualizada) {
+    public static boolean actualizarPropuesta(PropuestaMateriales propuestaActualizada) {
         if(propuestaActualizada == null) {
             return false;
         }

@@ -1,0 +1,65 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package daos;
+
+import Entidades.Material;
+import almacen.Almacen;
+import excepciones.PersistenciaException;
+import interfaces.IMaterialDAO;
+import java.util.List;
+
+/**
+ *
+ * @author cinca
+ */
+public class MaterialDAO implements IMaterialDAO {
+        
+    private static MaterialDAO instance;
+    
+    private MaterialDAO() {
+        
+    }
+    
+    public static MaterialDAO getInstance() {
+        if(instance == null) {
+            instance = new MaterialDAO();
+        }
+        return instance;
+    }
+
+    @Override
+    public Material consultarMaterial(String nombre) throws PersistenciaException {
+        Material materialConsultado = Almacen.buscarMaterial(nombre);
+
+        if(materialConsultado == null) {
+           throw new PersistenciaException("No se encontro el material consultado");
+        }
+        
+        return materialConsultado;       
+    }
+
+    @Override
+    public List<Material> consultarMateriales() throws PersistenciaException {
+        List<Material> materiales = Almacen.obtenerMateriales();
+
+        if(materiales == null) {
+           throw new PersistenciaException("No se encontraron los materiales");
+        }
+        
+        return materiales;
+    }
+
+    @Override
+    public void restarCantidad(Material material, int cantidad) throws PersistenciaException {
+        Material materialConsultado = consultarMaterial(material.getNombre());
+        
+        if(materialConsultado == null) {
+           throw new PersistenciaException("No se pudo realizar la operacion.");     
+        }       
+        materialConsultado.setCantidadDisponible(materialConsultado.getCantidadDisponible() - cantidad);        
+    }
+
+
+}

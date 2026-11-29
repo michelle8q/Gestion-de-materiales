@@ -23,8 +23,8 @@ public class MaterialAdaptador {
                     materialDTO.getNombre(),
                     materialDTO.getMarca(),
                     materialDTO.getPrecioUnitario(),
-                    materialDTO.getUnidadMedida(),
-                    materialDTO.getStockMinimo(),
+                    materialDTO.getUnidadMedida(),               
+                    materialDTO.getCantidadDisponible(),
                     materialDTO.getTipo()
                    
         );
@@ -41,7 +41,7 @@ public class MaterialAdaptador {
                     material.getMarca(),
                     material.getPrecioUnitario(),
                     material.getUnidadMedida(),
-                    material.getStockMinimo(),
+                    material.getCantidadDisponible(),
                     material.getTipo()                 
         );
     }
