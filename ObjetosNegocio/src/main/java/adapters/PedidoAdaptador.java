@@ -27,7 +27,7 @@ public class PedidoAdaptador {
                 pedidoDTO.getEstado(),
                 pedidoDTO.getTotal(),
                 ClienteAdaptador.covertirAEntidad(pedidoDTO.getCliente()),
-                pedidoDTO.getDetalles()
+                DetallePedidoAdaptador.listaEntidades(pedidoDTO.getDetalles())
         );
     }
     
@@ -43,7 +43,7 @@ public class PedidoAdaptador {
                 pedido.getEstado(),
                 pedido.getTotal(),
                 ClienteAdaptador.covertirADTO(pedido.getCliente()),
-                pedido.getDetalles()
+                DetallePedidoAdaptador.listaDTOS(pedido.getDetalles())
         );
         
     }
@@ -51,7 +51,7 @@ public class PedidoAdaptador {
     public static List<PedidoDTO> listaDTOS(List<Pedido> pedidos) {
         List<PedidoDTO> dtos = new ArrayList<>();
         
-        for(int i= 0; i < dtos.size(); i++) {
+        for(int i= 0; i < pedidos.size(); i++) {
             dtos.add(convertirADTO(pedidos.get(i)));
         }
         
