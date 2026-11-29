@@ -115,7 +115,7 @@ public class GestorPedido {
         return direccionBO.consultarDirecciones(idCliente);
     }
     
-    public boolean guardarDireccion(int idCliente, DireccionDTO direccion) {
+    public DireccionDTO guardarDireccion(int idCliente, DireccionDTO direccion) {
         return direccionBO.guardarDireccion(idCliente, direccion);
     }
 }

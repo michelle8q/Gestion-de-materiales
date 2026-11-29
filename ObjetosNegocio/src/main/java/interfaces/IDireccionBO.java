@@ -5,6 +5,7 @@
 package interfaces;
 
 import dtos.DireccionDTO;
+import excepciones.NegocioException;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  */
 public interface IDireccionBO {
         
-    List<DireccionDTO> consultarDirecciones(int idCliente);
+    List<DireccionDTO> consultarDirecciones(int idCliente) throws NegocioException;
     
-    boolean guardarDireccion(int idCliente, DireccionDTO direccion);
+    DireccionDTO guardarDireccion(int idCliente, DireccionDTO direccion) throws NegocioException;
 }

@@ -163,7 +163,7 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     }
 
     @Override
-    public boolean guardarDireccion(int idCliente, DireccionDTO direccion) {
+    public DireccionDTO guardarDireccion(int idCliente, DireccionDTO direccion) {
         return gestorPedido.guardarDireccion(idCliente, direccion);
     }
 
@@ -178,7 +178,8 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
      */
     @Override
     public PedidoDTO confirmarPedido() throws CreacionPedidoException {
-        return gestorPedido.confirmarPedido(gestorCotizacion.obtenerCotizacionActual());       
+        return gestorPedido.confirmarPedido(gestorCotizacion.obtenerCotizacionActual());    
+        
     }
     
     /**

@@ -7,15 +7,11 @@ package almacen;
 import Entidades.Cliente;
 import Entidades.DetallePaquete;
 import Entidades.DetallePropuesta;
+import Entidades.Direccion;
 import Entidades.Material;
 import Entidades.Paquete;
 import Entidades.Pedido;
 import Entidades.PropuestaMateriales;
-import dtos.ClienteDTO;
-import dtos.CotizacionDTO;
-import dtos.DireccionDTO;
-import dtos.OrdenEntregaDTO;
-import dtos.PedidoDTO;
 import dtos.SolicitudReposicionDTO;
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,11 +24,8 @@ import java.util.List;
 public class Almacen {
     
     private static List<Cliente> clientes = new ArrayList<>();
-    private static List<DireccionDTO> direcciones = new ArrayList<>();
-    private static List<PropuestaMateriales> propuestas = new ArrayList<>();
-    private static List<CotizacionDTO> cotizaciones = new ArrayList<>();
+    private static List<Direccion> direcciones = new ArrayList<>();
     private static List<Pedido> pedidos = new ArrayList<>();
-    private static List<OrdenEntregaDTO> ordenesEntrega = new ArrayList<>();
     private static List<Material> materiales = new ArrayList<>();
     private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
     private static int siguienteIdSolicitudReposicion = 1;
@@ -41,7 +34,7 @@ public class Almacen {
 
     static {
         clientes.add(new Cliente(1, "Michelle", "Castillo", "Vizcarra", "1234567890"));
-        direcciones.add(new DireccionDTO(1, 1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
+        direcciones.add(new Direccion(1, 1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
         materiales.add(new Material(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block"));
         materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
         materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
@@ -137,22 +130,6 @@ public class Almacen {
         return paquetes;
     }
     
-    public PropuestaMateriales buscarPropuestaPendiente(Cliente cliente) {
-        if (cliente == null) {
-            return null;
-        }
-
-        for (int i = 0; i < propuestas.size(); i++) {
-            PropuestaMateriales propuesta = propuestas.get(i);
-
-            if (propuesta.getCliente() != null && propuesta.getCliente().getIdCliente() == cliente.getIdCliente() && "PENDIENTE".equals(propuesta.getEstado())) {
-                return propuesta;
-            }
-        }
-
-        return null;
-    }
-    
     public static PropuestaMateriales obtenerPropuestaMock() {
         
         List<DetallePropuesta> detallesPropuesta = new ArrayList<>();
@@ -162,11 +139,11 @@ public class Almacen {
         return new PropuestaMateriales(1100f, 60, detallesPropuesta);
     }
     
-    public static List<DireccionDTO> obtenerDirecciones(int idCliente) {
-        List<DireccionDTO> direccionesCliente = new ArrayList<>();
+    public static List<Direccion> obtenerDirecciones(int idCliente) {
+        List<Direccion> direccionesCliente = new ArrayList<>();
         
         for(int i = 0; i< direcciones.size(); i++) {
-            DireccionDTO direccion = direcciones.get(i);           
+            Direccion direccion = direcciones.get(i);           
             if(direccion.getIdCliente() == idCliente) {
                 direccionesCliente.add(direccion);
             }
@@ -176,34 +153,15 @@ public class Almacen {
      }
     
     
-    public static boolean guardarDireccion(int idCliente, DireccionDTO direccion) {
+    public static Direccion guardarDireccion(int idCliente, Direccion direccion) {
         if (idCliente<= 0 || direccion == null) {
-            return false;
+            return null;
         }
         direccion.setIdCliente(idCliente);
-        return direcciones.add(direccion);
+        direcciones.add(direccion);
+        return direccion;
     }
     
-    public static boolean actualizarPropuesta(PropuestaMateriales propuestaActualizada) {
-        if(propuestaActualizada == null) {
-            return false;
-        }
-        
-        for(int i = 0; i < propuestas.size(); i++) {
-            if(propuestas.get(i).getIdPropuesta() == propuestaActualizada.getIdPropuesta()) {
-                propuestas.set(i, propuestaActualizada);
-                return true;
-            }
-        }
-        
-        return false;
-    }
-    
-    public static OrdenEntregaDTO crearOrdenEntrega(String tipoEntrega, Date fecha, DireccionDTO direccion, PedidoDTO pedido) {
-        OrdenEntregaDTO orden = new OrdenEntregaDTO(tipoEntrega, fecha, direccion, pedido);
-        ordenesEntrega.add(orden);
-        return orden;
-    }
     
     public static Pedido guardarPedido(Pedido pedido) {
         if(pedido == null) {           

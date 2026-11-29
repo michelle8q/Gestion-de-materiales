@@ -493,16 +493,16 @@ public class Navegador {
     }
     
     
-    public boolean registrarDireccion(String calle, String colonia, String numeroTxt, String cpTxt) {
+    public DireccionDTO registrarDireccion(String calle, String colonia, String numeroTxt, String cpTxt) {
         if(!validarTextoVacio(calle) || !validarTextoVacio(colonia) || !validarTextoVacio(numeroTxt) || !validarTextoVacio(cpTxt)) {
-            return false;
+            return null;
         }
 
         Integer numero = ControlValidaciones.cambiarAEntero(numeroTxt);
         Integer codigoP= ControlValidaciones.cambiarAEntero(cpTxt);
         
         if(numero == null || codigoP == null) {
-            return false;
+            return null;
         }
         
         DireccionDTO direccion = new DireccionDTO(calle.trim(), colonia.trim(), numero, codigoP);

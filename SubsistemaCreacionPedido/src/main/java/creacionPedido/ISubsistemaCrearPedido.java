@@ -60,7 +60,7 @@ public interface ISubsistemaCrearPedido {
 
     List<DireccionDTO> obtenerDirecciones(int idCliente);
 
-    boolean guardarDireccion(int idCliente, DireccionDTO direccion);
+    DireccionDTO guardarDireccion(int idCliente, DireccionDTO direccion);
 
     PedidoDTO confirmarPedido() throws CreacionPedidoException;
 

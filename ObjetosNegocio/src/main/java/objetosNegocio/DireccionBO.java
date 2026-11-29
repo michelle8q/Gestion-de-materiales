@@ -4,8 +4,13 @@
  */
 package objetosNegocio;
 
+import Entidades.Direccion;
+import adapters.DireccionAdaptador;
 import almacen.Almacen;
+import daos.DireccionDAO;
 import dtos.DireccionDTO;
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import interfaces.IDireccionBO;
 import java.util.List;
 
@@ -15,6 +20,7 @@ import java.util.List;
  */
 public class DireccionBO implements IDireccionBO {
     private static DireccionBO instancia;
+    private DireccionDAO direccionDAO = DireccionDAO.getInstance();
     
     private DireccionBO() {
         
@@ -28,12 +34,23 @@ public class DireccionBO implements IDireccionBO {
     }
     
     @Override
-    public List<DireccionDTO> consultarDirecciones(int idCliente) {
-        return Almacen.obtenerDirecciones(idCliente);
+    public List<DireccionDTO> consultarDirecciones(int idCliente) throws NegocioException {
+        try { 
+            return DireccionAdaptador.listaDTOS(direccionDAO.consultarDirecciones(idCliente));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     }    
 
     @Override
-    public boolean guardarDireccion(int idCliente, DireccionDTO direccion) {
-        return Almacen.guardarDireccion(idCliente, direccion);
+    public DireccionDTO guardarDireccion(int idCliente, DireccionDTO direccion) throws NegocioException {
+        try {
+            direccion.setIdCliente(idCliente);
+            Direccion direccionAlmacenada = direccionDAO.guardarDireccion(idCliente, DireccionAdaptador.convertirAEntidad(direccion));
+            return DireccionAdaptador.convertirADTO(direccionAlmacenada);
+            
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     } 
 }

@@ -168,10 +168,10 @@ public class DialogRegistroDireccion extends JDialog {
 
     // cambiar pantalla
     private void confirmar() {
-        boolean registrar = navegador.registrarDireccion(campoCalle.getText().trim(), campoColonia.getText().trim(), campoNumero.getText().trim(),
+        DireccionDTO registrar = navegador.registrarDireccion(campoCalle.getText().trim(), campoColonia.getText().trim(), campoNumero.getText().trim(),
                 campoCodigoPostal.getText().trim());
         
-        if(!registrar) {
+        if(registrar == null) {
             JOptionPane.showMessageDialog(this, "debe llenar todos los campos del registro de la direccion");
             return;
         }
