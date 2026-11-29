@@ -26,10 +26,6 @@ public class ControlInventario {
         this.paqueteBO = PaqueteBO.getInstance();
     }
     
-    public boolean validarMaterialDisponible(MaterialDTO material) {
-        return false;
-    }
-    
     public List<MaterialDTO> consultarMaterial() {
        return materialBO.consultarMateriales(); 
     }
@@ -44,5 +40,16 @@ public class ControlInventario {
 
     public List<PaqueteDTO> consultarPaquetes() {
         return paqueteBO.obtenerPaquetes();
+    }
+    
+    public boolean actualizarCantidad(MaterialDTO material, int cantidad) {
+        if(material == null || cantidad<= 0) {
+            return false;
+        }
+        
+        if(materialBO.obtenerCantidadMaterial(material) < cantidad) {
+            return false;
+        }
+        return materialBO.restarCantidad(material, cantidad);
     }
 }

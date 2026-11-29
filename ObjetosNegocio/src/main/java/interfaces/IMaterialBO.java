@@ -5,6 +5,7 @@
 package interfaces;
 
 import dtos.MaterialDTO;
+import excepciones.NegocioException;
 import java.util.List;
 
 /**
@@ -15,4 +16,5 @@ public interface IMaterialBO {
     boolean restarCantidad(MaterialDTO material, int cantidad);
     MaterialDTO consultarMaterial(String nombre);
     List<MaterialDTO> consultarMateriales();
+    int obtenerCantidadMaterial(MaterialDTO material) throws NegocioException;
 }

@@ -27,11 +27,6 @@ public class GestionInventarioFachada implements ISubsistemaInventario  {
     }
 
     @Override
-    public boolean validarMaterialDisponible(MaterialDTO material) {
-        return controlInventario.validarMaterialDisponible(material);
-    }
-
-    @Override
     public List<MaterialDTO> consultarMaterial() {
         return controlInventario.consultarMaterial();
     }
@@ -40,6 +35,12 @@ public class GestionInventarioFachada implements ISubsistemaInventario  {
     public MaterialDTO consultarMaterial(String nombre) {
         return controlInventario.consultarMaterial(nombre);
     }
+    
+    @Override
+    public boolean actualizarCantidad(MaterialDTO material, int cantidad) {
+        return controlInventario.actualizarCantidad(material, cantidad);
+    }   
+    
 
     @Override
     public boolean agregarMaterial(MaterialDTO material) {

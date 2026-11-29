@@ -16,9 +16,10 @@ import java.util.List;
  */
 public interface ISubsistemaInventario {
 
-    boolean validarMaterialDisponible(MaterialDTO material);
     List<MaterialDTO> consultarMaterial();
     MaterialDTO consultarMaterial(String nombre);
+    boolean actualizarCantidad(MaterialDTO material, int cantidad);
+    
     boolean agregarMaterial(MaterialDTO material);
     List<PaqueteDTO> consultarPaquetes();
     List<DetalleReposicionDTO> consultarTodosLosMateriales();

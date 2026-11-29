@@ -69,5 +69,14 @@ public class MaterialBO implements IMaterialBO {
             throw new NegocioException(e.getMessage());
         }
     }
+
+    @Override
+    public int obtenerCantidadMaterial(MaterialDTO material) throws NegocioException {
+        try {
+            return materialDAO.consultarMaterial(material.getNombre()).getCantidadDisponible();
+        } catch (PersistenciaException e){
+            throw new NegocioException(e.getMessage());
+        }
+    }
     
 }
