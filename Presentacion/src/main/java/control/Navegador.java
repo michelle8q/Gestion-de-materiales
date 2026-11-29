@@ -318,18 +318,44 @@ public class Navegador {
     }
     
     public DetallePropuestaDTO validarDisponibilidad() {
- 
-        if (propuestaActual == null) {
+        List<DetallePropuestaDTO> detalles = subsistemaCrearPedido.getDetallesCarrito();
+
+        if (detalles == null || detalles.isEmpty()) {
             return null;
         }
 
-        List<DetallePropuestaDTO> detalles = propuestaActual.getDetalles();
+        List<MaterialDTO> inventario = subsistemaInventario.consultarMaterial();
 
-        for (int i = 0; i < detalles.size(); i++) {
-            DetallePropuestaDTO detalle = detalles.get(i);
-            MaterialDTO material = detalle.getMaterial();
+        if (inventario == null || inventario.isEmpty()) {
+            return detalles.get(0);
+        }
 
-            if (material == null || detalle.getCantidad() > material.getCantidadDisponible()) {
+        for (DetallePropuestaDTO detalle : detalles) {
+
+            if (detalle == null || detalle.getMaterial() == null) {
+                return detalle;
+            }
+
+            MaterialDTO materialCarrito = detalle.getMaterial();
+            MaterialDTO materialInventario = null;
+
+            for (MaterialDTO material : inventario) {
+                if (material != null && material.getIdMaterial() == materialCarrito.getIdMaterial()) {
+                    
+                    materialInventario = material;
+                    break;
+                }
+            }
+
+            if (materialInventario == null) {
+                return detalle;
+            }
+
+            materialCarrito.setCantidadDisponible(
+                materialInventario.getCantidadDisponible()
+            );
+
+            if (detalle.getCantidad() > materialInventario.getCantidadDisponible()) {
                 return detalle;
             }
         }
