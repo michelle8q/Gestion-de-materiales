@@ -4,6 +4,12 @@
  */
 package objetosNegocio;
 
+import Entidades.Cliente;
+import adapters.ClienteAdaptador;
+import daos.ClienteDAO;
+import dtos.ClienteDTO;
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import interfaces.IClienteBO;
 
 /**
@@ -11,7 +17,8 @@ import interfaces.IClienteBO;
  * @author cinca
  */
 public class ClienteBO implements IClienteBO {
-        private static ClienteBO instancia;
+    private static ClienteBO instancia;
+    private ClienteDAO clienteDAO = ClienteDAO.getInstance();
     
     private ClienteBO() {
         
@@ -22,6 +29,25 @@ public class ClienteBO implements IClienteBO {
             instancia = new ClienteBO();
         }
         return instancia;
+    }
+
+    @Override
+    public ClienteDTO consultarCliente(String telefono) throws NegocioException {
+        try { 
+            return ClienteAdaptador.convertirADTO(clienteDAO.consultarCliente(telefono));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }    }
+
+    @Override
+    public ClienteDTO guardarCliente(ClienteDTO cliente) throws PersistenciaException {
+        try {
+            Cliente almacenado = clienteDAO.guardarCliente(ClienteAdaptador.convertirAEntidad(cliente));
+            return ClienteAdaptador.convertirADTO(almacenado);
+            
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }    
     }
     
 }

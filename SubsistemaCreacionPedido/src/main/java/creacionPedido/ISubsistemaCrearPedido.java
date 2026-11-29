@@ -4,6 +4,7 @@
  */
 package creacionPedido;
 
+import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
@@ -12,7 +13,6 @@ import dtos.PedidoDTO;
 import dtos.PaqueteDTO;
 import dtos.PropuestaMaterialesDTO;
 import excepciones.CreacionPedidoException;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -23,17 +23,11 @@ import java.util.List;
  */
 public interface ISubsistemaCrearPedido { 
 
-    /**
-     *
-     * @param propuesta
-     */
+
     void iniciarCarrito(PropuestaMaterialesDTO propuesta);
 
-    /**
-     *
-     * @param material
-     * @param cantidad
-     */
+    void iniciarVenta(ClienteDTO cliente);
+    
     void agregarAlCarrito(MaterialDTO material, int cantidad);
 
     void agregarAlCarrito(PaqueteDTO paqueteInstancia);
@@ -73,4 +67,11 @@ public interface ISubsistemaCrearPedido {
     CotizacionDTO generarCotizacion();
     
     CotizacionDTO obtenerCotizacionActual();
+
+    ClienteDTO consultarCliente(String telefono) throws CreacionPedidoException;
+    
+    ClienteDTO registrarCliente(ClienteDTO cliente) throws CreacionPedidoException;
+
+    ClienteDTO obtenerClienteActual();
+
 }

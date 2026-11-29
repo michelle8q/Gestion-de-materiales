@@ -5,6 +5,7 @@
 package creacionPedido;
 
 
+import dtos.ClienteDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.MaterialDTO;
 import dtos.PaqueteDTO;
@@ -40,6 +41,11 @@ public class ControlCarrito {
      */
     public void iniciarCarrito(PropuestaMaterialesDTO propuesta) {
         propuestaActual = propuesta;
+    }
+    
+    public void iniciarVenta(ClienteDTO cliente) {
+       PropuestaMaterialesDTO propuestaActual = new PropuestaMaterialesDTO(0, cliente, "PENDIENTE", 0f, 0, new ArrayList<>());
+       iniciarCarrito(propuestaActual);
     }
     
     public PropuestaMaterialesDTO obtenerPropuestaActual() {

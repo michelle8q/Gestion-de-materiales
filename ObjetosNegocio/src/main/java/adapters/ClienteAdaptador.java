@@ -13,7 +13,7 @@ import dtos.ClienteDTO;
  */
 public class ClienteAdaptador {
     
-    public static Cliente covertirAEntidad(ClienteDTO clienteDTO) {
+    public static Cliente convertirAEntidad(ClienteDTO clienteDTO) {
         if (clienteDTO == null) {
             return null;
         }
@@ -27,7 +27,7 @@ public class ClienteAdaptador {
         );
     }
     
-        public static ClienteDTO covertirADTO(Cliente cliente) {
+        public static ClienteDTO convertirADTO(Cliente cliente) {
         if (cliente == null) {
             return null;
         }
@@ -40,5 +40,5 @@ public class ClienteAdaptador {
                 cliente.getTelefono()
         );
     }
-    
+
 }

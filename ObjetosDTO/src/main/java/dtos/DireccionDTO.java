@@ -9,6 +9,7 @@ package dtos;
  * @author cinca
  */
 public class DireccionDTO {
+    private int idDireccion;
     private int idCliente;
     private String calle;
     private String colonia;
@@ -23,7 +24,8 @@ public class DireccionDTO {
     }
     
 
-    public DireccionDTO(int idCliente, String calle, String colonia, int numero, int cp) {
+    public DireccionDTO(int idDireccion, int idCliente, String calle, String colonia, int numero, int cp) {
+        this.idDireccion = idDireccion;
         this.idCliente = idCliente;
         this.calle = calle;
         this.colonia = colonia;
@@ -69,6 +71,14 @@ public class DireccionDTO {
 
     public void setIdCliente(int idCliente) {
         this.idCliente = idCliente;
+    }
+
+    public int getIdDireccion() {
+        return idDireccion;
+    }
+
+    public void setIdDireccion(int idDireccion) {
+        this.idDireccion = idDireccion;
     }
     
     

@@ -4,6 +4,7 @@
  */
 package creacionPedido;
 
+import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
@@ -23,6 +24,7 @@ import java.util.List;
  */
 public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     private ControlCarrito controlCarrito;
+    private ValidadorCliente validadorCliente;
    
     private GestorCotizacion gestorCotizacion;
     private GestorPedido gestorPedido;
@@ -36,6 +38,13 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
   
         gestorCotizacion = new GestorCotizacion();
         gestorPedido = new GestorPedido();
+        validadorCliente = new ValidadorCliente();
+    }
+    
+    @Override
+    public void iniciarVenta(ClienteDTO cliente) {
+        validadorCliente.establecerClienteActual(cliente);
+        controlCarrito.iniciarVenta(cliente);     
     }
    
     /**
@@ -180,5 +189,21 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     public CotizacionDTO obtenerCotizacionActual() {
         return gestorCotizacion.obtenerCotizacionActual();
     }
+
+    @Override
+    public ClienteDTO consultarCliente(String telefono) throws CreacionPedidoException {
+        return validadorCliente.consultarCliente(telefono);
+    }
+
+    @Override
+    public ClienteDTO registrarCliente(ClienteDTO cliente) throws CreacionPedidoException {
+        return validadorCliente.registrarCliente(cliente);
+    }
+
+    @Override
+    public ClienteDTO obtenerClienteActual() {
+        return validadorCliente.obtenerClienteActual();
+    }
+
     
 }

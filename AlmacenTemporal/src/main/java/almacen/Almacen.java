@@ -27,7 +27,7 @@ import java.util.List;
  */
 public class Almacen {
     
-    private static List<ClienteDTO> clientes = new ArrayList<>();
+    private static List<Cliente> clientes = new ArrayList<>();
     private static List<DireccionDTO> direcciones = new ArrayList<>();
     private static List<PropuestaMateriales> propuestas = new ArrayList<>();
     private static List<CotizacionDTO> cotizaciones = new ArrayList<>();
@@ -40,8 +40,8 @@ public class Almacen {
     private static int siguienteIdPropuesta = 1;
 
     static {
-        clientes.add(new ClienteDTO(1, "Michelle", "Castillo", "Vizcarra", "1234567890"));
-        direcciones.add(new DireccionDTO(1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
+        clientes.add(new Cliente(1, "Michelle", "Castillo", "Vizcarra", "1234567890"));
+        direcciones.add(new DireccionDTO(1, 1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
         materiales.add(new Material(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block"));
         materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
         materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
@@ -49,7 +49,7 @@ public class Almacen {
         
     }
     
-    public static ClienteDTO obtenerCliente() {
+    public static Cliente obtenerCliente() {
         if (clientes.isEmpty()) {
             return null;
         }
@@ -57,31 +57,32 @@ public class Almacen {
         return clientes.get(0);
     }
 
-    public static boolean GuardarCliente(ClienteDTO cliente) {
+    public static Cliente GuardarCliente(Cliente cliente) {
         if (cliente == null) {
-            return false;
+            return null;
         }
 
-        if (cliente.getId() <= 0) {
+        if (cliente.getIdCliente() <= 0) {
             int siguienteId = 1;
 
             for (int i = 0; i < clientes.size(); i++) {
-                if (clientes.get(i).getId() >= siguienteId) {
-                    siguienteId = clientes.get(i).getId() + 1;
+                if (clientes.get(i).getIdCliente() >= siguienteId) {
+                    siguienteId = clientes.get(i).getIdCliente() + 1;
                 }
             }
 
-            cliente.setId(siguienteId);
+            cliente.setIdCliente(siguienteId);
         }
         
-        return clientes.add(cliente);
+        clientes.add(cliente);
+        return cliente;
     }
 
-    public static List<ClienteDTO> obtenerClientes() {
+    public static List<Cliente> obtenerClientes() {
         return clientes;
     }
 
-    public static ClienteDTO buscarCliente(String telefono) {
+    public static Cliente buscarCliente(String telefono) {
         if (telefono == null) {
             return null;
         }

@@ -34,9 +34,7 @@ public class Navegador {
     PanelProducto panelProducto;
     PanelPaquete panelPaquete;
     PanelGestionReposicion panelGestionReposicion;
-    private Almacen almacen;
     private JPanel contenedorCarrito;
-    private ClienteDTO clienteActual;
     private PropuestaMaterialesDTO propuestaActual;
     private String tipoEntrega;
     private DireccionDTO direccionActual;
@@ -51,9 +49,6 @@ public class Navegador {
     }
 
     public void iniciarSistema() {
-        if(almacen == null) {
-            almacen = new Almacen();
-        }
         if (framePrincipal == null) {
             framePrincipal = new FramePrincipal(this);
         }
@@ -101,12 +96,9 @@ public class Navegador {
     }
     
     public void mostrarOrdenEntrega() {
-        if (almacen == null) {
-            almacen = new Almacen();
-        }
 
         ordenEntrega = new ordenEntrega(this);
-        ordenEntrega.cargarDatos(clienteActual, direccionActual, "Pendiente de confirmacion", propuestaActual != null ? propuestaActual.getDetalles() : null, tipoEntrega);
+        ordenEntrega.cargarDatos(subsistemaCrearPedido.obtenerClienteActual(), direccionActual, "Pendiente de confirmacion", propuestaActual != null ? propuestaActual.getDetalles() : null, tipoEntrega);
 
         cambiarPanel(ordenEntrega);
     }
@@ -379,14 +371,14 @@ public class Navegador {
             return null;
         }
 
-        return Almacen.buscarCliente(telefono.trim());
+        return subsistemaCrearPedido.consultarCliente(telefono);
     }
     
     public boolean validarSoloTexto(String texto) {
         return ControlValidaciones.validarSoloTexto(texto);
     }
     
-    public boolean agregarCliente(ClienteDTO cliente) {
+    public Boolean agregarCliente(ClienteDTO cliente) {
         if (cliente == null) {
             return false;
         }
@@ -403,7 +395,8 @@ public class Navegador {
             return false;
         }
 
-        return Almacen.GuardarCliente(cliente);
+        ClienteDTO clienteAlmacenado = subsistemaCrearPedido.registrarCliente(cliente);
+        return clienteAlmacenado != null;
     }
     
     public void seleccionarCliente(String telefono) {
@@ -450,26 +443,24 @@ public class Navegador {
     }
     
     public boolean iniciarVenta(String telefono) {
-        clienteActual = almacen.buscarCliente(telefono);
+        ClienteDTO clienteActual = subsistemaCrearPedido.consultarCliente(telefono);
        
         if (clienteActual == null) {
             propuestaActual = null;
             return false;
         }
         
-        propuestaActual = new PropuestaMaterialesDTO(0f, 0, new ArrayList<>());
-        
-        System.out.println("Propuesta encontrada: " + propuestaActual);
-        subsistemaCrearPedido.iniciarCarrito(propuestaActual);
+        subsistemaCrearPedido.iniciarVenta(clienteActual);
         refrescarCarrito();
         return propuestaActual != null;        
     }
     
     public List<DireccionDTO> obtenerDirecciones() {
-        if(clienteActual == null) {
+        ClienteDTO cliente = subsistemaCrearPedido.obtenerClienteActual();
+        if(cliente == null) {
             return new ArrayList<>();
         }
-        return subsistemaCrearPedido.obtenerDirecciones(clienteActual.getId());
+        return subsistemaCrearPedido.obtenerDirecciones(cliente.getId());
     }
     
     public void seleccionarDireccion(DireccionDTO direccion) {
@@ -490,7 +481,7 @@ public class Navegador {
         }
         
         DireccionDTO direccion = new DireccionDTO(calle.trim(), colonia.trim(), numero, codigoP);
-        return subsistemaCrearPedido.guardarDireccion(clienteActual.getId(), direccion);
+        return subsistemaCrearPedido.guardarDireccion(subsistemaCrearPedido.obtenerClienteActual().getId(), direccion);
     }
     
     public void mostrarPanelGestionReposicion() {
