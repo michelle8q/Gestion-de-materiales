@@ -8,7 +8,6 @@ import dto.DetallePaqueteInfraestructuraDTO;
 import dto.MaterialCalculadoInfraestructuraDTO;
 import dto.MaterialRequeridoDTO;
 import dtos.DetallePaqueteDTO;
-import dtos.MaterialDTO;
 
 /**
  *
@@ -16,17 +15,9 @@ import dtos.MaterialDTO;
  */
 public class AdaptadorMaterialInfraestructura {
     public DetallePaqueteInfraestructuraDTO convertirMaterialAInfraestructura(DetallePaqueteDTO detalle, float medidaBase) {
-        if (detalle == null || detalle.getMaterial() == null) {
-            throw new IllegalArgumentException("El detalle del paquete no es válido.");
-        }
-
-        if (medidaBase <= 0) {
-            throw new IllegalArgumentException("La medida base debe ser mayor que cero.");
-        }
-
-        MaterialDTO material = detalle.getMaterial();
         float cantidadPorUnidad = detalle.getCantidadMaterial() / medidaBase;
-        return new DetallePaqueteInfraestructuraDTO(material.getIdMaterial(), material.getNombre(), cantidadPorUnidad, material.getUnidadMedida());
+        
+        return new DetallePaqueteInfraestructuraDTO(detalle.getMaterial().getIdMaterial(), detalle.getMaterial().getNombre(), cantidadPorUnidad, detalle.getMaterial().getUnidadMedida());
     }
 
     public MaterialRequeridoDTO convertirMaterialANegocio(MaterialCalculadoInfraestructuraDTO material) {

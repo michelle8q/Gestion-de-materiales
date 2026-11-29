@@ -19,33 +19,12 @@ import java.util.List;
  * @author Jorge
  */
 public class AdaptadorPaquetesInfraestructura {
-    private final AdaptadorMaterialInfraestructura adaptadorMaterial;
 
     public AdaptadorPaquetesInfraestructura() {
-        adaptadorMaterial = new AdaptadorMaterialInfraestructura();
+
     }
 
-    public SolicitudCalculoPaqueteDTO convertirSolicitudAInfraestructura(PaqueteDTO paquete, float medidaSolicitada) {
-        if (paquete == null || paquete.getDetalles() == null) {
-            throw new IllegalArgumentException("El paquete no es válido.");
-        }
-
-        List<DetallePaqueteInfraestructuraDTO> materiales = new ArrayList<>();
-
-        for (DetallePaqueteDTO detalle : paquete.getDetalles()) {
-            materiales.add(adaptadorMaterial.convertirMaterialAInfraestructura(detalle, paquete.getMedida()));
-        }
-
+    public SolicitudCalculoPaqueteDTO convertirSolicitudAInfraestructura(PaqueteDTO paquete, float medidaSolicitada, List<DetallePaqueteInfraestructuraDTO> materiales) {
         return new SolicitudCalculoPaqueteDTO(paquete.getIdPaquete(), medidaSolicitada, paquete.getUnidadMedida(), materiales);
-    }
-
-    public List<MaterialRequeridoDTO> convertirRespuestaANegocio(RespuestaCalculoPaqueteDTO respuesta) {
-        List<MaterialRequeridoDTO> materiales = new ArrayList<>();
-
-        for (MaterialCalculadoInfraestructuraDTO material : respuesta.getMaterialesCalculados()) {
-            materiales.add(adaptadorMaterial.convertirMaterialANegocio(material));
-        }
-
-        return materiales;
     }
 }
