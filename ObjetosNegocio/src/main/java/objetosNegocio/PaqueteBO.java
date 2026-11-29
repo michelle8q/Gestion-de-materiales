@@ -4,8 +4,12 @@
  */
 package objetosNegocio;
 
+import adapters.PaqueteAdaptador;
 import almacen.Almacen;
+import daos.PaqueteDAO;
 import dtos.PaqueteDTO;
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import interfaces.IPaqueteBO;
 import java.util.List;
 
@@ -16,6 +20,7 @@ import java.util.List;
 public class PaqueteBO implements IPaqueteBO {
     
     private static PaqueteBO instancia;
+    private PaqueteDAO paqueteDAO = PaqueteDAO.getInstance();
     
     private PaqueteBO() {
         
@@ -30,7 +35,11 @@ public class PaqueteBO implements IPaqueteBO {
     
     @Override
     public List<PaqueteDTO> obtenerPaquetes() {
-        return Almacen.obtenerPaquetes();
+        try { 
+            return PaqueteAdaptador.listaDTOS(paqueteDAO.obtenerPaquetes());
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     }
     
 }

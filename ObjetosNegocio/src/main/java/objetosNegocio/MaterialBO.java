@@ -4,8 +4,11 @@
  */
 package objetosNegocio;
 
-import almacen.Almacen;
+import adapters.MaterialAdaptador;
+import daos.MaterialDAO;
 import dtos.MaterialDTO;
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import interfaces.IMaterialBO;
 import java.util.List;
 
@@ -16,6 +19,7 @@ import java.util.List;
 public class MaterialBO implements IMaterialBO {
     
     private static MaterialBO instancia;
+    private MaterialDAO materialDAO = MaterialDAO.getInstance();
     
     private MaterialBO() {
         
@@ -29,8 +33,13 @@ public class MaterialBO implements IMaterialBO {
     }
     
     @Override
-    public boolean validarMaterialDisponible(MaterialDTO material) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public boolean restarCantidad(MaterialDTO material, int cantidad) {
+        try { 
+            materialDAO.restarCantidad(MaterialAdaptador.convertirAEntidad(material), cantidad);
+            return true;
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }    
     }
     
      /**
@@ -40,7 +49,11 @@ public class MaterialBO implements IMaterialBO {
      */
     @Override
     public MaterialDTO consultarMaterial(String nombre) {
-        return Almacen.buscarMaterial(nombre);
+        try { 
+            return MaterialAdaptador.convertirADTO(materialDAO.consultarMaterial(nombre));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     }
 
     /**
@@ -50,7 +63,11 @@ public class MaterialBO implements IMaterialBO {
      */
     @Override
     public List<MaterialDTO> consultarMateriales() {
-        return Almacen.obtenerMateriales();
+        try { 
+            return MaterialAdaptador.listaDTOS(materialDAO.consultarMateriales());
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
     }
     
 }

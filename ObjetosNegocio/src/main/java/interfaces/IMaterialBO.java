@@ -12,7 +12,7 @@ import java.util.List;
  * @author cinca
  */
 public interface IMaterialBO {
-    boolean validarMaterialDisponible(MaterialDTO material);
+    boolean restarCantidad(MaterialDTO material, int cantidad);
     MaterialDTO consultarMaterial(String nombre);
     List<MaterialDTO> consultarMateriales();
 }

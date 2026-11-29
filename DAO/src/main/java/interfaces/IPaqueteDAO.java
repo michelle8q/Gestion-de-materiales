@@ -4,13 +4,13 @@
  */
 package interfaces;
 
-import dtos.PropuestaMaterialesDTO;
+import Entidades.Paquete;
+import java.util.List;
 
 /**
- * Interfaz/Contrato de PropuestaMaterialesBO.
+ *
  * @author cinca
  */
-public interface IPropuestaMaterialesBO {
-    
-    boolean actualizarPropuesta(PropuestaMaterialesDTO propuesta);
+public interface IPaqueteDAO {
+    List<Paquete> obtenerPaquetes();
 }

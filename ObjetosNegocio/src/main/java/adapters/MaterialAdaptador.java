@@ -6,6 +6,8 @@ package adapters;
 
 import Entidades.Material;
 import dtos.MaterialDTO;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -44,5 +46,15 @@ public class MaterialAdaptador {
                     material.getCantidadDisponible(),
                     material.getTipo()                 
         );
+    }
+    
+    public static List<MaterialDTO> listaDTOS(List<Material> materiales) {
+        List<MaterialDTO> dtos = new ArrayList<>();
+        
+        for(int i= 0; i < materiales.size(); i++) {
+            dtos.add(convertirADTO(materiales.get(i)));
+        }
+        
+        return dtos;
     }
 }

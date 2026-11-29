@@ -55,8 +55,8 @@ public class MaterialDAO implements IMaterialDAO {
     public void restarCantidad(Material material, int cantidad) throws PersistenciaException {
         Material materialConsultado = consultarMaterial(material.getNombre());
         
-        if(materialConsultado == null) {
-           throw new PersistenciaException("No se pudo realizar la operacion.");     
+        if(cantidad <= 0 || cantidad > materialConsultado.getCantidadDisponible()) {
+           throw new PersistenciaException("No se puede hacer la operacion porque hay existencias suficientes.");     
         }       
         materialConsultado.setCantidadDisponible(materialConsultado.getCantidadDisponible() - cantidad);        
     }
