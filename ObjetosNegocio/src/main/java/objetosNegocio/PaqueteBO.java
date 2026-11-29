@@ -5,7 +5,6 @@
 package objetosNegocio;
 
 import adapters.PaqueteAdaptador;
-import almacen.Almacen;
 import daos.PaqueteDAO;
 import dtos.PaqueteDTO;
 import excepciones.NegocioException;

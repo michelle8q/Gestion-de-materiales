@@ -16,7 +16,6 @@ import gestionInventario.GestionInventarioFachada;
 import gestionInventario.ISubsistemaInventario;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 
 public class Navegador {
     FramePrincipal framePrincipal;

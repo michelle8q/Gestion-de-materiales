@@ -13,11 +13,9 @@ import Entidades.Pedido;
 import Entidades.PropuestaMateriales;
 import dtos.ClienteDTO;
 import dtos.CotizacionDTO;
-import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
-import dtos.PropuestaMaterialesDTO;
 import dtos.SolicitudReposicionDTO;
 import java.util.ArrayList;
 import java.util.Date;
@@ -108,6 +106,19 @@ public class Almacen {
         }
         for(Material material: obtenerMateriales()){
             if(material.getNombre() != null && material.getNombre().toLowerCase().contains(nombre.toLowerCase())){
+                return material;
+            }
+        }
+        return null;
+    }
+        
+    
+    public static Material buscarMaterialPorId(int id){
+        if(id < 0) {
+           return null;
+        }
+        for(Material material: obtenerMateriales()){
+            if(material.getIdMaterial() == id){
                 return material;
             }
         }
