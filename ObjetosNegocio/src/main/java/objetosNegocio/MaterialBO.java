@@ -4,6 +4,7 @@
  */
 package objetosNegocio;
 
+import Entidades.Material;
 import adapters.MaterialAdaptador;
 import daos.MaterialDAO;
 import dtos.MaterialDTO;
@@ -78,5 +79,17 @@ public class MaterialBO implements IMaterialBO {
             throw new NegocioException(e.getMessage());
         }
     }
+
+    @Override
+    public boolean validarMaterialDisponible(MaterialDTO material, int cantidad) throws NegocioException {
+        try {
+            Material materialEncontrado = materialDAO.consultarMaterial(material.getNombre());
+            return materialEncontrado.getCantidadDisponible()>= cantidad;
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
+    }
+    
+    
     
 }

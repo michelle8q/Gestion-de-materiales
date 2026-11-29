@@ -52,4 +52,8 @@ public class ControlInventario {
         }
         return materialBO.restarCantidad(material, cantidad);
     }
+    
+    public boolean validarMaterialDisponible(MaterialDTO material, int cantidad) {
+        return materialBO.validarMaterialDisponible(material, cantidad);
+    }
 }

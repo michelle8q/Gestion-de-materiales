@@ -125,7 +125,7 @@ public class DialogTelefono extends JDialog {
                 JOptionPane.showMessageDialog(this, "El campo no puede quedar vacio");
             } else if (!navegador.validarTelefono(telefono)) {
                 JOptionPane.showMessageDialog(this, "El telefono debe ser un numero de 10 digitos");
-            } else if (!navegador.clienteExiste(telefono)) {
+            } else if (navegador.clienteExiste(telefono) == null) {
                 JOptionPane.showMessageDialog(this, "El numero proporcionado no existe");
             } else {
                 navegador.seleccionarCliente(telefono);

@@ -60,7 +60,7 @@ public class DialogPedidoConfirmado extends JDialog {
         gbc.insets = new Insets(0, 20, 30, 20);
         add(lblTotal, gbc);
 
-        Button btnVerOrdenes = new Button("Ver órdenes de entrega");
+        Button btnVerOrdenes = new Button("Regresar al menu");
         btnVerOrdenes.setPreferredSize(new Dimension(230, 40));
 
         gbc.gridy = 4;
@@ -69,7 +69,7 @@ public class DialogPedidoConfirmado extends JDialog {
 
         btnVerOrdenes.addActionListener(e -> {
             dispose();
-            // Aquí se conectara con el Navegador para mostrar las órdenes de entrega.
+           navegador.mostrarPanelMenuPrincipal();
         });
 
         setResizable(false);

@@ -19,6 +19,7 @@ public interface ISubsistemaInventario {
     List<MaterialDTO> consultarMaterial();
     MaterialDTO consultarMaterial(String nombre);
     boolean actualizarCantidad(MaterialDTO material, int cantidad);
+    boolean validarMaterialDisponible(MaterialDTO material, int cantidad);
     
     boolean agregarMaterial(MaterialDTO material);
     List<PaqueteDTO> consultarPaquetes();

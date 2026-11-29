@@ -70,4 +70,9 @@ public class GestionInventarioFachada implements ISubsistemaInventario  {
     public SolicitudReposicionDTO generarSolicitudReposicion() {
         return controlReposicion.generarSolicitudReposicion(controlReposicion.consultarTodosLosMateriales());
     }
+
+    @Override
+    public boolean validarMaterialDisponible(MaterialDTO material, int cantidad) {
+        return controlInventario.validarMaterialDisponible(material, cantidad);
+    }
 }

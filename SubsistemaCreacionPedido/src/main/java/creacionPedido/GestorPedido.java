@@ -8,9 +8,12 @@ import dtos.CotizacionDTO;
 import dtos.DetallePedidoDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
+import dtos.MaterialDTO;
 import dtos.PedidoDTO;
 import dtos.PropuestaMaterialesDTO;
 import excepciones.CreacionPedidoException;
+import gestionInventario.GestionInventarioFachada;
+import gestionInventario.ISubsistemaInventario;
 import interfaces.IDireccionBO;
 import interfaces.IPedidoBO;
 import java.util.ArrayList;
@@ -28,10 +31,12 @@ public class GestorPedido {
     private IPedidoBO pedidoBO;
     private IDireccionBO direccionBO;
     private DireccionDTO direccionActual;
+    private ISubsistemaInventario inventario;
     
     public GestorPedido() {
         this.pedidoBO = PedidoBO.getInstance();
         this.direccionBO = DireccionBO.getInstance();
+        this.inventario= new GestionInventarioFachada();
     }
     
     public PedidoDTO confirmarPedido(CotizacionDTO cotizacion) throws CreacionPedidoException {
@@ -41,13 +46,28 @@ public class GestorPedido {
         
         PropuestaMaterialesDTO propuesta = cotizacion.getPropuesta();
         
+        validarDatosConfirmacionPedido(propuesta, cotizacion.getTipoEntrega(), direccionActual, cotizacion);
         List<DetallePedidoDTO> detalles = new ArrayList<>();
         
-        // creacion del pedido
+
         for (int i = 0; i < propuesta.getDetalles().size(); i++) {
             DetallePropuestaDTO detalle = propuesta.getDetalles().get(i);
-           
-            detalles.add(new DetallePedidoDTO(detalle.getMaterial(), detalle.getCantidad(), 
+            MaterialDTO materialEncontrado = inventario.consultarMaterial(detalle.getMaterial().getNombre());
+            
+            if(!inventario.validarMaterialDisponible(materialEncontrado, detalle.getCantidad())) {
+                throw new CreacionPedidoException("No hay existencias del material" + detalle.getMaterial().getNombre());
+            }
+        }
+
+        for(int i= 0; i< propuesta.getDetalles().size(); i++) {
+            DetallePropuestaDTO detalle = propuesta.getDetalles().get(i);
+            MaterialDTO materialEncontrado = inventario.consultarMaterial(detalle.getMaterial().getNombre());
+
+            if(!inventario.actualizarCantidad(materialEncontrado, detalle.getCantidad())) {
+                throw new CreacionPedidoException("No fue posible actualizar el inventario del material" + detalle.getMaterial().getNombre());
+            }
+                  
+        detalles.add(new DetallePedidoDTO(detalle.getMaterial(), detalle.getCantidad(), 
                 detalle.getPrecioUnitario(), detalle.getCantidad() * detalle.getPrecioUnitario()));
         }
         
@@ -78,7 +98,7 @@ public class GestorPedido {
         }
         
         if("DOMICILIO".equals(tipoEntrega) && direccion == null) {          
-            throw new CreacionPedidoException("No hay una propuesta pendiente para confirmar");
+            throw new CreacionPedidoException("Se debe seleccionar una direccion para la entrega a domicilio.");
         }   
         
     }

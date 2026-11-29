@@ -283,7 +283,7 @@ public class ordenEntrega extends javax.swing.JPanel {
     }//GEN-LAST:event_btnEditarDireccionActionPerformed
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
-        navegador.mostrarVerificarDisponibilidad();
+        navegador.mostrarCotizacionSuministro();
     }//GEN-LAST:event_btnRegresarActionPerformed
 
     private void btnConfirarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirarActionPerformed

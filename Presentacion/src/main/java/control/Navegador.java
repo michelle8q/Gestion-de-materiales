@@ -8,7 +8,6 @@ import utilerias.*;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import almacen.Almacen;
 import creacionPedido.CrearPedidoFachada;
 import creacionPedido.ISubsistemaCrearPedido;
 import excepciones.CreacionPedidoException;
@@ -35,9 +34,6 @@ public class Navegador {
     PanelPaquete panelPaquete;
     PanelGestionReposicion panelGestionReposicion;
     private JPanel contenedorCarrito;
-    private PropuestaMaterialesDTO propuestaActual;
-    private String tipoEntrega;
-    private DireccionDTO direccionActual;
     
     private final ISubsistemaInventario subsistemaInventario = new GestionInventarioFachada();
     private final ISubsistemaCrearPedido subsistemaCrearPedido = new CrearPedidoFachada();
@@ -96,9 +92,11 @@ public class Navegador {
     }
     
     public void mostrarOrdenEntrega() {
+        CotizacionDTO cotizacion = subsistemaCrearPedido.obtenerCotizacionActual();
 
         ordenEntrega = new ordenEntrega(this);
-        ordenEntrega.cargarDatos(subsistemaCrearPedido.obtenerClienteActual(), direccionActual, "Pendiente de confirmacion", propuestaActual != null ? propuestaActual.getDetalles() : null, tipoEntrega);
+        ordenEntrega.cargarDatos(subsistemaCrearPedido.obtenerClienteActual(), subsistemaCrearPedido.obtenerDireccionSeleccionada(), "Pendiente de confirmacion", subsistemaCrearPedido != null ? cotizacion.getPropuesta().getDetalles() : null, 
+                subsistemaCrearPedido.obtenerTipoEntrega());
 
         cambiarPanel(ordenEntrega);
     }
@@ -389,8 +387,8 @@ public class Navegador {
         return ControlValidaciones.validarTelefono(telefono);
     }
 
-    public boolean clienteExiste(String telefono) {
-        return Almacen.buscarCliente(telefono) != null;
+    public ClienteDTO clienteExiste(String telefono) {
+        return subsistemaCrearPedido.consultarCliente(telefono);
     }
 
     public ClienteDTO buscarClientePorTelefono(String telefono) {
@@ -418,8 +416,9 @@ public class Navegador {
             return false;
         }
         
-        if(!validarTelefono(cliente.getTelefono()) || clienteExiste(cliente.getTelefono())) {
+        if(!validarTelefono(cliente.getTelefono()) || clienteExiste(cliente.getTelefono()) != null) {
             return false;
+            
         }
 
         ClienteDTO clienteAlmacenado = subsistemaCrearPedido.registrarCliente(cliente);
@@ -442,12 +441,12 @@ public class Navegador {
     }
     
     public CotizacionDTO actualizarConfirmacionMaterial(int fila, boolean aceptado) {        
-        if(propuestaActual == null || fila<0 || fila >= propuestaActual.getDetalles().size()) {
+        if(subsistemaCrearPedido.getDetallesCarrito() == null || fila<0 || fila >= subsistemaCrearPedido.getDetallesCarrito().size()) {
             return null;
         }
         if(!aceptado) {
-            DetallePropuestaDTO detalle = propuestaActual.getDetalles().get(fila);
-            eliminarDelCarrito(detalle);        
+            DetallePropuestaDTO detalle = subsistemaCrearPedido.getDetallesCarrito().get(fila);
+            subsistemaCrearPedido.eliminarDelCarrito(detalle);        
         }
         
         return subsistemaCrearPedido.generarCotizacion();
@@ -473,13 +472,12 @@ public class Navegador {
         ClienteDTO clienteActual = subsistemaCrearPedido.consultarCliente(telefono);
        
         if (clienteActual == null) {
-            propuestaActual = null;
             return false;
         }
         
         subsistemaCrearPedido.iniciarVenta(clienteActual);
-        refrescarCarrito();
-        return propuestaActual != null;        
+        refrescarCarrito();   
+        return true;
     }
     
     public List<DireccionDTO> obtenerDirecciones() {
