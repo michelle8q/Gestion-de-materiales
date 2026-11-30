@@ -13,7 +13,6 @@ import dtos.PedidoDTO;
 import dtos.PropuestaMaterialesDTO;
 import excepciones.CreacionPedidoException;
 import gestionInventario.GestionInventarioFachada;
-import gestionInventario.ISubsistemaInventario;
 import interfaces.IDireccionBO;
 import interfaces.IPedidoBO;
 import java.util.ArrayList;
@@ -21,6 +20,7 @@ import java.util.Date;
 import java.util.List;
 import objetosNegocio.DireccionBO;
 import objetosNegocio.PedidoBO;
+import gestionInventario.ISubsistemaGestionInventario;
 
 /**
  *
@@ -31,7 +31,7 @@ public class GestorPedido {
     private IPedidoBO pedidoBO;
     private IDireccionBO direccionBO;
     private DireccionDTO direccionActual;
-    private ISubsistemaInventario inventario;
+    private ISubsistemaGestionInventario inventario;
     
     public GestorPedido() {
         this.pedidoBO = PedidoBO.getInstance();

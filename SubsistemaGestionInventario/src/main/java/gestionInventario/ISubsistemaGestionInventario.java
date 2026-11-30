@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author cinca
  */
-public interface ISubsistemaInventario {
+public interface ISubsistemaGestionInventario {
 
     List<MaterialDTO> consultarMaterial();
     MaterialDTO consultarMaterial(String nombre);

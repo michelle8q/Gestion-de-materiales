@@ -12,9 +12,9 @@ import creacionPedido.CrearPedidoFachada;
 import creacionPedido.ISubsistemaCrearPedido;
 import excepciones.CreacionPedidoException;
 import gestionInventario.GestionInventarioFachada;
-import gestionInventario.ISubsistemaInventario;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import gestionInventario.ISubsistemaGestionInventario;
 
 public class Navegador {
     FramePrincipal framePrincipal;
@@ -35,7 +35,7 @@ public class Navegador {
     PanelGestionReposicion panelGestionReposicion;
     private JPanel contenedorCarrito;
     
-    private final ISubsistemaInventario subsistemaInventario = new GestionInventarioFachada();
+    private final ISubsistemaGestionInventario subsistemaInventario = new GestionInventarioFachada();
     private final ISubsistemaCrearPedido subsistemaCrearPedido = new CrearPedidoFachada();
     
     public void cambiarPanel(JPanel panel) {

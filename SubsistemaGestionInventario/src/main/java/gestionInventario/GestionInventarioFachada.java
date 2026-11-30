@@ -16,7 +16,7 @@ import objetosNegocio.ReposicionBO;
  *
  * @author cinca
  */
-public class GestionInventarioFachada implements ISubsistemaInventario  {
+public class GestionInventarioFachada implements ISubsistemaGestionInventario  {
     private ControlInventario controlInventario;
     private final ControlReposicion controlReposicion;
     

@@ -19,10 +19,10 @@ import objetosNegocio.ReposicionBO;
  * @author Jorge
  */
 public class ControlReposicion {
-    private final ISubsistemaInventario subsistemaInventario;
+    private final ISubsistemaGestionInventario subsistemaInventario;
     private final IReposicionBO reposicionBO;
 
-    public ControlReposicion(ISubsistemaInventario subsistemaInventario, IReposicionBO reposicionBO) {
+    public ControlReposicion(ISubsistemaGestionInventario subsistemaInventario, IReposicionBO reposicionBO) {
         this.subsistemaInventario = subsistemaInventario;
         this.reposicionBO = reposicionBO;
     }
