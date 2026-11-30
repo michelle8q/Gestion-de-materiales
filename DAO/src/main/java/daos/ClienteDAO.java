@@ -33,11 +33,6 @@ public class ClienteDAO implements IClienteDAO {
     @Override
     public Cliente consultarCliente(String telefono) throws PersistenciaException {
         Cliente clienteActual = Almacen.buscarCliente(telefono);    
-        
-        if(clienteActual == null) {
-           throw new PersistenciaException("No se encontro el cliente.");
-        }
-        
         return clienteActual;
     }
 
