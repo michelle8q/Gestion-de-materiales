@@ -461,6 +461,7 @@ public class Navegador {
             }
             refrescarCarrito();
             mostrarDialogoPedidoConfirmado(pedido);
+            mostrarPanelMenuPrincipal();
             
         } catch (CreacionPedidoException e) {
             JOptionPane.showMessageDialog(framePrincipal, e.getMessage());

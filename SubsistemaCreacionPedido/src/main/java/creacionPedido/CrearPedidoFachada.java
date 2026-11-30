@@ -178,7 +178,9 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
      */
     @Override
     public PedidoDTO confirmarPedido() throws CreacionPedidoException {
-        return gestorPedido.confirmarPedido(gestorCotizacion.obtenerCotizacionActual());    
+        PedidoDTO pedido = gestorPedido.confirmarPedido(gestorCotizacion.obtenerCotizacionActual());
+        controlCarrito.finalizarPropuestaConfirmada();
+        return pedido;
         
     }
     
