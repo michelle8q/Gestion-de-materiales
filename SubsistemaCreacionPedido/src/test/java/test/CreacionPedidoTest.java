@@ -148,7 +148,9 @@ public class CreacionPedidoTest {
     
     @Test
     public void pedidoAlmacenadoCantidadMayorAExistenciaTest() {
-        propuestaActual.getDetalles().get(0).setCantidad(501);
+        int cantidadAntes = new GestionInventarioFachada().consultarMaterial("Block de construccion").getCantidadDisponible();
+        
+        propuestaActual.getDetalles().get(0).setCantidad(cantidadAntes + 1);
         DireccionDTO direccion = new DireccionDTO(1, 1,"Mar amarillo", "Prados del Tepeyac", 123, 54678);
         gestorPedido.seleccionarDireccion(direccion);
 
@@ -156,6 +158,6 @@ public class CreacionPedidoTest {
             gestorPedido.confirmarPedido(gestor.generarCotizacion(propuestaActual, "DOMICILIO"));
         });
         
-        assertEquals(498, new GestionInventarioFachada().consultarMaterial("Block de construccion").getCantidadDisponible());
+        assertEquals(cantidadAntes, new GestionInventarioFachada().consultarMaterial("Block de construccion").getCantidadDisponible());
     }
 }
