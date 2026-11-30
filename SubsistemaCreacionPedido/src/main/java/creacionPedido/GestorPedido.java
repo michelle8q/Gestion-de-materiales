@@ -52,7 +52,7 @@ public class GestorPedido {
 
         for (int i = 0; i < propuesta.getDetalles().size(); i++) {
             DetallePropuestaDTO detalle = propuesta.getDetalles().get(i);
-            MaterialDTO materialEncontrado = inventario.consultarMaterial(detalle.getMaterial().getNombre());
+            MaterialDTO materialEncontrado = detalle.getMaterial();
             
             if(!inventario.validarMaterialDisponible(materialEncontrado, detalle.getCantidad())) {
                 throw new CreacionPedidoException("No hay existencias del material" + detalle.getMaterial().getNombre());
@@ -61,7 +61,7 @@ public class GestorPedido {
 
         for(int i= 0; i< propuesta.getDetalles().size(); i++) {
             DetallePropuestaDTO detalle = propuesta.getDetalles().get(i);
-            MaterialDTO materialEncontrado = inventario.consultarMaterial(detalle.getMaterial().getNombre());
+            MaterialDTO materialEncontrado = detalle.getMaterial();
 
             if(!inventario.actualizarCantidad(materialEncontrado, detalle.getCantidad())) {
                 throw new CreacionPedidoException("No fue posible actualizar el inventario del material" + detalle.getMaterial().getNombre());

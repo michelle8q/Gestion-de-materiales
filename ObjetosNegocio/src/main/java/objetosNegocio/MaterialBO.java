@@ -74,7 +74,7 @@ public class MaterialBO implements IMaterialBO {
     @Override
     public int obtenerCantidadMaterial(MaterialDTO material) throws NegocioException {
         try {
-            return materialDAO.consultarMaterial(material.getNombre()).getCantidadDisponible();
+            return materialDAO.consultarMaterialPorId(material.getIdMaterial()).getCantidadDisponible();
         } catch (PersistenciaException e){
             throw new NegocioException(e.getMessage());
         }
@@ -83,7 +83,7 @@ public class MaterialBO implements IMaterialBO {
     @Override
     public boolean validarMaterialDisponible(MaterialDTO material, int cantidad) throws NegocioException {
         try {
-            Material materialEncontrado = materialDAO.consultarMaterial(material.getNombre());
+            Material materialEncontrado = materialDAO.consultarMaterialPorId(material.getIdMaterial());
             return materialEncontrado.getCantidadDisponible()>= cantidad;
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
