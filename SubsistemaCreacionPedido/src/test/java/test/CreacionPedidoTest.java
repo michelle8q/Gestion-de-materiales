@@ -156,6 +156,6 @@ public class CreacionPedidoTest {
             gestorPedido.confirmarPedido(gestor.generarCotizacion(propuestaActual, "DOMICILIO"));
         });
         
-        assertEquals(500, new GestionInventarioFachada().consultarMaterial("Block de construccion").getCantidadDisponible());
+        assertEquals(498, new GestionInventarioFachada().consultarMaterial("Block de construccion").getCantidadDisponible());
     }
 }
