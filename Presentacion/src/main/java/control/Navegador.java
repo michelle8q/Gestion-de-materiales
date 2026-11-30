@@ -101,9 +101,8 @@ public class Navegador {
     }
     
     public void mostrarDialogoPedidoConfirmado(PedidoDTO pedido) {
-        if(pedidoConfirmado == null) {
-            pedidoConfirmado = new DialogPedidoConfirmado(framePrincipal, this, pedido);
-        }   
+        pedidoConfirmado = new DialogPedidoConfirmado(framePrincipal, this, pedido);
+        
         pedidoConfirmado.setVisible(true);    
     }
     
