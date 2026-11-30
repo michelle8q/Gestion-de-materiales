@@ -83,10 +83,9 @@ public class Navegador {
         dialogTelefono.setVisible(true);
     }
 
-    public DireccionDTO mostrarFormularioDireccion() {
-        if(dialogRegistroDireccion == null){
-            dialogRegistroDireccion = new DialogRegistroDireccion(framePrincipal, this);
-        }
+    public DireccionDTO mostrarFormularioDireccion() {     
+        dialogRegistroDireccion = new DialogRegistroDireccion(framePrincipal, this);
+        
         dialogRegistroDireccion.setVisible(true);
         return subsistemaCrearPedido.obtenerDireccionSeleccionada();
     }

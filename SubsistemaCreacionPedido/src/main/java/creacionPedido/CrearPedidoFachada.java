@@ -51,6 +51,7 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     @Override
     public void iniciarVenta(ClienteDTO cliente) {
         validadorCliente.establecerClienteActual(cliente);
+        gestorPedido.seleccionarDireccion(null);
         controlCarrito.iniciarVenta(cliente);     
     }
    
