@@ -7,6 +7,8 @@ package utilerias;
 import control.Navegador;
 import dtos.MaterialDTO;
 
+import javax.swing.*;
+
 /**
  *
  * Panel que contiene los detalles del producto antes de agregar al carrito.
@@ -34,9 +36,14 @@ public class PanelProducto extends javax.swing.JPanel {
         pnlImg.add(lblImg, java.awt.BorderLayout.CENTER);
 
         btnAgregar.addActionListener(e -> {
-            if (material != null) {
-                navegador.agregarCarrito(material);
+            if (material == null) {
+                JOptionPane.showMessageDialog(this, "El material es nulo, seleccione uno valido");
             }
+            if(!navegador.agregarCarrito(material)){
+                JOptionPane.showMessageDialog(this, "Error al agregar el material: " + material.getNombre());
+            }
+
+
         });
     }
 

@@ -62,8 +62,8 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
      * @param cantidad cantidad que se agregara.
      */
     @Override
-    public void agregarAlCarrito(MaterialDTO material, int cantidad) {
-        controlCarrito.AgregarAlCarrito(material, cantidad);
+    public boolean agregarAlCarrito(MaterialDTO material, int cantidad) {
+        return controlCarrito.AgregarAlCarrito(material, cantidad);
     }
 
     /**
@@ -134,8 +134,8 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     }
 
     @Override
-    public void cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
-        controlCarrito.cambiarCantidad(detalle, cantidadCambiar, cantidadOriginal);
+    public boolean cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
+        return controlCarrito.cambiarCantidad(detalle, cantidadCambiar, cantidadOriginal);
     }
 
     @Override
@@ -221,5 +221,4 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     public ClienteDTO obtenerClienteActual() {
         return validadorCliente.obtenerClienteActual();
     }
-
 }

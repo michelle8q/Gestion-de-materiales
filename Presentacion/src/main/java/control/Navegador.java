@@ -178,11 +178,13 @@ public class Navegador {
         destino.repaint();
     }
 
-    public void agregarCarrito(MaterialDTO m) {
+    public boolean agregarCarrito(MaterialDTO m) {
         if (m == null) {
-            return;
+            return false;
         }
-        agregarAlCarrito(m, 1);
+        boolean resultado = agregarAlCarrito(m, 1);
+        refrescarCarrito();
+        return resultado;
     }
 
     public void agregarPaqueteCarrito(PaqueteDTO paquete, float longitud) {
@@ -194,9 +196,11 @@ public class Navegador {
         refrescarCarrito();
     }
 
-    public void cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
-        subsistemaCrearPedido.cambiarCantidad(detalle, cantidadCambiar, cantidadOriginal);
+    public boolean cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
+        boolean estado = subsistemaCrearPedido.cambiarCantidad(detalle, cantidadCambiar, cantidadOriginal);
         refrescarCarrito();
+
+        return estado;
    }
 
 
@@ -291,14 +295,13 @@ public class Navegador {
     }
     
     
-    public void agregarAlCarrito(MaterialDTO material, int cantidad) {
+    public boolean agregarAlCarrito(MaterialDTO material, int cantidad) {
         if (material == null || cantidad <= 0) {
-            return;
+            return false;
         }
-        
-        subsistemaCrearPedido.agregarAlCarrito(material, cantidad);
-        refrescarCarrito();
 
+        refrescarCarrito();
+        return subsistemaCrearPedido.agregarAlCarrito(material, cantidad);
     }
     
     public void eliminarDelCarrito(DetallePropuestaDTO detalle) {

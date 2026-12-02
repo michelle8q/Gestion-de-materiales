@@ -8,6 +8,8 @@ import control.Navegador;
 import dtos.DetallePropuestaDTO;
 import dtos.MaterialDTO;
 
+import javax.swing.*;
+
 /**
  * Panel que muestra los detalles del producto dentro del carrito. El usuario
  * puede aumentar o disminuir la cantidad del producto.
@@ -195,7 +197,9 @@ public class PanelCarrito extends javax.swing.JPanel {
     }//GEN-LAST:event_txtCantidadActionPerformed
 
     private void btnAgregarMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarMasActionPerformed
-        navegador.cambiarCantidad(detalle, +1, this.getCantidad());
+        if(!navegador.cambiarCantidad(detalle, +1, this.getCantidad())){
+            JOptionPane.showMessageDialog(this, "Error al agregar el material: " + material.getNombre());
+        }
     }//GEN-LAST:event_btnAgregarMasActionPerformed
 
     private void btnRestarProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestarProductoActionPerformed

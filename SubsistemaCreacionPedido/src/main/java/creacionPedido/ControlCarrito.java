@@ -13,6 +13,7 @@ import dtos.MaterialDTO;
 import dtos.PaqueteDTO;
 import dtos.PropuestaMaterialesDTO;
 import excepciones.CreacionPedidoException;
+import excepciones.NegocioException;
 import interfaces.IMaterialBO;
 import interfaces.IPaqueteBO;
 import java.util.ArrayList;
@@ -77,13 +78,13 @@ public class ControlCarrito {
      * @param material material de la lista de materiales.
      * @param cantidad cantidad de unidades del material que se añadiran.
      */
-    public void AgregarAlCarrito(MaterialDTO material, int cantidad) {
+    public boolean AgregarAlCarrito(MaterialDTO material, int cantidad) {
         if (material == null || cantidad <= 0) {
-            return;
+            return false;
         }
         
         if (propuestaActual == null) {
-            return;
+            return false ;
         }
 
         List<DetallePropuestaDTO> detalles = propuestaActual.getDetalles();
@@ -92,15 +93,19 @@ public class ControlCarrito {
             DetallePropuestaDTO detalle = detalles.get(i);
 
             if (detalle.getMaterial().getIdMaterial() == material.getIdMaterial()) {
+                if(detalle.getCantidad() > MaterialBO.getInstance().obtenerCantidadMaterial(detalle.getMaterial()) - 1){
+                    return false;
+                }
                 detalle.setCantidad(detalle.getCantidad() + cantidad);
                 recalcularPropuesta();
                 actualizarPropuesta();
-                return;
+                return true;
             }
         }
 
         detalles.add(new DetallePropuestaDTO(material, cantidad, material.getPrecioUnitario()));  
         actualizarPropuesta();
+        return true;
     }
 
     public void agregarMaterialesCalculados(PaqueteDTO paqueteInstancia, List<MaterialRequeridoDTO> materialesCalculados) {
@@ -310,26 +315,31 @@ public class ControlCarrito {
         return propuestaActual.getSubtotal();
     }
     
-    public void cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
+    public boolean cambiarCantidad(DetallePropuestaDTO detalle, int cantidadCambiar, int cantidadOriginal) {
 
         if (propuestaActual == null || detalle == null) {
-            return;
+            return false;
         }
 
         if (!propuestaActual.getDetalles().contains(detalle)) {
-            return;
+            return false;
         }
 
         int nueva = cantidadOriginal + cantidadCambiar;
 
         if (nueva <= 0) {
             eliminarDelCarrito(detalle);
-            return;
+            return true;
+        }
+
+        if(nueva > MaterialBO.getInstance().obtenerCantidadMaterial(detalle.getMaterial())){
+            return false;
         }
 
         detalle.setCantidad(nueva);
         recalcularPropuesta();
         actualizarPropuesta();
+        return true;
    }
     
     private void actualizarPropuesta() {
