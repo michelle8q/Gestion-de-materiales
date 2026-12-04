@@ -6,6 +6,9 @@ package creacionPedido;
 
 import dtos.CotizacionDTO;
 import dtos.PropuestaMaterialesDTO;
+import estrategiaEntrega.EntregaDomicilio;
+import estrategiaEntrega.EntregaTienda;
+import estrategiaEntrega.EstrategiaEntrega;
 import excepciones.CreacionPedidoException;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -24,6 +27,7 @@ public class GestorCotizacion {
     private Date fechaEntrega;
     private Date fechaLimite;
     private CotizacionDTO cotizacionActual;
+    private EstrategiaEntrega estrategiaEntrega = new EstrategiaEntrega(null);
     
     /**
      * Metodo encargado de establecer el tipo de entrega seleccionado por el 
@@ -46,7 +50,10 @@ public class GestorCotizacion {
      * envio.
      * 
      * @param propuestaActual la propuesta actual cargada con los productos seleccionados.
-     * @param tipoEntrega tipo de entrega seleccionada (a domicilio o a recoger en tienda)
+     * @param tipoEntrega selecciona la estrategia segun el tipo de entrega seleccionada 
+     * (a domicilio o a recoger en tienda) que despues el gestor
+     * sabe que forma de suministro usar y calcular las fechas y costos de envio que 
+     * corresponden.
      * @return la nueva cotizacion generada.
      */
     public CotizacionDTO generarCotizacion(PropuestaMaterialesDTO propuestaActual, String tipoEntrega) throws CreacionPedidoException {
@@ -57,10 +64,12 @@ public class GestorCotizacion {
         if (tipoEntrega == null || !"DOMICILIO".equals(tipoEntrega) && !"TIENDA".equals(tipoEntrega)) {
             throw new CreacionPedidoException("No hay un tipo de entrega valido.");
         }
+        
+        elegirEstrategiaEntrega(tipoEntrega);
 
         float subtotal = calcularSubtotal(propuestaActual);
         float impuesto = calcularImpuesto(subtotal);
-        float costoEnvio = calcularCostoEnvio(tipoEntrega);
+        float costoEnvio = calcularCostoEnvio(estrategiaEntrega);
                 
         if (fechaEntrega == null) {
             throw new CreacionPedidoException("La fecha de entrega no pudo ser calculada correctamente.");
@@ -109,26 +118,44 @@ public class GestorCotizacion {
         return subtotal * 0.16f;
     }
     
+    
+    /**
+     * Metodo encargado de elegir la estrategia segun el tipo de envio llamando
+     * a las estrategias concretas.
+     */
+    private void elegirEstrategiaEntrega (String tipoEntrega) {
+        if("DOMICILIO".equals(tipoEntrega)) {
+            estrategiaEntrega.setEstrategiaEntrega(new EntregaDomicilio());
+        }
+        if("TIENDA".equals(tipoEntrega)) {
+          estrategiaEntrega.setEstrategiaEntrega(new EntregaTienda());
+        }
+    }
+    
     /**
      * Metodo encargado de calcular el costo de envio a partir de la seleccion
-     * de tipo de entrega del usuario. Por lo tanto, se definen las fechas al inicio
-     * como null para despues de una modificacion actualizar las fechas.
+     * de tipo de entrega del usuario. Por lo tanto, se definen las fecha limite
+     * como null para despues de una modificacion actualizar las fechas segun el 
+     * tipo de entrega.
+     * fechaEntrega apunta al metodo de calcularFechaEstimadaEntrega para los dos
+     * tipos de entrega.
      * 
+     * Se utiliza la clase contexto de EstrategiaEntrega para delegar la estrategia
+     * seleccionada para definir el calculo del costo de envio y la fecha limite
+     * de recoger.
+     * 
+     * @param estrategiaEntrega que contiene la entrega seleccionada
      * @return el costo de envio segun la opcion seleccionada.
      */
-    private float calcularCostoEnvio(String tipoEntrega) {
-        float costoEnvio;
-        fechaEntrega = null;
+    private float calcularCostoEnvio(EstrategiaEntrega estrategiaEntrega) {
+        fechaEntrega = calcularFechaEstimadaEntrega();
         fechaLimite = null;
         
-        if("DOMICILIO".equals(tipoEntrega)) {
-            fechaEntrega = calcularFechaEstimadaEntrega();
-            fechaLimite = null;
-            return costoEnvio = 100f;
+        if(estrategiaEntrega.fechaLimite()) {
+           fechaLimite = calcularFechaLimiteRecoger();
         }
-        fechaEntrega = calcularFechaEstimadaEntrega();
-        fechaLimite = calcularFechaLimiteRecoger();
-        return costoEnvio = 0f;
+        
+        return estrategiaEntrega.calcularCostoEnvio();
     }
     
     /**

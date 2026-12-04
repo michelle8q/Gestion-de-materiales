@@ -191,7 +191,7 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
      * control carrito y el tipo de entrega desde el gestor de cotizacion.
      * 
      * @return la cotizacion generada con los materiales cargados desde la propuesta
-     * y el tipo de entrega seleccionado.
+     * y el tipo de entrega seleccionado.'
      */
     @Override
     public CotizacionDTO generarCotizacion() {
@@ -221,4 +221,5 @@ public class CrearPedidoFachada implements ISubsistemaCrearPedido {
     public ClienteDTO obtenerClienteActual() {
         return validadorCliente.obtenerClienteActual();
     }
+
 }
