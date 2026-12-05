@@ -4,6 +4,8 @@
  */
 package pantallasProgramarEntrega;
 
+import control.NavegadorProgramacionEntrega;
+
 /**
  *
  * @author cinca
@@ -13,7 +15,7 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
     /**
      * Creates new form BC_PedidosConfirmados
      */
-    public BC_PedidosConfirmados() {
+    public BC_PedidosConfirmados(NavegadorProgramacionEntrega navegador) {
         initComponents();
     }
 
@@ -31,7 +33,7 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
         jTextField1 = new javax.swing.JTextField();
         btnBuscar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblPedidos = new javax.swing.JTable();
         btnVolverMenu = new javax.swing.JButton();
         btnProgramarEntrega = new javax.swing.JButton();
 
@@ -57,8 +59,9 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTable1.setForeground(new java.awt.Color(0, 0, 0));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblPedidos.setBackground(new java.awt.Color(255, 255, 255));
+        tblPedidos.setForeground(new java.awt.Color(0, 0, 0));
+        tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -70,7 +73,8 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
                 "Folio", "Cliente", "Telefono", "Vehiculo", "Materiales", "Peso total", "Estado"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        tblPedidos.setRowHeight(45);
+        jScrollPane1.setViewportView(tblPedidos);
 
         btnVolverMenu.setBackground(new java.awt.Color(255, 255, 255));
         btnVolverMenu.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -134,7 +138,7 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tblPedidos;
     // End of variables declaration//GEN-END:variables
 }

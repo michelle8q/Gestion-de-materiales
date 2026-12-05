@@ -2,6 +2,7 @@ package Paneles;
 
 import control.Navegador;
 import Componentes.Button;
+import control.NavegadorProgramacionEntrega;
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,9 +11,11 @@ import java.awt.event.ActionListener;
 
 public class PanelMenuPrincipal extends JPanel {
     private final Navegador navegador;
+    private final NavegadorProgramacionEntrega navegadorProgramacion;
 
     public PanelMenuPrincipal(Navegador navegador){
         this.navegador = navegador;
+        this.navegadorProgramacion = new NavegadorProgramacionEntrega(navegador);
 
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -26,10 +29,14 @@ public class PanelMenuPrincipal extends JPanel {
         Button botonReposicion = new Button("Gestionar Reposición");
         botonReposicion.setPreferredSize(new Dimension(200, 45));
         
+        Button botonProgramacionEntrega = new Button("Programar entrega");
+        botonReposicion.setPreferredSize(new Dimension(200, 45));
+        
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         panelBotones.setOpaque(false);
         panelBotones.add(button);
         panelBotones.add(botonReposicion);
+        panelBotones.add(botonProgramacionEntrega);
 
         JLabel labelTitulo = new JLabel("Menu Principal", SwingConstants.CENTER);
         labelTitulo.setFont(new Font("Arial", Font.BOLD, 45));
@@ -56,6 +63,10 @@ public class PanelMenuPrincipal extends JPanel {
         
         botonReposicion.addActionListener(e -> {
             navegador.mostrarPanelGestionReposicion();
+        });
+        
+        botonProgramacionEntrega.addActionListener(e -> {
+            navegadorProgramacion.mostrarListaPedidosConfirmados();
         });
     }
 

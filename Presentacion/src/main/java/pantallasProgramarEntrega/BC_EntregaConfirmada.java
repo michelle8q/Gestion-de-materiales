@@ -4,6 +4,8 @@
  */
 package pantallasProgramarEntrega;
 
+import control.NavegadorProgramacionEntrega;
+
 /**
  *
  * @author cinca
@@ -13,9 +15,10 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
     /**
      * Creates new form BC_EntregaConfirmada
      */
-    public BC_EntregaConfirmada(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public BC_EntregaConfirmada(java.awt.Frame parent, NavegadorProgramacionEntrega navegador) {
+        super(parent, true);
         initComponents();
+        setLocationRelativeTo(parent);
     }
 
     /**
@@ -55,6 +58,7 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
                 "Orden", "Vehiculo", "Fecha"
             }
         ));
+        jTable1.setRowHeight(45);
         jScrollPane1.setViewportView(jTable1);
 
         btnRegresarPedidosConfirmados.setBackground(new java.awt.Color(255, 255, 255));
@@ -81,7 +85,7 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
                         .addGap(21, 21, 21)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 450, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(147, 147, 147)
+                        .addGap(151, 151, 151)
                         .addComponent(btnRegresarPedidosConfirmados, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(29, Short.MAX_VALUE))
         );
@@ -92,9 +96,9 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
                 .addComponent(jLabel1)
                 .addGap(28, 28, 28)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
+                .addGap(28, 28, 28)
                 .addComponent(btnRegresarPedidosConfirmados, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(37, Short.MAX_VALUE))
         );
 
         pack();
@@ -104,47 +108,6 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnRegresarPedidosConfirmadosActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(BC_EntregaConfirmada.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(BC_EntregaConfirmada.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(BC_EntregaConfirmada.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(BC_EntregaConfirmada.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                BC_EntregaConfirmada dialog = new BC_EntregaConfirmada(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnRegresarPedidosConfirmados;
