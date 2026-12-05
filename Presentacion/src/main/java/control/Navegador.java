@@ -524,7 +524,7 @@ public class Navegador {
      //   return subsistemaInventario.generarSolicitudReposicion(detalles);
     //}
 
-    public List<SolicitudReposicionDTO> consultarSolicitudesReposicion() {
-        return subsistemaInventario.consultarSolicitudesReposicion();
-    }
+    //public List<SolicitudReposicionDTO> consultarSolicitudesReposicion() {
+     //   return subsistemaInventario.consultarSolicitudesReposicion();
+   // }
 }

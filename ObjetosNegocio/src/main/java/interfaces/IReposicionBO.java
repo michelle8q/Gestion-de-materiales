@@ -15,6 +15,6 @@ import java.util.List;
 public interface IReposicionBO {
     boolean validarDetalle(DetalleReposicionDTO detalle);
     boolean validarSolicitud(SolicitudReposicionDTO solicitud);
-    SolicitudReposicionDTO guardarSolicitud(SolicitudReposicionDTO solicitud);
-    List<SolicitudReposicionDTO> consultarSolicitudes();
+   // SolicitudReposicionDTO guardarSolicitud(SolicitudReposicionDTO solicitud);
+  //  List<SolicitudReposicionDTO> consultarSolicitudes();
 }

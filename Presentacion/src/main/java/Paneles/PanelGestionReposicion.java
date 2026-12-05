@@ -135,7 +135,7 @@ public class PanelGestionReposicion extends JPanel {
         });
 
         botonGenerar.addActionListener(e -> generarSolicitud());
-        botonSolicitudes.addActionListener(e -> mostrarSolicitudes());
+      //  botonSolicitudes.addActionListener(e -> mostrarSolicitudes());
     }
 
     /**
@@ -155,7 +155,7 @@ public class PanelGestionReposicion extends JPanel {
         filas.removeAll();
         camposCantidad.clear();
       //  materiales = navegador.consultarTodosLosMateriales();
-        cargarMaterialesPendientes();
+       // cargarMaterialesPendientes();
 
         if (materiales == null || materiales.isEmpty()) {
             JLabel vacio = new JLabel("No hay materiales registrados en el inventario.", SwingConstants.CENTER);
@@ -195,29 +195,29 @@ public class PanelGestionReposicion extends JPanel {
         filas.repaint();
     }
 
-    /**
-     * Consulta cuáles materiales ya tienen solicitudes pendientes.
-     */
-    private void cargarMaterialesPendientes() {
-        materialesPendientes.clear();
-        List<SolicitudReposicionDTO> solicitudes = navegador.consultarSolicitudesReposicion();
-
-        if (solicitudes == null) {
-            return;
-        }
-
-        for (SolicitudReposicionDTO solicitud : solicitudes) {
-            if (solicitud == null || !"PENDIENTE".equalsIgnoreCase(solicitud.getEstado()) || solicitud.getDetalles() == null) {
-                continue;
-            }
-
-            for (DetalleReposicionDTO detalle : solicitud.getDetalles()) {
-                if (detalle != null && detalle.getMaterial() != null) {
-                    materialesPendientes.add(detalle.getMaterial().getIdMaterial());
-                }
-            }
-        }
-    }
+//    /**
+//     * Consulta cuáles materiales ya tienen solicitudes pendientes.
+//     */
+//    private void cargarMaterialesPendientes() {
+//        materialesPendientes.clear();
+//        List<SolicitudReposicionDTO> solicitudes = navegador.consultarSolicitudesReposicion();
+//
+//        if (solicitudes == null) {
+//            return;
+//        }
+//
+//        for (SolicitudReposicionDTO solicitud : solicitudes) {
+//            if (solicitud == null || !"PENDIENTE".equalsIgnoreCase(solicitud.getEstado()) || solicitud.getDetalles() == null) {
+//                continue;
+//            }
+//
+//            for (DetalleReposicionDTO detalle : solicitud.getDetalles()) {
+//                if (detalle != null && detalle.getMaterial() != null) {
+//                    materialesPendientes.add(detalle.getMaterial().getIdMaterial());
+//                }
+//            }
+//        }
+//    }
 
     /**
      * Construye la tarjeta de un material.
@@ -345,34 +345,34 @@ public class PanelGestionReposicion extends JPanel {
     /**
      * Muestra las solicitudes registradas.
      */
-    private void mostrarSolicitudes() {
-        List<SolicitudReposicionDTO> solicitudes = navegador.consultarSolicitudesReposicion();
-
-        if (solicitudes == null || solicitudes.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Todavía no hay solicitudes de reposición.");
-            return;
-        }
-
-        JTextArea area = new JTextArea(18, 55);
-        area.setEditable(false);
-        area.setFont(new Font("Monospaced", Font.PLAIN, 12));
-
-        for (SolicitudReposicionDTO solicitud : solicitudes) {
-            area.append("SOLICITUD No. " + solicitud.getIdSolicitud() + "\n");
-            area.append("Fecha: " + solicitud.getFechaSolicitud() + "\n");
-            area.append("Estado: " + solicitud.getEstado() + "\n");
-
-            for (DetalleReposicionDTO detalle : solicitud.getDetalles()) {
-                area.append("  Material: " + detalle.getMaterial().getNombre() + " - " + detalle.getMaterial().getMarca() + "\n");
-                area.append("  Cantidad solicitada: " + detalle.getCantidadSolicitada() + "\n");
-            }
-
-            area.append("----------------------------------------\n");
-        }
-
-        area.setCaretPosition(0);
-        JOptionPane.showMessageDialog(this, new JScrollPane(area), "Solicitudes de reposición", JOptionPane.INFORMATION_MESSAGE);
-    }
+//    private void mostrarSolicitudes() {
+//        List<SolicitudReposicionDTO> solicitudes = navegador.consultarSolicitudesReposicion();
+//
+//        if (solicitudes == null || solicitudes.isEmpty()) {
+//            JOptionPane.showMessageDialog(this, "Todavía no hay solicitudes de reposición.");
+//            return;
+//        }
+//
+//        JTextArea area = new JTextArea(18, 55);
+//        area.setEditable(false);
+//        area.setFont(new Font("Monospaced", Font.PLAIN, 12));
+//
+//        for (SolicitudReposicionDTO solicitud : solicitudes) {
+//            area.append("SOLICITUD No. " + solicitud.getIdSolicitud() + "\n");
+//            area.append("Fecha: " + solicitud.getFechaSolicitud() + "\n");
+//            area.append("Estado: " + solicitud.getEstado() + "\n");
+//
+//            for (DetalleReposicionDTO detalle : solicitud.getDetalles()) {
+//                area.append("  Material: " + detalle.getMaterial().getNombre() + " - " + detalle.getMaterial().getMarca() + "\n");
+//                area.append("  Cantidad solicitada: " + detalle.getCantidadSolicitada() + "\n");
+//            }
+//
+//            area.append("----------------------------------------\n");
+//        }
+//
+//        area.setCaretPosition(0);
+//        JOptionPane.showMessageDialog(this, new JScrollPane(area), "Solicitudes de reposición", JOptionPane.INFORMATION_MESSAGE);
+//    }
 
     private JButton crearBoton(String texto, Color color) {
         JButton boton = new JButton(texto);

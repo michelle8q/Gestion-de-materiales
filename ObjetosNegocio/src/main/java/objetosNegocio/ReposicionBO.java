@@ -54,21 +54,21 @@ public class ReposicionBO implements IReposicionBO {
         return true;
     }
     
-    @Override
-    public SolicitudReposicionDTO guardarSolicitud(SolicitudReposicionDTO solicitud) {
-        if (!validarSolicitud(solicitud)) {
-            return null;
-        }
+    //@Override
+   // public SolicitudReposicionDTO guardarSolicitud(SolicitudReposicionDTO solicitud) {
+     //   if (!validarSolicitud(solicitud)) {
+       //     return null;
+      //  }
 
-        if (Almacen.guardarSolicitudReposicion(solicitud)) {
-            return solicitud;
-        }
+      //  if (Almacen.guardarSolicitudReposicion(solicitud)) {
+      //      return solicitud;
+      //  }
 
-        return null;
-    }
+      //  return null;
+  // }
 
-    @Override
-    public List<SolicitudReposicionDTO> consultarSolicitudes() {
-        return Almacen.obtenerSolicitudesReposicion();
-    }
+   // @Override
+  //  public List<SolicitudReposicionDTO> consultarSolicitudes() {
+   //     return Almacen.obtenerSolicitudesReposicion();
+  //  }
 }

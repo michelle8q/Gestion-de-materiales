@@ -6,14 +6,11 @@ package interfaces;
 
 import Entidades.Pedido;
 import excepciones.PersistenciaException;
-import java.util.List;
 
 /**
  *
  * @author cinca
  */
 public interface IPedidoDAO {
-    Pedido obtenerPedido(int idPedido) throws PersistenciaException;
-    List<Pedido> obtenerPedidos()throws PersistenciaException;
     Pedido guardarPedido(Pedido pedido)throws PersistenciaException; 
 }

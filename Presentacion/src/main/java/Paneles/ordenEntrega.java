@@ -9,6 +9,7 @@ import dtos.ClienteDTO;
 import dtos.DetallePropuestaDTO;
 import dtos.DireccionDTO;
 import dtos.MaterialDTO;
+import dtos.PedidoDTO;
 import java.text.DecimalFormat;
 import java.util.List;
 import javax.swing.JOptionPane;

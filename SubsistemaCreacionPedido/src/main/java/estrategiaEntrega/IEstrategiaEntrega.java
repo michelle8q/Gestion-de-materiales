@@ -5,7 +5,9 @@
 package estrategiaEntrega;
 
 /**
- *
+ * La  interfaz que declara las operaciones en comun para las estrategias 
+ * concretas.
+ * 
  * @author cinca
  */
 public interface IEstrategiaEntrega {

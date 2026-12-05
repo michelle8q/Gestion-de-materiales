@@ -8,7 +8,6 @@ import Entidades.Pedido;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.IPedidoDAO;
-import java.util.List;
 
 /**
  *
@@ -27,16 +26,6 @@ public class PedidoDAO implements IPedidoDAO {
             instance = new PedidoDAO();
         }
         return instance;
-    }
-
-    @Override
-    public Pedido obtenerPedido(int idPedido) throws PersistenciaException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public List<Pedido> obtenerPedidos() throws PersistenciaException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override

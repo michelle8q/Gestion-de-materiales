@@ -18,12 +18,12 @@ import objetosNegocio.ReposicionBO;
  */
 public class GestionInventarioFachada implements ISubsistemaGestionInventario  {
     private ControlInventario controlInventario;
-    private final ControlReposicion controlReposicion;
+//    private final ControlReposicion controlReposicion;
     
     public GestionInventarioFachada() {
         controlInventario = new ControlInventario();
         IReposicionBO reposicionBO = new ReposicionBO();
-        controlReposicion = new ControlReposicion(this, reposicionBO);
+      //  controlReposicion = new ControlReposicion(this, reposicionBO);
     }
 
     @Override
@@ -52,24 +52,24 @@ public class GestionInventarioFachada implements ISubsistemaGestionInventario  {
         return controlInventario.consultarPaquetes();
     }
     
-    @Override
-    public List<DetalleReposicionDTO> consultarTodosLosMateriales() {
-        return controlReposicion.consultarTodosLosMateriales();
-    }
-    
-    public SolicitudReposicionDTO generarSolicitudReposicion(List<DetalleReposicionDTO> detalles) {
-        return controlReposicion.generarSolicitudReposicion(detalles);
-    }
-    
-    @Override
-    public List<SolicitudReposicionDTO> consultarSolicitudesReposicion() {
-        return controlReposicion.consultarSolicitudesReposicion();
-    }
-
-    @Override
-    public SolicitudReposicionDTO generarSolicitudReposicion() {
-        return controlReposicion.generarSolicitudReposicion(controlReposicion.consultarTodosLosMateriales());
-    }
+//    @Override
+//    public List<DetalleReposicionDTO> consultarTodosLosMateriales() {
+//        return controlReposicion.consultarTodosLosMateriales();
+//    }
+//    
+//    public SolicitudReposicionDTO generarSolicitudReposicion(List<DetalleReposicionDTO> detalles) {
+//        return controlReposicion.generarSolicitudReposicion(detalles);
+//    }
+//    
+//    @Override
+//    public List<SolicitudReposicionDTO> consultarSolicitudesReposicion() {
+//        return controlReposicion.consultarSolicitudesReposicion();
+//    }
+//
+//    @Override
+//    public SolicitudReposicionDTO generarSolicitudReposicion() {
+//        return controlReposicion.generarSolicitudReposicion(controlReposicion.consultarTodosLosMateriales());
+//    }
 
     @Override
     public boolean validarMaterialDisponible(MaterialDTO material, int cantidad) {

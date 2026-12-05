@@ -5,8 +5,10 @@
 package estrategiaEntrega;
 
 /**
- *
- * Concreto.
+ * Estrategia concreta que sigue el patron Strategy.
+ * Estrategia de entrega en tienda que implementa las operaciones de la 
+ * interfaz de estrategia con las operaciones en comun.
+ * Define los costos y la fecha segun la recoleccion en TIENDA.
  * 
  * @author cinca
  */

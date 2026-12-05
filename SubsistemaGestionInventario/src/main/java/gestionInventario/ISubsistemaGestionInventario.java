@@ -4,10 +4,9 @@
  */
 package gestionInventario;
 
-import dtos.DetalleReposicionDTO;
+
 import dtos.MaterialDTO;
 import dtos.PaqueteDTO;
-import dtos.SolicitudReposicionDTO;
 import java.util.List;
 
 /**
@@ -23,9 +22,9 @@ public interface ISubsistemaGestionInventario {
     
     boolean agregarMaterial(MaterialDTO material);
     List<PaqueteDTO> consultarPaquetes();
-    List<DetalleReposicionDTO> consultarTodosLosMateriales();
-    SolicitudReposicionDTO generarSolicitudReposicion();
-    SolicitudReposicionDTO generarSolicitudReposicion(List<DetalleReposicionDTO> detalles);
-    List<SolicitudReposicionDTO> consultarSolicitudesReposicion();
+//    List<DetalleReposicionDTO> consultarTodosLosMateriales();
+//    SolicitudReposicionDTO generarSolicitudReposicion();
+//    SolicitudReposicionDTO generarSolicitudReposicion(List<DetalleReposicionDTO> detalles);
+//    List<SolicitudReposicionDTO> consultarSolicitudesReposicion();
        
 }

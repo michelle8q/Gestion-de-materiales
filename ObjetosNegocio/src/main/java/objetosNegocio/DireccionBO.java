@@ -6,7 +6,6 @@ package objetosNegocio;
 
 import Entidades.Direccion;
 import adapters.DireccionAdaptador;
-import almacen.Almacen;
 import daos.DireccionDAO;
 import dtos.DireccionDTO;
 import excepciones.NegocioException;
