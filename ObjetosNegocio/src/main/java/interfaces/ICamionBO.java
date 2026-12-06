@@ -5,6 +5,7 @@
 package interfaces;
 
 import dtos.CamionDTO;
+import excepciones.NegocioException;
 import java.util.List;
 
 
@@ -13,8 +14,8 @@ import java.util.List;
  * @author cinca
  */
 public interface ICamionBO {
-   List<CamionDTO> consultarCamiones();
-   float consultarCapacidad(int idCamion);
-   CamionDTO consultarCamionPorId(int idCamion);
+   List<CamionDTO> consultarCamiones() throws NegocioException;
+   float consultarCapacidad(int idCamion) throws NegocioException;
+   CamionDTO consultarCamionPorId(int idCamion) throws NegocioException;
     
 }
