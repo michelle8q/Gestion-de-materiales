@@ -29,7 +29,7 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
     }
 
     @Override
-    public OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) {
+    public OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) throws PersistenciaException {
         OrdenEntrega guadada = Almacen.guardarOrdenEntrega(ordenEntrega);
         if(guadada == null) {
             throw new PersistenciaException("No se pudo guardar el pedido");

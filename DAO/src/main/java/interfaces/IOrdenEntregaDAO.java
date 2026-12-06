@@ -5,11 +5,12 @@
 package interfaces;
 
 import Entidades.OrdenEntrega;
+import excepciones.PersistenciaException;
 
 /**
  *
  * @author cinca
  */
 public interface IOrdenEntregaDAO {
-    OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega);
+    OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) throws PersistenciaException;
 }
