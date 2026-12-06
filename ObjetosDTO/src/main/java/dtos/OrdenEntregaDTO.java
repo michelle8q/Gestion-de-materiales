@@ -12,6 +12,7 @@ import java.util.Date;
  * @author cinca
  */
 public class OrdenEntregaDTO {
+    private int idOrdenEntrega;
     private PedidoDTO pedido;
     private CamionDTO camion;
     private CamioneroDTO camionero;
@@ -22,7 +23,8 @@ public class OrdenEntregaDTO {
     private DireccionDTO direccion;
     private String estado;
 
-    public OrdenEntregaDTO(PedidoDTO pedido, CamionDTO camion, CamioneroDTO camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, DireccionDTO direccion, String estado) {
+    public OrdenEntregaDTO(int idOrdenEntrega, PedidoDTO pedido, CamionDTO camion, CamioneroDTO camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, DireccionDTO direccion, String estado) {
+        this.idOrdenEntrega = idOrdenEntrega;
         this.pedido = pedido;
         this.camion = camion;
         this.camionero = camionero;
@@ -104,6 +106,14 @@ public class OrdenEntregaDTO {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public int getIdOrdenEntrega() {
+        return idOrdenEntrega;
+    }
+
+    public void setIdOrdenEntrega(int idOrdenEntrega) {
+        this.idOrdenEntrega = idOrdenEntrega;
     }
     
     
