@@ -4,11 +4,14 @@
  */
 package almacen;
 
+import Entidades.Camion;
+import Entidades.Camionero;
 import Entidades.Cliente;
 import Entidades.DetallePaquete;
 import Entidades.DetallePropuesta;
 import Entidades.Direccion;
 import Entidades.Material;
+import Entidades.OrdenEntrega;
 import Entidades.Paquete;
 import Entidades.Pedido;
 import Entidades.PropuestaMateriales;
@@ -25,6 +28,11 @@ public class Almacen {
     private static List<Direccion> direcciones = new ArrayList<>();
     private static List<Pedido> pedidos = new ArrayList<>();
     private static List<Material> materiales = new ArrayList<>();
+    private static List<Camionero> camioneros = new ArrayList<>();
+    private static List<OrdenEntrega> ordenesEntrega = new ArrayList<>();
+    private static List<Camion> camiones = new ArrayList<>();
+
+
     //private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
     private static int siguienteIdSolicitudReposicion = 1;
     
@@ -37,7 +45,9 @@ public class Almacen {
         materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
         materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
         materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento"));
-        
+        camioneros.add(new Camionero(1, "Mario", "Gallegos", "Martinez"));
+        camioneros.add(new Camionero(2, "Jose", "Cueva", "Camacho"));
+        camioneros.add(new Camionero(1, "Eric", "Gastelum", "Osuna"));      
     }
     
     public static Cliente obtenerCliente() {
@@ -176,6 +186,85 @@ public class Almacen {
         pedidos.add(pedido);
         return pedido;
     }
+    
+    public static List<Pedido> obtenerPedidosConfirmados() {
+        for(int i = 0; i<pedidos.size(); i++) {
+            if(pedidos.get(i).getEstado().equals("CONFIRMADO"))
+                return new ArrayList<>(pedidos);
+        }
+        return null;
+    }
+    
+    public static Pedido consultarPedidoPorId(int idPedido) {
+        if(idPedido < 0) {
+           return null;
+        }
+        for(int i = 0; i < pedidos.size(); i++){
+            if(pedidos.get(i).getIdPedido() == idPedido){
+                return pedidos.get(i);
+            }
+        }
+        return null;       
+    }
+    
+    public static List<Camionero> obtenerCamioneros() {
+        return new ArrayList<>(camioneros);
+    }
+    
+    public static Camionero consultarCamioneroPorId(int idCamionero) {
+        if(idCamionero < 0) {
+           return null;
+        }
+        for(int i = 0; i < camioneros.size(); i++){
+            if(camioneros.get(i).getIdCamionero() == idCamionero){
+                return camioneros.get(i);
+            }
+        }
+        return null;       
+    }   
+    
+    public static OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) {
+        if(ordenEntrega == null) {           
+           return null;
+        }
+        
+        int id = 1;
+        for(int i = 0; i < ordenesEntrega.size(); i++) {
+            if(ordenesEntrega.get(i).getIdOrdenEntrega() >= id) {
+                id = ordenesEntrega.get(i).getIdOrdenEntrega() + 1;
+            }
+        }
+        ordenEntrega.setIdOrdenEntrega(id);
+        ordenesEntrega.add(ordenEntrega);
+        return ordenEntrega;
+    }
+    
+    public static List<Camion> obtenerCamiones() {
+        return new ArrayList<>(camiones);
+    }
+    
+    public static Camion consultarCamionPorId(int idCamion) {
+        if(idCamion < 0) {
+           return null;
+        }
+        for(int i = 0; i < camiones.size(); i++){
+            if(camiones.get(i).getIdCamion()== idCamion){
+                return camiones.get(i);
+            }
+        }
+        return null;       
+    }   
+    
+    public static float consultarCapacidad(int idCamion) {
+        for(int i = 0; i < camiones.size(); i++){
+            if(camiones.get(i).getIdCamion() == idCamion){
+                return camiones.get(i).getCapacidad();
+            }
+        }
+        return 0;       
+    }    
+    
+    
 }
     
    // public static boolean guardarSolicitudReposicion(SolicitudReposicionDTO solicitud) {
