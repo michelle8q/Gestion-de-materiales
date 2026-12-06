@@ -11,6 +11,7 @@ import dtos.PedidoDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.IPedidoBO;
+import java.util.List;
 
 /**
  * Objeto negocio que usa AlmacenTemporal temporalmente.
@@ -41,5 +42,25 @@ public class PedidoBO implements IPedidoBO {
             throw new NegocioException(e.getMessage());
         }
     }
+
+    @Override
+    public PedidoDTO consultarPedido(int idPedido) throws PersistenciaException {
+        try { 
+            return PedidoAdaptador.convertirADTO(pedidoDAO.consultarPedido(idPedido));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        } 
+    }    
+
+    @Override
+    public List<PedidoDTO> consultarPedidosConfirmados() throws PersistenciaException {
+        try { 
+            return PedidoAdaptador.listaDTOS(pedidoDAO.consultarPedidosConfirmados());
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
+    }
+    
+   
     
 }
