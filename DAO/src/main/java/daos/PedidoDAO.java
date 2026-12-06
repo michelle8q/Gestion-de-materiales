@@ -8,6 +8,7 @@ import Entidades.Pedido;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.IPedidoDAO;
+import java.util.List;
 
 /**
  *
@@ -35,6 +36,28 @@ public class PedidoDAO implements IPedidoDAO {
             throw new PersistenciaException("No se pudo guardar el pedido");
         }
         return almacenado;
+    }
+
+    @Override
+    public Pedido consultarPedido(int idPedido) throws PersistenciaException {
+        Pedido pedido = Almacen.consultarPedidoPorId(idPedido);
+
+        if(pedido == null) {
+           throw new PersistenciaException("No se encontro el pedido");
+        }
+        
+        return pedido;    
+    }
+
+    @Override
+    public List<Pedido> consultarPedidosConfirmados() throws PersistenciaException {
+        List<Pedido> pedidos = Almacen.obtenerPedidosConfirmados();
+
+        if(pedidos == null) {
+           throw new PersistenciaException("No se encontraron pedidos confirmados");
+        }
+        
+        return pedidos;      
     }
 
 }
