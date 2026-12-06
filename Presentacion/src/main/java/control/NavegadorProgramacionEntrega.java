@@ -43,5 +43,8 @@ public class NavegadorProgramacionEntrega {
         entregaConfirmada.setVisible(true);    
     }         
     
+    public void mostrarMenuPrincipal() {
+        navegadorPrincipal.mostrarPanelMenuPrincipal();
+    }
 
 }

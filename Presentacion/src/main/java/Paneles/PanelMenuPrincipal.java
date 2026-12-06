@@ -30,7 +30,7 @@ public class PanelMenuPrincipal extends JPanel {
         botonReposicion.setPreferredSize(new Dimension(200, 45));
         
         Button botonProgramacionEntrega = new Button("Programar entrega");
-        botonReposicion.setPreferredSize(new Dimension(200, 45));
+        botonProgramacionEntrega.setPreferredSize(new Dimension(200, 45));
         
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         panelBotones.setOpaque(false);

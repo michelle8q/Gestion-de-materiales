@@ -11,6 +11,8 @@ import control.NavegadorProgramacionEntrega;
  * @author cinca
  */
 public class BC_EntregaConfirmada extends javax.swing.JDialog {
+    private final NavegadorProgramacionEntrega navegador;
+
 
     /**
      * Creates new form BC_EntregaConfirmada
@@ -19,6 +21,7 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
         super(parent, true);
         initComponents();
         setLocationRelativeTo(parent);
+        this.navegador = navegador;
     }
 
     /**
@@ -105,7 +108,8 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarPedidosConfirmadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarPedidosConfirmadosActionPerformed
-        // TODO add your handling code here:
+        navegador.mostrarListaPedidosConfirmados();
+        dispose();
     }//GEN-LAST:event_btnRegresarPedidosConfirmadosActionPerformed
 
 
