@@ -17,10 +17,19 @@ import java.util.List;
  * @author cinca
  */
 public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntregaFachada {
-
+    private GestorOrdenEntrega gestorOrdenEntrega;
+    
+    /**
+     * Crea la fachade creacion de pedidos e inicializa el
+     * control del las clases de control.
+     */
+    public SubsistemaGestionEntregaFachada() {
+        gestorOrdenEntrega = new GestorOrdenEntrega();
+    }
+    
     @Override
     public List<PedidoDTO> obtenerPedidoSinEntregaProgramada() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return gestorOrdenEntrega.obtenerPedidosSinEntregaProgramada();
     }
 
     @Override

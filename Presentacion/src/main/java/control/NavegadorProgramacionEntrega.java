@@ -4,6 +4,10 @@
  */
 package control;
 
+import GestionEntrega.ISubsistemaGestionEntregaFachada;
+import GestionEntrega.SubsistemaGestionEntregaFachada;
+import dtos.PedidoDTO;
+import java.util.List;
 import pantallasProgramarEntrega.BC_EntregaConfirmada;
 import pantallasProgramarEntrega.BC_PedidosConfirmados;
 import pantallasProgramarEntrega.BC_ProgramacionEntrega;
@@ -14,6 +18,8 @@ import pantallasProgramarEntrega.BC_ProgramacionEntrega;
  */
 public class NavegadorProgramacionEntrega {
     private Navegador navegadorPrincipal; 
+    private final ISubsistemaGestionEntregaFachada subsistemaGestionEntrega= new SubsistemaGestionEntregaFachada();
+
     
     BC_PedidosConfirmados pedidosConfirmados;
     BC_EntregaConfirmada entregaConfirmada;
@@ -45,6 +51,10 @@ public class NavegadorProgramacionEntrega {
     
     public void mostrarMenuPrincipal() {
         navegadorPrincipal.mostrarPanelMenuPrincipal();
+    }
+    
+    public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
+        return subsistemaGestionEntrega.obtenerPedidoSinEntregaProgramada();
     }
 
 }

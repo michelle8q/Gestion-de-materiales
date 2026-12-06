@@ -5,6 +5,12 @@
 package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
+import dtos.ClienteDTO;
+import dtos.DetallePedidoDTO;
+import dtos.MaterialDTO;
+import dtos.PedidoDTO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -19,6 +25,7 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
     public BC_PedidosConfirmados(NavegadorProgramacionEntrega navegador) {
         initComponents();
         this.navegador = navegador;
+        cargarPedidos(navegador.obtenerPedidosSinEntregaProgramada());
     }
 
     /**
@@ -155,6 +162,55 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
         navegador.mostrarMenuPrincipal();
     }//GEN-LAST:event_btnVolverMenuActionPerformed
 
+    public void cargarPedidos(List<PedidoDTO> pedidos) {
+        DefaultTableModel modelo = (DefaultTableModel) tblPedidos.getModel();
+        modelo.setRowCount(0);
+
+        if (pedidos == null) {
+            return;
+        }
+
+        for (int i = 0; i < pedidos.size(); i++) {
+            PedidoDTO pedido = pedidos.get(i);
+            ClienteDTO cliente = pedido.getCliente();
+
+            String nombreCliente = "";
+            String telefono = "";
+
+            if (cliente != null) {
+                nombreCliente = cliente.getNombre() + " "
+                        + cliente.getApellidoPa() + " "
+                        + cliente.getApellidoMa();
+                telefono = cliente.getTelefono();
+            }
+
+            String materiales = "";
+            List<DetallePedidoDTO> detalles = pedido.getDetalles();
+
+            if (detalles != null) {
+                for (int j = 0; j < detalles.size(); j++) {
+                    MaterialDTO material = detalles.get(j).getMaterial();
+
+                    if (material != null) {
+                        if (!materiales.isEmpty()) {
+                            materiales += ", ";
+                        }
+                        materiales += material.getNombre();
+                    }
+                }
+            }
+
+            modelo.addRow(new Object[]{
+                pedido.getIdPedido(),
+                nombreCliente,
+                telefono,
+                "Pendiente",
+                materiales,
+                //pedido.getPesoTotal() + " kg",
+                "Sin programar"
+            });
+        }
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
