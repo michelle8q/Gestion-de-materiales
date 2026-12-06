@@ -4,10 +4,9 @@
  */
 package interfaces;
 
-import Entidades.Pedido;
+
 import dtos.PedidoDTO;
 import excepciones.NegocioException;
-import excepciones.PersistenciaException;
 import java.util.List;
 
 /**
@@ -16,6 +15,7 @@ import java.util.List;
  */
 public interface IPedidoBO {
     PedidoDTO guardarPedido(PedidoDTO pedido) throws NegocioException;
-    PedidoDTO consultarPedido(int idPedido) throws PersistenciaException;
-    List<PedidoDTO> consultarPedidosConfirmados() throws PersistenciaException;
+    PedidoDTO consultarPedido(int idPedido) throws NegocioException;
+    List<PedidoDTO> consultarPedidosConfirmados() throws NegocioException;
+    Boolean guardarPedidoProgramado(int idPedido, String estado) throws NegocioException;
 }

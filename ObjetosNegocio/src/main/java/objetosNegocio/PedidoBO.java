@@ -44,7 +44,7 @@ public class PedidoBO implements IPedidoBO {
     }
 
     @Override
-    public PedidoDTO consultarPedido(int idPedido) throws PersistenciaException {
+    public PedidoDTO consultarPedido(int idPedido) throws NegocioException {
         try { 
             return PedidoAdaptador.convertirADTO(pedidoDAO.consultarPedido(idPedido));
         } catch (PersistenciaException e) {
@@ -53,7 +53,7 @@ public class PedidoBO implements IPedidoBO {
     }    
 
     @Override
-    public List<PedidoDTO> consultarPedidosConfirmados() throws PersistenciaException {
+    public List<PedidoDTO> consultarPedidosConfirmados() throws NegocioException {
         try { 
             return PedidoAdaptador.listaDTOS(pedidoDAO.consultarPedidosConfirmados());
         } catch (PersistenciaException e) {
@@ -61,6 +61,15 @@ public class PedidoBO implements IPedidoBO {
         }
     }
     
-   
+    @Override
+    public Boolean guardarPedidoProgramado(int idPedido, String estado) throws NegocioException {
+        try {
+            PedidoDTO pedido = consultarPedido(idPedido);
+            pedido.setEstado(estado);
+            return true;
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }   
+    }
     
 }
