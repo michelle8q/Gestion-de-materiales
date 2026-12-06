@@ -11,12 +11,11 @@ package dtos;
 public class CamionDTO {
     private int idCamion;
     private float capacidad;
-    private CamioneroDTO camionero;
 
-    public CamionDTO(int idCamion, float capacidad, CamioneroDTO camionero) {
+
+    public CamionDTO(int idCamion, float capacidad) {
         this.idCamion = idCamion;
         this.capacidad = capacidad;
-        this.camionero = camionero;
     }
 
     public int getIdCamion() {
@@ -34,15 +33,5 @@ public class CamionDTO {
     public void setCapacidad(float capacidad) {
         this.capacidad = capacidad;
     }
-
-    public CamioneroDTO getCamionero() {
-        return camionero;
-    }
-
-    public void setCamionero(CamioneroDTO camionero) {
-        this.camionero = camionero;
-    }
-    
-    
-            
+         
 }
