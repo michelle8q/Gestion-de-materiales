@@ -6,6 +6,7 @@ package dtos;
 
 import java.time.LocalTime;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -14,8 +15,8 @@ import java.util.Date;
 public class OrdenEntregaDTO {
     private int idOrdenEntrega;
     private PedidoDTO pedido;
-    private CamionDTO camion;
-    private CamioneroDTO camionero;
+    private List<CamionDTO> camiones;
+    private List<CamioneroDTO> camioneros;
     private Date fecha;
     private Date fechaEntrega;
     private LocalTime horaInicio;
@@ -23,11 +24,11 @@ public class OrdenEntregaDTO {
     private DireccionDTO direccion;
     private String estado;
 
-    public OrdenEntregaDTO(int idOrdenEntrega, PedidoDTO pedido, CamionDTO camion, CamioneroDTO camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, DireccionDTO direccion, String estado) {
+    public OrdenEntregaDTO(int idOrdenEntrega, PedidoDTO pedido, List<CamionDTO> camiones, List<CamioneroDTO> camioneros, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, DireccionDTO direccion, String estado) {
         this.idOrdenEntrega = idOrdenEntrega;
         this.pedido = pedido;
-        this.camion = camion;
-        this.camionero = camionero;
+        this.camiones = camiones;
+        this.camioneros = camioneros;
         this.fecha = fecha;
         this.fechaEntrega = fechaEntrega;
         this.horaInicio = horaInicio;
@@ -44,20 +45,20 @@ public class OrdenEntregaDTO {
         this.pedido = pedido;
     }
 
-    public CamionDTO getCamion() {
-        return camion;
+    public List<CamionDTO> getCamiones() {
+        return camiones;
     }
 
-    public void setCamion(CamionDTO camion) {
-        this.camion = camion;
+    public void setCamiones(List<CamionDTO> camiones) {
+        this.camiones = camiones;
     }
 
-    public CamioneroDTO getCamionero() {
-        return camionero;
+    public List<CamioneroDTO> getCamioneros() {
+        return camioneros;
     }
 
-    public void setCamionero(CamioneroDTO camionero) {
-        this.camionero = camionero;
+    public void setCamioneros(List<CamioneroDTO> camioneros) {
+        this.camioneros = camioneros;
     }
 
     public Date getFecha() {
