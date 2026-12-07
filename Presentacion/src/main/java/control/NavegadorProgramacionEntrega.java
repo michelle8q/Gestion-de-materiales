@@ -56,5 +56,9 @@ public class NavegadorProgramacionEntrega {
     public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
         return subsistemaGestionEntrega.obtenerPedidoSinEntregaProgramada();
     }
+    
+    public PedidoDTO buscarPedidoPorTelefono(String telefono) {
+        return subsistemaGestionEntrega.buscarPedidoPorTelefono(telefono);
+    }
 
 }

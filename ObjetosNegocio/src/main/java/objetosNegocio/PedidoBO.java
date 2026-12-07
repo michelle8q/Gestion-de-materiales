@@ -72,4 +72,13 @@ public class PedidoBO implements IPedidoBO {
         }   
     }
     
+    @Override   
+    public PedidoDTO consultarPedidoPorTelefono(String telefono) throws NegocioException {
+        try { 
+            return PedidoAdaptador.convertirADTO(pedidoDAO.consultarPedidoPorTelefono(telefono));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }        
+    }
+    
 }

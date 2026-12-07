@@ -36,5 +36,9 @@ public class GestorOrdenEntrega {
         return pedidoBO.consultarPedidosConfirmados();
     }
     
+    public PedidoDTO buscarPedidoPorTelefono(String telefono) {
+        return pedidoBO.consultarPedidoPorTelefono(telefono);
+    }
+    
  
 }

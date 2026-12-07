@@ -15,5 +15,6 @@ import java.util.List;
 public interface IPedidoDAO {
     Pedido guardarPedido(Pedido pedido)throws PersistenciaException; 
     Pedido consultarPedido(int idPedido) throws PersistenciaException;
+    Pedido consultarPedidoPorTelefono(String telefono) throws PersistenciaException;
     List<Pedido> consultarPedidosConfirmados() throws PersistenciaException;
 }

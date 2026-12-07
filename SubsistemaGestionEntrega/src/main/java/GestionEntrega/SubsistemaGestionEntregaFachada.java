@@ -61,5 +61,10 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     public List<CamioneroDTO> obtenerCamioneros(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
+    @Override
+    public PedidoDTO buscarPedidoPorTelefono(String telefono) {
+        return gestorOrdenEntrega.buscarPedidoPorTelefono(telefono);
+    }
     
 }

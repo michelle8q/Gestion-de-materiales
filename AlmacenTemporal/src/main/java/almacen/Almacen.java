@@ -206,6 +206,14 @@ public class Almacen {
         }
         return null;       
     }
+    public static Pedido consultarPedidoPorTelefono(String telefono) {
+        for(int i = 0; i < pedidos.size(); i++){
+            if(pedidos.get(i).getCliente().getTelefono().equals(telefono)){
+                return pedidos.get(i);
+            }
+        }
+        return null;       
+    }
     
     public static List<Camionero> obtenerCamioneros() {
         return new ArrayList<>(camioneros);
