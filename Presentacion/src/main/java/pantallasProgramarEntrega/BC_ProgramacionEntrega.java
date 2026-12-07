@@ -5,6 +5,19 @@
 package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
+import dtos.CamionDTO;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.event.TableModelEvent;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 
 /**
  *
@@ -41,11 +54,12 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         cmbHorarioEntrega = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblVehiculos = new javax.swing.JTable();
+        tblCamiones = new javax.swing.JTable();
         btnConfirmarEntrega = new javax.swing.JButton();
         btnRegresar = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         cmbFechas = new javax.swing.JComboBox<>();
+        lblSumaCapacidad = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(244, 245, 247));
         setPreferredSize(new java.awt.Dimension(1080, 720));
@@ -87,26 +101,25 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         jLabel4.setText("Horario de entrega:");
 
         cmbHorarioEntrega.setBackground(new java.awt.Color(255, 255, 255));
-        cmbHorarioEntrega.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setForeground(new java.awt.Color(0, 0, 0));
 
-        tblVehiculos.setBackground(new java.awt.Color(255, 255, 255));
-        tblVehiculos.setForeground(new java.awt.Color(0, 0, 0));
-        tblVehiculos.setModel(new javax.swing.table.DefaultTableModel(
+        tblCamiones.setBackground(new java.awt.Color(255, 255, 255));
+        tblCamiones.setForeground(new java.awt.Color(0, 0, 0));
+        tblCamiones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Vehiculo", "Camionero", "Capacidad", "Disponibilidad", "Capacidad suficiente", "Usar"
+                "Vehiculo", "Camionero", "Capacidad", "Capacidad suficiente", "Usar"
             }
         ));
-        tblVehiculos.setRowHeight(45);
-        jScrollPane1.setViewportView(tblVehiculos);
+        tblCamiones.setRowHeight(45);
+        jScrollPane1.setViewportView(tblCamiones);
 
         btnConfirmarEntrega.setBackground(new java.awt.Color(194, 65, 12));
         btnConfirmarEntrega.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -135,7 +148,10 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         jLabel5.setText("Fecha de entrega:");
 
         cmbFechas.setBackground(new java.awt.Color(255, 255, 255));
-        cmbFechas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblSumaCapacidad.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblSumaCapacidad.setForeground(new java.awt.Color(0, 0, 0));
+        lblSumaCapacidad.setText("capacidad");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -144,6 +160,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblSumaCapacidad)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
@@ -207,7 +224,9 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
                 .addComponent(lblCP)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 392, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblSumaCapacidad)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnConfirmarEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRegresar, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -223,12 +242,206 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         navegador.mostrarListaPedidosConfirmados();
     }//GEN-LAST:event_btnRegresarActionPerformed
 
+    private List<CamionDTO> camionesMostrados = new ArrayList<>();
+    private double pesoTotalPedido;
+
+    private void cargarTablaCamiones(List<CamionDTO> camiones) {
+       camionesMostrados.clear();
+
+       if (camiones != null) {
+           camionesMostrados.addAll(camiones);
+       }
+
+       DefaultTableModel modelo = new DefaultTableModel(
+           new Object[]{
+               "Vehículo",
+               "Camionero",
+               "Capacidad",
+               "Capacidad suficiente",
+               "Usar"
+           },
+           0
+       ) {
+           @Override
+           public Class<?> getColumnClass(int columnIndex) {
+               if (columnIndex == 5) {
+                   return Boolean.class;
+               }
+               return super.getColumnClass(columnIndex);
+           }
+
+           @Override
+           public boolean isCellEditable(int row, int column) {
+               if (column != 5) {
+                   return false;
+               }
+
+               String disponibilidad = String.valueOf(getValueAt(row, 3));
+               return !"Ocupado".equalsIgnoreCase(disponibilidad);
+           }
+       };
+
+       for (CamionDTO camion : camionesMostrados) {
+           double capacidad = camion.getCapacidad();
+
+
+           String capacidadSuficiente = "No alcanza";
+           if (capacidad >= pesoTotalPedido) {
+               capacidadSuficiente = "Alcanza capacidad";
+           }
+
+           modelo.addRow(new Object[]{
+               camion.getIdCamion(),
+               "",
+               capacidad + " kg",
+               capacidadSuficiente,
+               Boolean.FALSE
+           });
+       }
+
+       tblCamiones.setModel(modelo);
+
+       modelo.addTableModelListener(e -> {
+           if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 5) {
+               actualizarSumaCapacidadSeleccionada();
+           }
+       });
+
+       actualizarSumaCapacidadSeleccionada();
+   }
+
+   private void actualizarSumaCapacidadSeleccionada() {
+       TableModel modelo = tblCamiones.getModel();
+       double sumaSeleccionada = 0.0;
+
+       for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 5);
+
+           if (Boolean.TRUE.equals(seleccionado)
+                   && fila < camionesMostrados.size()) {
+               sumaSeleccionada += camionesMostrados.get(fila).getCapacidad();
+           }
+       }
+
+       lblSumaCapacidad.setText(
+           "Suma de capacidad seleccionada: "
+           + sumaSeleccionada + " de " + pesoTotalPedido + " kg"
+       );
+   }
+
+   private List<CamionDTO> obtenerCamionesSeleccionados() {
+       List<CamionDTO> seleccionados = new ArrayList<>();
+       TableModel modelo = tblCamiones.getModel();
+
+       for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 5);
+
+           if (Boolean.TRUE.equals(seleccionado)
+                   && fila < camionesMostrados.size()) {
+               seleccionados.add(camionesMostrados.get(fila));
+           }
+       }
+
+       return seleccionados;
+   }
+    
+    private void inicializarProgramacion() {
+        cargarCombos();
+        registrarEventosCombos();
+        actualizarCamionesPorHorario();
+    }
+    
+    private void cargarCombos() {
+        DefaultComboBoxModel<RangoFechas> modeloFechas = new DefaultComboBoxModel<>();
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        LocalDate base = LocalDate.now();
+        for (int i = 0; i < 7; i++) {
+            LocalDate d = base.plusDays(i);
+            modeloFechas.addElement(new RangoFechas(d.format(formatoFecha), d));
+        }
+        cmbFechas.setModel(modeloFechas);
+
+        DefaultComboBoxModel<RangoHorario> modeloHorarios = new DefaultComboBoxModel<>();
+        modeloHorarios.addElement(new RangoHorario("8:00AM a 12:00PM", LocalTime.of(8, 0), LocalTime.of(12, 0)));
+        modeloHorarios.addElement(new RangoHorario("12:00PM a 4:00PM", LocalTime.of(12, 0), LocalTime.of(16, 0)));
+        modeloHorarios.addElement(new RangoHorario("4:00PM a 8:00PM", LocalTime.of(16, 0), LocalTime.of(20, 0)));
+        cmbHorarioEntrega.setModel(modeloHorarios);
+    }
+
+    private void registrarEventosCombos() {
+        ActionListener alCambiarSeleccion = e -> actualizarCamionesPorHorario();
+        cmbFechas.addActionListener(alCambiarSeleccion);
+        cmbHorarioEntrega.addActionListener(alCambiarSeleccion);
+    }
+
+    private void actualizarCamionesPorHorario() {
+        RangoFechas fechaSeleccionada = (RangoFechas) cmbFechas.getSelectedItem();
+        RangoHorario horarioSeleccionado = (RangoHorario) cmbHorarioEntrega.getSelectedItem();
+
+        if (fechaSeleccionada == null || horarioSeleccionado == null) {
+            return;
+        }
+
+        LocalDate localDate = fechaSeleccionada.getFecha();
+        Date fechaDate = Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        LocalTime horaInicio = horarioSeleccionado.getHoraInicio();
+        LocalTime horaFin = horarioSeleccionado.getHoraFin();
+
+        List<CamionDTO> camionesDisponibles = navegador.obtenerCamionesLibres(fechaDate, horaInicio, horaFin);
+        cargarTablaCamiones(camionesDisponibles);
+    }
+
+    private class RangoFechas {
+        private final String etiqueta;
+        private final LocalDate fecha;
+
+        public RangoFechas(String etiqueta, LocalDate fecha) {
+            this.etiqueta = etiqueta;
+            this.fecha = fecha;
+        }
+
+        public LocalDate getFecha() {
+            return fecha;
+        }
+
+        @Override
+        public String toString() {
+            return etiqueta;
+        }
+    }
+
+    private class RangoHorario {
+        private final String etiqueta;
+        private final LocalTime horaInicio;
+        private final LocalTime horaFin;
+
+        public RangoHorario(String etiqueta, LocalTime horaInicio, LocalTime horaFin) {
+            this.etiqueta = etiqueta;
+            this.horaInicio = horaInicio;
+            this.horaFin = horaFin;
+        }
+
+        public LocalTime getHoraInicio() {
+            return horaInicio;
+        }
+
+        public LocalTime getHoraFin() {
+            return horaFin;
+        }
+
+        @Override
+        public String toString() {
+            return etiqueta;
+        }
+    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnConfirmarEntrega;
     private javax.swing.JButton btnRegresar;
-    private javax.swing.JComboBox<String> cmbFechas;
-    private javax.swing.JComboBox<String> cmbHorarioEntrega;
+    private javax.swing.JComboBox<RangoFechas> cmbFechas;
+    private javax.swing.JComboBox<RangoHorario> cmbHorarioEntrega;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -240,6 +453,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
     private javax.swing.JLabel lblColonia;
     private javax.swing.JLabel lblNum;
     private javax.swing.JLabel lblPesoTotal;
-    private javax.swing.JTable tblVehiculos;
+    private javax.swing.JLabel lblSumaCapacidad;
+    private javax.swing.JTable tblCamiones;
     // End of variables declaration//GEN-END:variables
 }
