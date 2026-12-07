@@ -11,6 +11,8 @@ import dtos.OrdenEntregaDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.IOrdenEntregaBO;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -48,6 +50,17 @@ public class OrdenEntregaBO implements IOrdenEntregaBO {
             return OrdenEntregaAdaptador.listaDTOS(ordenEntregaDAO.obtenerOrdenesEntrega());
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
-        }    }
+        }    
+    }
+
+    @Override
+    public List<OrdenEntregaDTO> obtenerOrdenesEnHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) throws NegocioException {
+        try {
+            List<OrdenEntrega> ordenes = ordenEntregaDAO.obtenerOrdenesEnHorario(fecha, horaInicio, horaFin);
+            return OrdenEntregaAdaptador.listaDTOS(ordenes);
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }     
+    }
     
 }
