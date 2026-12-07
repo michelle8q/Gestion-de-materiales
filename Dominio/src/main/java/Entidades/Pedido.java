@@ -19,8 +19,9 @@ public class Pedido {
     private float total;
     private Cliente cliente;
     private List<DetallePedido> detalles;
+    private Direccion direccion;
 
-    public Pedido(int idPedido, String tipoEntrega, Date fecha, String estado, float total, Cliente cliente, List<DetallePedido> detalles) {
+    public Pedido(int idPedido, String tipoEntrega, Date fecha, String estado, float total, Cliente cliente, List<DetallePedido> detalles, Direccion direccion) {
         this.idPedido = idPedido;
         this.tipoEntrega = tipoEntrega;
         this.fecha = fecha;
@@ -28,6 +29,7 @@ public class Pedido {
         this.total = total;
         this.cliente = cliente;
         this.detalles = detalles;
+        this.direccion = direccion;
     }
 
     public int getIdPedido() {
@@ -86,5 +88,13 @@ public class Pedido {
         this.detalles = detalles;
     }
 
+    public Direccion getDireccion() {
+        return direccion;
+    }
 
+    public void setDireccion(Direccion direccion) {
+        this.direccion = direccion;
+    }
+
+    
 }

@@ -134,6 +134,7 @@ public class CreacionPedidoTest {
         assertNotNull(pedido);
         assertEquals("CONFIRMADO", pedido.getEstado());
         assertEquals(1, pedido.getDetalles().size());
+        assertEquals(direccion.getIdDireccion(), pedido.getDireccion().getIdDireccion());
     }
     @Test
     public void pedidoAlmacenadoConservaAlClienteTest() {

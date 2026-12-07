@@ -27,7 +27,8 @@ public class PedidoAdaptador {
                 pedidoDTO.getEstado(),
                 pedidoDTO.getTotal(),
                 ClienteAdaptador.convertirAEntidad(pedidoDTO.getCliente()),
-                DetallePedidoAdaptador.listaEntidades(pedidoDTO.getDetalles())
+                DetallePedidoAdaptador.listaEntidades(pedidoDTO.getDetalles()),
+                DireccionAdaptador.convertirAEntidad(pedidoDTO.getDireccion())
         );
     }
     
@@ -43,7 +44,9 @@ public class PedidoAdaptador {
                 pedido.getEstado(),
                 pedido.getTotal(),
                 ClienteAdaptador.convertirADTO(pedido.getCliente()),
-                DetallePedidoAdaptador.listaDTOS(pedido.getDetalles())
+                DetallePedidoAdaptador.listaDTOS(pedido.getDetalles()),
+                DireccionAdaptador.convertirADTO(pedido.getDireccion())
+
         );
         
     }

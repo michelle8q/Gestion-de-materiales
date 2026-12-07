@@ -70,9 +70,10 @@ public class GestorPedido {
         detalles.add(new DetallePedidoDTO(detalle.getMaterial(), detalle.getCantidad(), 
                 detalle.getPrecioUnitario(), detalle.getCantidad() * detalle.getPrecioUnitario()));
         }
+   
         
         PedidoDTO pedido = new PedidoDTO(0, cotizacion.getTipoEntrega(), new Date(), "CONFIRMADO",
-                           cotizacion.getTotal(), propuesta.getCliente(), detalles);
+                           cotizacion.getTotal(), propuesta.getCliente(), detalles, direccionActual);
         
         PedidoDTO pedidoAlmacenado = pedidoBO.guardarPedido(pedido);
         
