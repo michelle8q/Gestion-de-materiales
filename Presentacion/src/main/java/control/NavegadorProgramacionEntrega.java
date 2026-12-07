@@ -6,7 +6,10 @@ package control;
 
 import GestionEntrega.ISubsistemaGestionEntregaFachada;
 import GestionEntrega.SubsistemaGestionEntregaFachada;
+import dtos.CamionDTO;
 import dtos.PedidoDTO;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 import pantallasProgramarEntrega.BC_EntregaConfirmada;
 import pantallasProgramarEntrega.BC_PedidosConfirmados;
@@ -59,6 +62,10 @@ public class NavegadorProgramacionEntrega {
     
     public PedidoDTO buscarPedidoPorTelefono(String telefono) {
         return subsistemaGestionEntrega.buscarPedidoPorTelefono(telefono);
+    }
+    
+    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        return subsistemaGestionEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
 
 }
