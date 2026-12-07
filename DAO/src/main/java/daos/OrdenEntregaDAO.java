@@ -8,6 +8,10 @@ import Entidades.OrdenEntrega;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.IOrdenEntregaDAO;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -46,5 +50,27 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
         }
         return ordenes;    
     }
-    
+
+    @Override
+    public List<OrdenEntrega> filtrarOrdenesHorario(List<OrdenEntrega> ordenes, Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {
+        List<OrdenEntrega> enHorario = new ArrayList<>();
+        for(int i = 0; i < ordenes.size(); i++) {
+            if("CONFIRMADA".equals(ordenes.get(i).getEstado()) && ordenes.get(i).getFecha().equals(fecha) && horaInicio.isBefore(ordenes.get(i).getHoraEntrega())
+                && ordenes.get(i).getHoraInicio().isBefore(horaFin)) {
+                enHorario.add(ordenes.get(i));
+            }
+        }
+        
+        return enHorario;
+    }
+
+    @Override
+    public List<OrdenEntrega> obtenerOrdenesEnHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {
+        List<OrdenEntrega> ordenes = obtenerOrdenesEntrega();
+        if(ordenes == null) {
+            throw new PersistenciaException("No se encontraron ordenes en entrega");
+        }
+        return filtrarOrdenesHorario(ordenes, fecha, horaInicio, horaFin);       
+    }
+        
 }

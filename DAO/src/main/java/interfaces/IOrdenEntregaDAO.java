@@ -6,6 +6,9 @@ package interfaces;
 
 import Entidades.OrdenEntrega;
 import excepciones.PersistenciaException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -14,5 +17,7 @@ import java.util.List;
  */
 public interface IOrdenEntregaDAO {
     OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) throws PersistenciaException;
+    List<OrdenEntrega> obtenerOrdenesEnHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException;
     List<OrdenEntrega> obtenerOrdenesEntrega() throws PersistenciaException;
+    List<OrdenEntrega> filtrarOrdenesHorario(List<OrdenEntrega> ordenes, Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException;
 }
