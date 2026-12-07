@@ -15,6 +15,7 @@ import interfaces.ICamioneroBO;
 import interfaces.IOrdenEntregaBO;
 import interfaces.IPedidoBO;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import objetosNegocio.CamionBO;
@@ -64,6 +65,41 @@ public class GestorOrdenEntrega {
             throw new GestionEntregaException("Error: la capacidad es insuficiente");
         }
         
+    }
+    
+    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        List<CamionDTO> camiones = camionBO.consultarCamiones();
+        List<OrdenEntregaDTO> ordenesEnHorario = ordenEntregaBO.obtenerOrdenesEnHorario(fecha, horaInicio, horaFin);
+        
+        return filtrarCamionesLibres(camiones, ordenesEnHorario);
+    }
+    
+    private List<CamionDTO> filtrarCamionesLibres(List<CamionDTO> camiones,  List<OrdenEntregaDTO> ordenesEnHorario) {
+        List<CamionDTO> camionesLibres = new ArrayList<>();
+        for(int i = 0; i < camiones.size(); i++) {
+            if(!validarCamionAsignado(camiones.get(i), ordenesEnHorario)) {
+                camionesLibres.add(camiones.get(i));
+            }
+        }
+        return camionesLibres;
+    }
+    
+    private boolean validarCamionAsignado(CamionDTO camion, List<OrdenEntregaDTO> ordenesEnHorario) {
+        for(int i = 0; i < ordenesEnHorario.size(); i++) {
+            if(buscarCamionEnOrdenEntrega(camion, ordenesEnHorario.get(i).getCamiones())) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    private boolean buscarCamionEnOrdenEntrega(CamionDTO camion, List<CamionDTO> camiones) {
+        for(int i = 0; i < camiones.size(); i++) {
+            if(camiones.get(i).getIdCamion() == camion.getIdCamion()) {
+                return true;
+            }
+        }
+         return false;
     }
     
  

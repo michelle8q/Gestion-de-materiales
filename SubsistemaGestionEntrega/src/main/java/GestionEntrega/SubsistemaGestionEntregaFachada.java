@@ -48,8 +48,8 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        return gestorOrdenEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
 
     @Override
