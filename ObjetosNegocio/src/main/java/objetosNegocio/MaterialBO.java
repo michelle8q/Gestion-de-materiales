@@ -89,6 +89,15 @@ public class MaterialBO implements IMaterialBO {
             throw new NegocioException(e.getMessage());
         }
     }
+
+    @Override
+    public float consultarPesoPorMaterial(int idMaterial) throws NegocioException {
+        try {
+            return materialDAO.consultarMaterialPorId(idMaterial).getPesoUnidad();
+        } catch (PersistenciaException e){
+            throw new NegocioException(e.getMessage());
+        }    
+    }
     
     
     

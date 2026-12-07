@@ -27,7 +27,8 @@ public class MaterialAdaptador {
                     materialDTO.getPrecioUnitario(),
                     materialDTO.getUnidadMedida(),               
                     materialDTO.getCantidadDisponible(),
-                    materialDTO.getTipo()
+                    materialDTO.getTipo(),
+                    materialDTO.getPesoUnidad()
                    
         );
     }
@@ -44,7 +45,8 @@ public class MaterialAdaptador {
                     material.getPrecioUnitario(),
                     material.getUnidadMedida(),
                     material.getCantidadDisponible(),
-                    material.getTipo()                 
+                    material.getTipo(),
+                    material.getPesoUnidad()
         );
     }
     

@@ -18,4 +18,5 @@ public interface IMaterialBO {
     List<MaterialDTO> consultarMateriales();
     int obtenerCantidadMaterial(MaterialDTO material) throws NegocioException;
     boolean validarMaterialDisponible(MaterialDTO material, int cantidad) throws NegocioException;
+    float consultarPesoPorMaterial(int idMaterial) throws NegocioException;
 }

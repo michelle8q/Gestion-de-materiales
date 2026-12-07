@@ -72,5 +72,15 @@ public class MaterialDAO implements IMaterialDAO {
         return materialConsultado;  
     }
 
+    @Override
+    public float consultarPesoPorMaterial(int idMaterial) throws PersistenciaException {
+        float materialConsultado = Almacen.consultarPesoPorMaterial(idMaterial);
+
+        if(materialConsultado  < 0) {
+           throw new PersistenciaException("La capacidad es invalida");
+        }
+        
+        return materialConsultado;      }
+
 
 }

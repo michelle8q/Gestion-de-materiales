@@ -17,6 +17,8 @@ public class MaterialDTO {
     private int cantidadDisponible;
     private String tipo;
     private int stockMinimo = 20;
+    private float pesoUnidad;
+
 
     public MaterialDTO() {
     }
@@ -31,7 +33,7 @@ public class MaterialDTO {
         this.tipo = obtenerTipo(nombre);
     }
 
-    public MaterialDTO(int idMaterial, String nombre, String marca, float precioUnitario, String unidadMedida, int cantidadDisponible, String tipo) {
+    public MaterialDTO(int idMaterial, String nombre, String marca, float precioUnitario, String unidadMedida, int cantidadDisponible, String tipo, float pesoUnidad) {
         this.idMaterial = idMaterial;
         this.nombre = nombre;
         this.marca = marca;
@@ -39,6 +41,7 @@ public class MaterialDTO {
         this.unidadMedida = unidadMedida;
         this.cantidadDisponible = cantidadDisponible;
         this.tipo = tipo;
+        this.pesoUnidad = pesoUnidad;
     }
 
     private static String obtenerTipo(String nombre) {
@@ -126,4 +129,14 @@ public class MaterialDTO {
 
         this.stockMinimo = stockMinimo;
     }
+
+    public float getPesoUnidad() {
+        return pesoUnidad;
+    }
+
+    public void setPesoUnidad(float pesoUnidad) {
+        this.pesoUnidad = pesoUnidad;
+    }
+    
+    
 }

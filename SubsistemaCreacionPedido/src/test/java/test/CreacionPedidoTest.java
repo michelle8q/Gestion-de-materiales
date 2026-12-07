@@ -42,7 +42,7 @@ public class CreacionPedidoTest {
         gestorPedido = new GestorPedido();
         
         ClienteDTO cliente = new ClienteDTO(1, "Michelle", "Castillo", "Vizcarra", "1234567890");  
-        MaterialDTO material = new MaterialDTO(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block");
+        MaterialDTO material = new MaterialDTO(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block", 12f);
         
         propuestaActual.setCliente(cliente);
         propuestaActual.getDetalles().add(new DetallePropuestaDTO(material, 2, 12f));        

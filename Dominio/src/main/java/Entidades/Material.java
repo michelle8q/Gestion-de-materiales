@@ -17,8 +17,9 @@ public class Material {
     private int cantidadDisponible;
     private String tipo;
     private int stockMinimo = 20;
+    private float pesoUnidad;
 
-    public Material(int idMaterial, String nombre, String marca, float precioUnitario, String unidadMedida, int cantidadDisponible, String tipo) {
+    public Material(int idMaterial, String nombre, String marca, float precioUnitario, String unidadMedida, int cantidadDisponible, String tipo, float pesoUnidad) {
         this.idMaterial = idMaterial;
         this.nombre = nombre;
         this.marca = marca;
@@ -26,6 +27,7 @@ public class Material {
         this.unidadMedida = unidadMedida;
         this.cantidadDisponible = cantidadDisponible;
         this.tipo = tipo;
+        this.pesoUnidad = pesoUnidad;
     }
 
     public int getIdMaterial() {
@@ -90,6 +92,14 @@ public class Material {
 
     public void setStockMinimo(int stockMinimo) {
         this.stockMinimo = stockMinimo;
+    }
+
+    public float getPesoUnidad() {
+        return pesoUnidad;
+    }
+
+    public void setPesoUnidad(float pesoUnidad) {
+        this.pesoUnidad = pesoUnidad;
     }
     
     

@@ -41,10 +41,10 @@ public class Almacen {
     static {
         clientes.add(new Cliente(1, "Michelle", "Castillo", "Vizcarra", "1234567890"));
         direcciones.add(new Direccion(1, 1, "Mar amarillo", "Prados del Tepeyac", 123, 54678));
-        materiales.add(new Material(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block"));
-        materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
-        materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
-        materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento"));
+        materiales.add(new Material(1, "Block de construccion", "cualquiera", 12f, "pieza", 500, "Block", 12f));
+        materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla", 0.56f));
+        materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento", 25f));
+        materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento", 25f));
         camioneros.add(new Camionero(1, "Mario", "Gallegos", "Martinez"));
         camioneros.add(new Camionero(2, "Jose", "Cueva", "Camacho"));
         camioneros.add(new Camionero(1, "Eric", "Gastelum", "Osuna"));      
@@ -271,6 +271,15 @@ public class Almacen {
         }
         return 0;       
     }    
+    
+    public static float consultarPesoPorMaterial(int idMaterial) {
+        for(int i = 0; i < materiales.size(); i++){
+            if(materiales.get(i).getIdMaterial() == idMaterial){
+                return materiales.get(i).getPesoUnidad();
+            }
+        }
+        return 0;          
+    }
     
     
 }
