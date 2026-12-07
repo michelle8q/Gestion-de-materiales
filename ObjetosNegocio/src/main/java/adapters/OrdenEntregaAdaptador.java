@@ -6,6 +6,8 @@ package adapters;
 
 import Entidades.OrdenEntrega;
 import dtos.OrdenEntregaDTO;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -49,6 +51,16 @@ public class OrdenEntregaAdaptador {
                 DireccionAdaptador.convertirADTO(ordenEntrega.getDireccion()),
                 ordenEntrega.getEstado()
         );
+    }
+    
+    public static List<OrdenEntregaDTO> listaDTOS(List<OrdenEntrega> ordenes) {
+        List<OrdenEntregaDTO> dtos = new ArrayList<>();
+        
+        for(int i= 0; i < ordenes.size(); i++) {
+            dtos.add(convertirADTO(ordenes.get(i)));
+        }
+        
+        return dtos;
     }
        
 }

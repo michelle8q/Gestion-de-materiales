@@ -6,6 +6,7 @@ package interfaces;
 
 import Entidades.OrdenEntrega;
 import excepciones.PersistenciaException;
+import java.util.List;
 
 /**
  *
@@ -13,4 +14,5 @@ import excepciones.PersistenciaException;
  */
 public interface IOrdenEntregaDAO {
     OrdenEntrega guardarOrdenEntrega(OrdenEntrega ordenEntrega) throws PersistenciaException;
+    List<OrdenEntrega> obtenerOrdenesEntrega() throws PersistenciaException;
 }

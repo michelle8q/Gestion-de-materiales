@@ -6,6 +6,7 @@ package interfaces;
 
 import dtos.OrdenEntregaDTO;
 import excepciones.NegocioException;
+import java.util.List;
 
 /**
  *
@@ -13,4 +14,5 @@ import excepciones.NegocioException;
  */
 public interface IOrdenEntregaBO {
     OrdenEntregaDTO guardarOrdenEntrega(OrdenEntregaDTO ordenEntrega) throws NegocioException;
+    List<OrdenEntregaDTO> obtenerOrdenesEntrega() throws NegocioException;
 }

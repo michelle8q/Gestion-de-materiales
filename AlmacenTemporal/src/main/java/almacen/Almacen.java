@@ -247,6 +247,17 @@ public class Almacen {
         return ordenEntrega;
     }
     
+    public static List<OrdenEntrega> obtenerOrdenesEntrega() {
+        List<OrdenEntrega> confirmado = new ArrayList<>();
+        
+        for(int i = 0; i<ordenesEntrega.size(); i++) {
+            if(ordenesEntrega.get(i).getEstado().equals("CONFIRMADO")) {
+                confirmado.add(ordenesEntrega.get(i));
+            }
+        }
+        return confirmado;
+    }
+    
     public static List<Camion> obtenerCamiones() {
         return new ArrayList<>(camiones);
     }

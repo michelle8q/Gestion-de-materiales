@@ -11,6 +11,7 @@ import dtos.OrdenEntregaDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.IOrdenEntregaBO;
+import java.util.List;
 
 /**
  *
@@ -36,6 +37,15 @@ public class OrdenEntregaBO implements IOrdenEntregaBO {
         try {
             OrdenEntrega guardada = ordenEntregaDAO.guardarOrdenEntrega(OrdenEntregaAdaptador.convertirAEntidad(ordenEntrega));
             return OrdenEntregaAdaptador.convertirADTO(guardada);
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }    
+    }
+
+    @Override
+    public List<OrdenEntregaDTO> obtenerOrdenesEntrega() throws NegocioException {
+        try { 
+            return OrdenEntregaAdaptador.listaDTOS(ordenEntregaDAO.obtenerOrdenesEntrega());
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
         }    }
