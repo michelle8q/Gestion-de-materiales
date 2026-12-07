@@ -48,7 +48,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-    public List<CamionDTO> obtenerCamionesLibres() {
+    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
@@ -58,7 +58,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-    public List<CamioneroDTO> obtenerCamioneros() {
+    public List<CamioneroDTO> obtenerCamioneros(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
