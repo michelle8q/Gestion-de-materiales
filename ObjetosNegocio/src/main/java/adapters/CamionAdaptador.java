@@ -45,5 +45,14 @@ public class CamionAdaptador {
         
         return dtos;
     }
- 
+    
+    public static List<Camion> listaEntidades(List<CamionDTO> camiones) {
+        List<Camion> entidades = new ArrayList<>();
+        
+        for(int i= 0; i < camiones.size(); i++) {
+            entidades.add(convertirAEntidad(camiones.get(i)));
+        }
+        
+        return entidades;
+    }
 }

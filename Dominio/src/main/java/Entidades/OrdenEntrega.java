@@ -6,6 +6,7 @@ package Entidades;
 
 import java.time.LocalTime;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -14,8 +15,8 @@ import java.util.Date;
 public class OrdenEntrega {
     private int idOrdenEntrega;
     private Pedido pedido;
-    private Camion camion;
-    private Camionero camionero;
+    private List<Camion> camiones;
+    private List<Camionero> camioneros;
     private Date fecha;
     private Date fechaEntrega;
     private LocalTime horaInicio;
@@ -23,10 +24,10 @@ public class OrdenEntrega {
     private Direccion direccion;
     private String estado;
 
-    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, Camion camion, Camionero camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
+    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, List<Camion> camiones, List<Camionero> camioneros, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
         this.pedido = pedido;
-        this.camion = camion;
-        this.camionero = camionero;
+        this.camiones = camiones;
+        this.camioneros = camioneros;
         this.fecha = fecha;
         this.fechaEntrega = fechaEntrega;
         this.horaInicio = horaInicio;
@@ -44,20 +45,20 @@ public class OrdenEntrega {
         this.pedido = pedido;
     }
 
-    public Camion getCamion() {
-        return camion;
+    public List<Camion> getCamiones() {
+        return camiones;
     }
 
-    public void setCamion(Camion camion) {
-        this.camion = camion;
+    public void setCamiones(List<Camion> camiones) {
+        this.camiones = camiones;
     }
 
-    public Camionero getCamionero() {
-        return camionero;
+    public List<Camionero> getCamioneros() {
+        return camioneros;
     }
 
-    public void setCamionero(Camionero camionero) {
-        this.camionero = camionero;
+    public void setCamioneros(List<Camionero> camioneros) {
+        this.camioneros = camioneros;
     }
 
     public Date getFecha() {
