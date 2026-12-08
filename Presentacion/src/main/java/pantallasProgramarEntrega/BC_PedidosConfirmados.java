@@ -185,6 +185,7 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
         List<PedidoDTO> pedidos = new ArrayList<>();
         try {
             PedidoDTO pedido = navegador.buscarPedidoPorTelefono(telefono);
+            pedidos.add(pedido);
         } catch (RuntimeException e){
             JOptionPane.showMessageDialog(this, e.getMessage());
         }

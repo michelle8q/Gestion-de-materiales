@@ -56,7 +56,7 @@ public class GestorOrdenEntrega {
     
     public PedidoDTO buscarPedidoPorTelefono(String telefono) {
         PedidoDTO pedido = pedidoBO.consultarPedidoPorTelefono(telefono);
-        if(!"CONFIRMADO".equals(pedido.getEstado())) {
+        if(!"CONFIRMADO".equals(pedido.getEstado()) || !"DOMICILIO".equals(pedido.getFormaSuministro())) {
             throw new GestionEntregaException("El pedido con el numero ingresado no es un pedido a domicilio por programar.");
         }
         
