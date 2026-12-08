@@ -10,6 +10,7 @@ import dtos.DetallePedidoDTO;
 import dtos.DireccionDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
+import dtos.PedidoSeleccionadoDTO;
 import excepciones.GestionEntregaException;
 import interfaces.ICamionBO;
 import interfaces.ICamioneroBO;
@@ -62,13 +63,13 @@ public class GestorOrdenEntrega {
         return pedido;
     }
     
-    public PedidoDTO seleccionarPedido(int idPedido) {
+    public PedidoSeleccionadoDTO seleccionarPedido(int idPedido) {
         PedidoDTO pedido = pedidoBO.consultarPedido(idPedido);
         if(pedido == null) {
             throw new GestionEntregaException("No se encontro el pedido");
         }
         
-        return pedido;
+        return new PedidoSeleccionadoDTO(pedido, calcularPesoTotalMateriales(pedido));
     }
     
     private float calcularPesoTotalMateriales(PedidoDTO pedido) {

@@ -8,6 +8,7 @@ import dtos.CamionDTO;
 import dtos.CamioneroDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
+import dtos.PedidoSeleccionadoDTO;
 import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
@@ -22,7 +23,7 @@ public interface ISubsistemaGestionEntregaFachada {
     float quitarCamionSeleccionado(int idCamion);
     OrdenEntregaDTO confirmarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal);
     List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);
-    PedidoDTO seleccionarPedido(int idPedido);
+    PedidoSeleccionadoDTO seleccionarPedido(int idPedido);
     List<CamioneroDTO> obtenerCamioneros(Date fecha, LocalTime horaInicio, LocalTime horaFin);
     PedidoDTO buscarPedidoPorTelefono(String telefono);
 }

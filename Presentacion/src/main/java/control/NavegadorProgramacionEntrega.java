@@ -8,6 +8,7 @@ import GestionEntrega.ISubsistemaGestionEntregaFachada;
 import GestionEntrega.SubsistemaGestionEntregaFachada;
 import dtos.CamionDTO;
 import dtos.PedidoDTO;
+import dtos.PedidoSeleccionadoDTO;
 import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
@@ -39,11 +40,10 @@ public class NavegadorProgramacionEntrega {
         navegadorPrincipal.cambiarPanel(pedidosConfirmados);    
     }
     
-    public void mostrarProgramacionEntrega() {
-        if(programacionEntrega == null) {
-           programacionEntrega = new BC_ProgramacionEntrega(this);
-        }
-        navegadorPrincipal.cambiarPanel(programacionEntrega);    
+    public void mostrarProgramacionEntrega(int idPedido) {
+        PedidoSeleccionadoDTO pedidoSeleccionado = subsistemaGestionEntrega.seleccionarPedido(idPedido);
+        programacionEntrega = new BC_ProgramacionEntrega(this, pedidoSeleccionado);
+        navegadorPrincipal.cambiarPanel(programacionEntrega);   
     }        
     
     public void mostrarEntregaProgramada() {
@@ -67,5 +67,4 @@ public class NavegadorProgramacionEntrega {
     public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         return subsistemaGestionEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
-
 }

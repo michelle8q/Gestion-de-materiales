@@ -8,6 +8,7 @@ import dtos.CamionDTO;
 import dtos.CamioneroDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
+import dtos.PedidoSeleccionadoDTO;
 import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
@@ -53,8 +54,8 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-    public PedidoDTO seleccionarPedido(int idPedido) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public PedidoSeleccionadoDTO seleccionarPedido(int idPedido) {
+        return gestorOrdenEntrega.seleccionarPedido(idPedido);
     }
 
     @Override

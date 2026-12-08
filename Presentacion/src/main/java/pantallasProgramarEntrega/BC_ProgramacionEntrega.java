@@ -6,6 +6,8 @@ package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
 import dtos.CamionDTO;
+import dtos.DireccionDTO;
+import dtos.PedidoSeleccionadoDTO;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -29,9 +31,10 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
     /**
      * Creates new form BC_ProgramacionEntrega
      */
-    public BC_ProgramacionEntrega(NavegadorProgramacionEntrega navegador) {
+    public BC_ProgramacionEntrega(NavegadorProgramacionEntrega navegador, PedidoSeleccionadoDTO pedidoSeleccionado) {
         initComponents();
         this.navegador = navegador;
+        mostrarPedido(pedidoSeleccionado);
     }
 
     /**
@@ -242,8 +245,18 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         navegador.mostrarListaPedidosConfirmados();
     }//GEN-LAST:event_btnRegresarActionPerformed
 
+    private void mostrarPedido(PedidoSeleccionadoDTO pedidoSeleccionado) {
+        pesoTotalPedido = pedidoSeleccionado.getPesoTotal();
+        lblPesoTotal.setText(pesoTotalPedido + " kg");
+        DireccionDTO direccion = pedidoSeleccionado.getPedido().getDireccion();
+        lblCalle.setText(direccion.getCalle());
+        lblColonia.setText(direccion.getColonia());
+        lblNum.setText(String.valueOf(direccion.getNumero()));
+        lblCP.setText(String.valueOf(direccion.getCp()));
+    }
+    
     private List<CamionDTO> camionesMostrados = new ArrayList<>();
-    private double pesoTotalPedido;
+    private float pesoTotalPedido;
 
     private void cargarTablaCamiones(List<CamionDTO> camiones) {
        camionesMostrados.clear();

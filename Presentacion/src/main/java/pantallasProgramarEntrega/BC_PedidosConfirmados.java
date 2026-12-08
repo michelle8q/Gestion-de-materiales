@@ -161,7 +161,17 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnProgramarEntregaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProgramarEntregaActionPerformed
-        navegador.mostrarProgramacionEntrega();
+        int fila = tblPedidos.getSelectedRow();
+        if(fila < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona un pedido de la tabla.");
+            return;
+        }
+        int idPedido = (int) tblPedidos.getValueAt(fila, 0);
+        try {
+            navegador.mostrarProgramacionEntrega(idPedido);
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(this, "No fue posible seleccionar el pedido: " + e.getMessage());
+        }
     }//GEN-LAST:event_btnProgramarEntregaActionPerformed
 
     private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
