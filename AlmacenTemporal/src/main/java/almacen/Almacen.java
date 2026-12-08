@@ -188,11 +188,14 @@ public class Almacen {
     }
     
     public static List<Pedido> obtenerPedidosConfirmados() {
+        List<Pedido> confirmados = new ArrayList<>();
+        
         for(int i = 0; i<pedidos.size(); i++) {
-            if(pedidos.get(i).getEstado().equals("CONFIRMADO"))
-                return new ArrayList<>(pedidos);
+            if("CONFIRMADO".equals(pedidos.get(i).getEstado())) {
+                confirmados.add(pedidos.get(i));
+            }
         }
-        return null;
+        return confirmados;
     }
     
     public static Pedido consultarPedidoPorId(int idPedido) {
