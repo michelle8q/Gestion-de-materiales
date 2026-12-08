@@ -67,4 +67,13 @@ public class NavegadorProgramacionEntrega {
     public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         return subsistemaGestionEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
+    
+    public float agregarCamionSeleccionado(int idCamion) {
+        return subsistemaGestionEntrega.agregarCamionSeleccionado(idCamion);
+    }
+   
+    public float quitarCamionSeleccionado(int idCamion) {
+        return subsistemaGestionEntrega.quitarCamionSeleccionado(idCamion);
+    }
+
 }

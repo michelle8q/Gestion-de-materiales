@@ -35,12 +35,12 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public float agregarCamionSeleccionado(int idCamion) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return gestorOrdenEntrega.agregarCamionSeleccionado(idCamion);
     }
 
     @Override
     public float quitarCamionSeleccionado(int idCamion) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return gestorOrdenEntrega.quitarCamionSeleccionado(idCamion);
     }
 
     @Override

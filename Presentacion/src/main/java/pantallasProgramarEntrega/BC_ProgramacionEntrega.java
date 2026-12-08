@@ -311,32 +311,24 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
        tblCamiones.setModel(modelo);
 
        modelo.addTableModelListener(e -> {
-           if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 4) {
-               actualizarSumaCapacidadSeleccionada();
-           }
-       });
-
-       actualizarSumaCapacidadSeleccionada();
+       if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 4) {
+            int fila = e.getFirstRow();
+            int idCamion = camionesMostrados.get(fila).getIdCamion();
+            boolean marcado = Boolean.TRUE.equals(modelo.getValueAt(fila, 4));
+            float suma;
+            if (marcado) {
+                suma = navegador.agregarCamionSeleccionado(idCamion);
+            } else {
+                suma = navegador.quitarCamionSeleccionado(idCamion);
+            }
+            mostrarSumaCapacidad(suma);
+        }
+    });
    }
 
-   private void actualizarSumaCapacidadSeleccionada() {
-       TableModel modelo = tblCamiones.getModel();
-       double sumaSeleccionada = 0.0;
-
-       for (int fila = 0; fila < modelo.getRowCount(); fila++) {
-           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 4);
-
-           if (Boolean.TRUE.equals(seleccionado)
-                   && fila < camionesMostrados.size()) {
-               sumaSeleccionada += camionesMostrados.get(fila).getCapacidad();
-           }
-       }
-
-       lblSumaCapacidad.setText(
-           "Suma de capacidad seleccionada: "
-           + sumaSeleccionada + " de " + pesoTotalPedido + " kg"
-       );
-   }
+    private void mostrarSumaCapacidad(float suma) {
+        lblSumaCapacidad.setText("Suma de capacidad seleccionada: "+ suma + " de " + pesoTotalPedido + " kg");
+    }
 
    private List<CamionDTO> obtenerCamionesSeleccionados() {
        List<CamionDTO> seleccionados = new ArrayList<>();

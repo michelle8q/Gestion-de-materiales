@@ -34,6 +34,7 @@ public class GestorOrdenEntrega {
     private ICamionBO camionBO;
     private ICamioneroBO camioneroBO;
     private IPedidoBO pedidoBO;
+    private List<CamionDTO> camionesSeleccionados = new ArrayList<>();
 
     public GestorOrdenEntrega() {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
@@ -68,7 +69,7 @@ public class GestorOrdenEntrega {
         if(pedido == null) {
             throw new GestionEntregaException("No se encontro el pedido");
         }
-        
+        camionesSeleccionados.clear();
         return new PedidoSeleccionadoDTO(pedido, calcularPesoTotalMateriales(pedido));
     }
     
@@ -145,6 +146,34 @@ public class GestorOrdenEntrega {
             }
         }
          return false;
+    }
+    
+    public float quitarCamionSeleccionado(int idCamion) {
+        for(int i = 0; i < camionesSeleccionados.size(); i++) {
+            if(camionesSeleccionados.get(i).getIdCamion() == idCamion) {
+                camionesSeleccionados.remove(i);
+                break;
+            }
+        }
+        return sumarCapacidadSeleccionada();
+    }
+    
+    private float sumarCapacidadSeleccionada() {
+        float suma = 0;
+        for(int i = 0; i < camionesSeleccionados.size(); i++) {
+            suma += camionesSeleccionados.get(i).getCapacidad();
+        }
+        return suma;
+    }
+    
+    public float agregarCamionSeleccionado(int idCamion) {
+        CamionDTO camion = camionBO.consultarCamionPorId(idCamion);
+        if(camion == null) {
+            throw new GestionEntregaException("No se encontro el camion");
+        }
+        quitarCamionSeleccionado(idCamion);
+        camionesSeleccionados.add(camion);
+        return sumarCapacidadSeleccionada();
     }
     
  
