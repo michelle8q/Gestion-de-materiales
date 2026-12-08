@@ -6,6 +6,7 @@ package GestionEntrega;
 
 import dtos.CamionDTO;
 import dtos.CamioneroDTO;
+import dtos.DetallePedidoDTO;
 import dtos.DireccionDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
@@ -46,6 +47,36 @@ public class GestorOrdenEntrega {
     
     public PedidoDTO buscarPedidoPorTelefono(String telefono) {
         return pedidoBO.consultarPedidoPorTelefono(telefono);
+    }
+    
+    public PedidoDTO seleccionarPedido(int idPedido) {
+        PedidoDTO pedido = pedidoBO.consultarPedido(idPedido);
+        if(pedido == null) {
+            throw new GestionEntregaException("No se encontro el pedido");
+        }
+        
+        return pedido;
+    }
+    
+    private float calcularPesoTotalMateriales(PedidoDTO pedido) {
+        float pesoTotal = 0.0f;
+        
+        if(pedido == null) {
+            throw new GestionEntregaException("Error, el pedido esta vacio.");
+        }
+        
+        if(pedido.getDetalles() == null || pedido.getDetalles().isEmpty()) {
+            throw new GestionEntregaException("Error, el pedido no tiene materiales para calcular el peso.");
+        }
+        
+        for(int i = 0; i < pedido.getDetalles().size(); i++) {
+            DetallePedidoDTO detalle = pedido.getDetalles().get(i);
+            
+            if(detalle != null && detalle.getMaterial() != null) {
+               pesoTotal += detalle.getCantidad() * detalle.getMaterial().getPesoUnidad();
+            }
+        }
+        return pesoTotal;
     }
     
     private OrdenEntregaDTO crearOrdenEntrega(int id, PedidoDTO pedido, List<CamionDTO> camiones, List<CamioneroDTO> camioneros, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {

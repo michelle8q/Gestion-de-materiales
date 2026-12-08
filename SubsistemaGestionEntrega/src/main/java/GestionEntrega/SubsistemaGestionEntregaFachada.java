@@ -48,7 +48,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         return gestorOrdenEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
 
