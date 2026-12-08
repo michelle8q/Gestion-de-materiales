@@ -47,7 +47,10 @@ public class Almacen {
         materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento", 25f));
         camioneros.add(new Camionero(1, "Mario", "Gallegos", "Martinez"));
         camioneros.add(new Camionero(2, "Jose", "Cueva", "Camacho"));
-        camioneros.add(new Camionero(1, "Eric", "Gastelum", "Osuna"));      
+        camioneros.add(new Camionero(3, "Eric", "Gastelum", "Osuna"));   
+        camiones.add(new Camion(1, 3000f));
+        camiones.add(new Camion(2, 1500f));
+        camiones.add(new Camion(3, 800f));
     }
     
     public static Cliente obtenerCliente() {

@@ -35,6 +35,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         initComponents();
         this.navegador = navegador;
         mostrarPedido(pedidoSeleccionado);
+        inicializarProgramacion();
     }
 
     /**
@@ -277,7 +278,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
        ) {
            @Override
            public Class<?> getColumnClass(int columnIndex) {
-               if (columnIndex == 5) {
+               if (columnIndex == 4) {
                    return Boolean.class;
                }
                return super.getColumnClass(columnIndex);
@@ -285,14 +286,9 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
 
            @Override
            public boolean isCellEditable(int row, int column) {
-               if (column != 5) {
-                   return false;
+                   return column == 4;
                }
-
-               String disponibilidad = String.valueOf(getValueAt(row, 3));
-               return !"Ocupado".equalsIgnoreCase(disponibilidad);
-           }
-       };
+            };
 
        for (CamionDTO camion : camionesMostrados) {
            double capacidad = camion.getCapacidad();
@@ -315,7 +311,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
        tblCamiones.setModel(modelo);
 
        modelo.addTableModelListener(e -> {
-           if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 5) {
+           if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 4) {
                actualizarSumaCapacidadSeleccionada();
            }
        });
@@ -328,7 +324,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
        double sumaSeleccionada = 0.0;
 
        for (int fila = 0; fila < modelo.getRowCount(); fila++) {
-           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 5);
+           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 4);
 
            if (Boolean.TRUE.equals(seleccionado)
                    && fila < camionesMostrados.size()) {
