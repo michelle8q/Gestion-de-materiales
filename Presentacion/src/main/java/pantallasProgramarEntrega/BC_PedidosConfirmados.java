@@ -11,6 +11,7 @@ import dtos.MaterialDTO;
 import dtos.PedidoDTO;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -172,9 +173,10 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
         // TODO add your handling code here:
         String telefono = txtBuscar.getText().trim();
         List<PedidoDTO> pedidos = new ArrayList<>();
-        PedidoDTO pedido = navegador.buscarPedidoPorTelefono(telefono);
-        if(pedidos != null) {
-            pedidos.add(pedido);
+        try {
+            PedidoDTO pedido = navegador.buscarPedidoPorTelefono(telefono);
+        } catch (RuntimeException e){
+            JOptionPane.showMessageDialog(this, e.getMessage());
         }
         cargarPedidos(pedidos);
     }//GEN-LAST:event_btnBuscarActionPerformed
