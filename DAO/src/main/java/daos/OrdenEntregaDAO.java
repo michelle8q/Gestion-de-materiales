@@ -8,7 +8,9 @@ import Entidades.OrdenEntrega;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.IOrdenEntregaDAO;
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -54,7 +56,7 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
     public List<OrdenEntrega> filtrarOrdenesHorario(List<OrdenEntrega> ordenes, Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {
         List<OrdenEntrega> enHorario = new ArrayList<>();
         for(int i = 0; i < ordenes.size(); i++) {
-            if("PROGRAMADA".equals(ordenes.get(i).getEstado()) && ordenes.get(i).getFecha().equals(fecha) && horaInicio.isBefore(ordenes.get(i).getHoraEntrega())
+            if("PROGRAMADA".equals(ordenes.get(i).getEstado()) && mismoDia(ordenes.get(i).getFechaEntrega(), fecha) && horaInicio.isBefore(ordenes.get(i).getHoraEntrega())
                 && ordenes.get(i).getHoraInicio().isBefore(horaFin)) {
                 enHorario.add(ordenes.get(i));
             }
@@ -62,6 +64,13 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
         
         return enHorario;
     }
+    
+    private boolean mismoDia(Date fecha1, Date fecha2) {
+        LocalDate dia1 = fecha1.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate dia2 = fecha2.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        return dia1.equals(dia2);
+    }
+
 
     @Override
     public List<OrdenEntrega> obtenerOrdenesEnHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {

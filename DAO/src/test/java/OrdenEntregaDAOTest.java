@@ -8,7 +8,6 @@ import Entidades.Material;
 import Entidades.OrdenEntrega;
 import Entidades.Pedido;
 import daos.OrdenEntregaDAO;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -47,9 +46,9 @@ public class OrdenEntregaDAOTest {
         Date fechaEntrega = new Date();
         
         OrdenEntrega orden = new OrdenEntrega(1, pedido, camiones, camioneros, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
-        direccion, "CONFIRMADA");
+        direccion, "PROGRAMADA");
         ordenes.add(orden);
-        List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFecha(), LocalTime.of(10, 0), LocalTime.of(12, 0));
+        List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFechaEntrega(), LocalTime.of(10, 0), LocalTime.of(12, 0));
         
         assertEquals(1, resultado.size());
     }
