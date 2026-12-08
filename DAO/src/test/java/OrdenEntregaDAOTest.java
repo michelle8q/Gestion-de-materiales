@@ -39,13 +39,12 @@ public class OrdenEntregaDAOTest {
         List<DetallePedido> detalles = new ArrayList<>();
         detalles.add(new DetallePedido(mat, 1, 3f, 103f));
         Pedido pedido = new Pedido(1, "DOMICILIO", fecha, "CONFIRMADO", 100f, cliente, detalles, direccion);
-        List<Camion> camiones = new ArrayList<>();
-        camiones.add(new Camion(1, 3000f));
-        List<Camionero> camioneros = new ArrayList<>();
-        camioneros.add(new Camionero(1, "Jose", "Perez", "Lopez"));
+        Camion camion =  new Camion(1, 3000f);      
+        Camionero camionero = new Camionero(1, "Jose", "Perez", "Lopez");
+        
         Date fechaEntrega = new Date();
         
-        OrdenEntrega orden = new OrdenEntrega(2, pedido, camiones, camioneros, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
+        OrdenEntrega orden = new OrdenEntrega(2, pedido, camion, camionero, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
         direccion, "PROGRAMADA");
         ordenes.add(orden);
         List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFechaEntrega(), LocalTime.of(10, 0), LocalTime.of(12, 0));

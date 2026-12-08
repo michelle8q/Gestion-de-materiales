@@ -63,11 +63,11 @@ public class Almacen {
         detallesProgramado.add(new DetallePedido(materiales.get(1), 50, 20f, 1000f));
         Pedido pedidoProgramado = new Pedido(1, "DOMICILIO", hoy, "PROGRAMADO", 1000f, clientes.get(0), detallesProgramado, direcciones.get(0));
         pedidos.add(pedidoProgramado);
-        List<Camion> camionesOrden = new ArrayList<>();
-        camionesOrden.add(camiones.get(1));
-        List<Camionero> camionerosOrden = new ArrayList<>();
-        camionerosOrden.add(camioneros.get(1));
-        ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, camionesOrden, camionerosOrden, hoy, manana,
+        Camion camionOrden = camiones.get(1);
+        
+        Camionero camioneroOrden = camioneros.get(1);
+        
+        ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, camionOrden, camioneroOrden, hoy, manana,
         LocalTime.of(8, 0), LocalTime.of(12, 0), direcciones.get(0), "PROGRAMADA"));
     }
     

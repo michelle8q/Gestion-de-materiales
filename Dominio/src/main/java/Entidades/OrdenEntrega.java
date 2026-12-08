@@ -15,8 +15,8 @@ import java.util.List;
 public class OrdenEntrega {
     private int idOrdenEntrega;
     private Pedido pedido;
-    private List<Camion> camiones;
-    private List<Camionero> camioneros;
+    private Camion camion;
+    private Camionero camionero;
     private Date fecha;
     private Date fechaEntrega;
     private LocalTime horaInicio;
@@ -24,10 +24,10 @@ public class OrdenEntrega {
     private Direccion direccion;
     private String estado;
 
-    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, List<Camion> camiones, List<Camionero> camioneros, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
+    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, Camion camion, Camionero camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
         this.pedido = pedido;
-        this.camiones = camiones;
-        this.camioneros = camioneros;
+        this.camion = camion;
+        this.camionero = camionero;
         this.fecha = fecha;
         this.fechaEntrega = fechaEntrega;
         this.horaInicio = horaInicio;
@@ -45,20 +45,20 @@ public class OrdenEntrega {
         this.pedido = pedido;
     }
 
-    public List<Camion> getCamiones() {
-        return camiones;
+    public Camion getCamion() {
+        return camion;
     }
 
-    public void setCamiones(List<Camion> camiones) {
-        this.camiones = camiones;
+    public void setCamion(Camion camion) {
+        this.camion = camion;
     }
 
-    public List<Camionero> getCamioneros() {
-        return camioneros;
+    public Camionero getCamionero() {
+        return camionero;
     }
 
-    public void setCamioneros(List<Camionero> camioneros) {
-        this.camioneros = camioneros;
+    public void setCamionero(Camionero camionero) {
+        this.camionero = camionero;
     }
 
     public Date getFecha() {
