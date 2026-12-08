@@ -42,11 +42,24 @@ public class GestorOrdenEntrega {
     }
     
     public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
-        return pedidoBO.consultarPedidosConfirmados();
+        List<PedidoDTO> confirmados = pedidoBO.consultarPedidosConfirmados();
+        List<PedidoDTO> pedidosDomicilio = new ArrayList<>();
+        for(int i = 0; i < confirmados.size(); i++) {
+            if("DOMICILIO".equals(confirmados.get(i).getFormaSuministro())) {
+                pedidosDomicilio.add(confirmados.get(i));
+            }
+        } 
+        
+        return pedidosDomicilio;
     }
     
     public PedidoDTO buscarPedidoPorTelefono(String telefono) {
-        return pedidoBO.consultarPedidoPorTelefono(telefono);
+        PedidoDTO pedido = pedidoBO.consultarPedidoPorTelefono(telefono);
+        if(!"CONFIRMADO".equals(pedido.getEstado())) {
+            throw new GestionEntregaException("El pedido con el numero ingresado no es un pedido a domicilio por programar.");
+        }
+        
+        return pedido;
     }
     
     public PedidoDTO seleccionarPedido(int idPedido) {
