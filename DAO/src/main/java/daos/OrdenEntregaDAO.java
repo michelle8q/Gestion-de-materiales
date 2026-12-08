@@ -54,7 +54,7 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
     public List<OrdenEntrega> filtrarOrdenesHorario(List<OrdenEntrega> ordenes, Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {
         List<OrdenEntrega> enHorario = new ArrayList<>();
         for(int i = 0; i < ordenes.size(); i++) {
-            if("CONFIRMADA".equals(ordenes.get(i).getEstado()) && ordenes.get(i).getFecha().equals(fecha) && horaInicio.isBefore(ordenes.get(i).getHoraEntrega())
+            if("PROGRAMADA".equals(ordenes.get(i).getEstado()) && ordenes.get(i).getFecha().equals(fecha) && horaInicio.isBefore(ordenes.get(i).getHoraEntrega())
                 && ordenes.get(i).getHoraInicio().isBefore(horaFin)) {
                 enHorario.add(ordenes.get(i));
             }
