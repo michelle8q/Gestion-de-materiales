@@ -45,7 +45,7 @@ public class OrdenEntregaDAOTest {
         camioneros.add(new Camionero(1, "Jose", "Perez", "Lopez"));
         Date fechaEntrega = new Date();
         
-        OrdenEntrega orden = new OrdenEntrega(1, pedido, camiones, camioneros, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
+        OrdenEntrega orden = new OrdenEntrega(2, pedido, camiones, camioneros, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
         direccion, "PROGRAMADA");
         ordenes.add(orden);
         List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFechaEntrega(), LocalTime.of(10, 0), LocalTime.of(12, 0));

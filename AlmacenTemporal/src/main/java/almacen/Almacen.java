@@ -8,6 +8,7 @@ import Entidades.Camion;
 import Entidades.Camionero;
 import Entidades.Cliente;
 import Entidades.DetallePaquete;
+import Entidades.DetallePedido;
 import Entidades.DetallePropuesta;
 import Entidades.Direccion;
 import Entidades.Material;
@@ -15,7 +16,11 @@ import Entidades.OrdenEntrega;
 import Entidades.Paquete;
 import Entidades.Pedido;
 import Entidades.PropuestaMateriales;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -51,6 +56,19 @@ public class Almacen {
         camiones.add(new Camion(1, 3000f));
         camiones.add(new Camion(2, 1500f));
         camiones.add(new Camion(3, 800f));
+        
+        Date hoy = new Date();
+        Date manana = Date.from(LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        List<DetallePedido> detallesProgramado = new ArrayList<>();
+        detallesProgramado.add(new DetallePedido(materiales.get(1), 50, 20f, 1000f));
+        Pedido pedidoProgramado = new Pedido(1, "DOMICILIO", hoy, "PROGRAMADO", 1000f, clientes.get(0), detallesProgramado, direcciones.get(0));
+        pedidos.add(pedidoProgramado);
+        List<Camion> camionesOrden = new ArrayList<>();
+        camionesOrden.add(camiones.get(1));
+        List<Camionero> camionerosOrden = new ArrayList<>();
+        camionerosOrden.add(camioneros.get(1));
+        ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, camionesOrden, camionerosOrden, hoy, manana,
+        LocalTime.of(8, 0), LocalTime.of(12, 0), direcciones.get(0), "PROGRAMADA"));
     }
     
     public static Cliente obtenerCliente() {
