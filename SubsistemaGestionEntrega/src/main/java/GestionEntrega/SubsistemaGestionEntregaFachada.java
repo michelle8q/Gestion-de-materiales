@@ -19,7 +19,8 @@ import java.util.List;
  */
 public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntregaFachada {
     private GestorOrdenEntrega gestorOrdenEntrega;
-   private GestorCamion gestorCamion;
+    private GestorCamion gestorCamion;
+    private GestorCamionero gestorCamionero;
 
     
     /**
@@ -29,6 +30,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     public SubsistemaGestionEntregaFachada() {
         gestorOrdenEntrega = new GestorOrdenEntrega();
         gestorCamion = new GestorCamion();
+        gestorCamionero = new GestorCamionero();
     }
     
     @Override
@@ -63,7 +65,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public List<CamioneroDTO> obtenerCamioneros(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        return gestorOrdenEntrega.obtenerCamionerosLibres(fecha, horaInicio, horaFin);
+        return gestorCamionero.obtenerCamionerosLibres(fecha, horaInicio, horaFin);
     }
 
     @Override

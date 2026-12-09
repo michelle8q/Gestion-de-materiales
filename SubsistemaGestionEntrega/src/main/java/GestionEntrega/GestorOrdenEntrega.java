@@ -101,9 +101,5 @@ public class GestorOrdenEntrega {
         return pedidoBO.guardarPedidoProgramado(idPedido, "PROGRAMADO");
     }
     
-    public List<CamioneroDTO> obtenerCamionerosLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        return camioneroBO.obtenerCamionerosLibres(fecha, horaInicio, horaFin);
-
-    }
     
 }
