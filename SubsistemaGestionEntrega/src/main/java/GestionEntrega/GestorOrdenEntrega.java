@@ -92,7 +92,7 @@ public class GestorOrdenEntrega {
     }
     
     private CamioneroDTO tomarSiguienteCamionero( List<CamioneroDTO> libres) {
-        return libres.get(0);
+        return libres.remove(0);
     }
     
     public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
