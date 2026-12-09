@@ -4,12 +4,15 @@
  */
 package objetosNegocio;
 
+import Entidades.Camionero;
 import adapters.CamioneroAdaptador;
 import daos.CamioneroDAO;
 import dtos.CamioneroDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.ICamioneroBO;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -48,6 +51,15 @@ public class CamioneroBO implements ICamioneroBO {
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
         }        
+    }
+
+    @Override
+    public List<CamioneroDTO> obtenerCamionerosLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        try { 
+            return CamioneroAdaptador.listaDTOS(camioneroDAO.obtenerCamionerosLibres(fecha, horaInicio, horaFin));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }            
     }
     
 }

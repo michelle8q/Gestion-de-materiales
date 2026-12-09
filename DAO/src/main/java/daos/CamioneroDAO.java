@@ -5,9 +5,13 @@
 package daos;
 
 import Entidades.Camionero;
+import Entidades.OrdenEntrega;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.ICamioneroDAO;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -49,6 +53,30 @@ public class CamioneroDAO implements ICamioneroDAO {
         
         return camionero;        
     }
+
+    @Override
+    public List<Camionero> obtenerCamionerosLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        List<Camionero> camioneros = obtenerCamioneros(); 
+        List<OrdenEntrega> ordenesEnHorario = OrdenEntregaDAO.getInstance().obtenerOrdenesEnHorario(fecha, horaInicio, horaFin);
+        
+        List<Camionero> camionerosLibres = new ArrayList<>();
+        for(int i = 0; i < camioneros.size(); i++) {
+            if(!validarCamioneroEstaAsignado(camioneros.get(i), ordenesEnHorario)) {
+                camionerosLibres.add(camioneros.get(i));
+            }
+        }
+        return camionerosLibres;    
+    }
     
+            
+    private boolean validarCamioneroEstaAsignado(Camionero camionero, List<OrdenEntrega> ordenesEnHorario) {
+        for(int i = 0; i < ordenesEnHorario.size(); i++) {
+            if(ordenesEnHorario.get(i).getCamionero().getIdCamionero() == camionero.getIdCamionero()) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
     
 }

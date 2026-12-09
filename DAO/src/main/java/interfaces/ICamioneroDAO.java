@@ -5,6 +5,8 @@
 package interfaces;
 
 import Entidades.Camionero;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -14,4 +16,6 @@ import java.util.List;
 public interface ICamioneroDAO {
     List<Camionero> obtenerCamioneros();
     Camionero obtenerCamioneroPorId(int idCamionero);
+    List<Camionero> obtenerCamionerosLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);   
+
 }
