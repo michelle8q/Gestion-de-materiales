@@ -19,13 +19,16 @@ import java.util.List;
  */
 public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntregaFachada {
     private GestorOrdenEntrega gestorOrdenEntrega;
+   private GestorCamion gestorCamion;
+
     
     /**
-     * Crea la fachade creacion de pedidos e inicializa el
+     * Crea la fachada de Gestion de entrega inicializa el
      * control del las clases de control.
      */
     public SubsistemaGestionEntregaFachada() {
         gestorOrdenEntrega = new GestorOrdenEntrega();
+        gestorCamion = new GestorCamion();
     }
     
     @Override
@@ -35,12 +38,12 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public float agregarCamionSeleccionado(int idCamion) {
-        return gestorOrdenEntrega.agregarCamionSeleccionado(idCamion);
+        return gestorCamion.agregarCamionSeleccionado(idCamion);
     }
 
     @Override
     public float quitarCamionSeleccionado(int idCamion) {
-        return gestorOrdenEntrega.quitarCamionSeleccionado(idCamion);
+        return gestorCamion.quitarCamionSeleccionado(idCamion);
     }
 
     @Override
@@ -50,7 +53,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        return gestorOrdenEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
+        return gestorCamion.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
 
     @Override
