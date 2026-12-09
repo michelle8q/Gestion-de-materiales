@@ -11,16 +11,12 @@ import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
 import dtos.PedidoSeleccionadoDTO;
 import excepciones.GestionEntregaException;
-import interfaces.ICamionBO;
-import interfaces.ICamioneroBO;
 import interfaces.IOrdenEntregaBO;
 import interfaces.IPedidoBO;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import objetosNegocio.CamionBO;
-import objetosNegocio.CamioneroBO;
 import objetosNegocio.OrdenEntregaBO;
 import objetosNegocio.PedidoBO;
 
@@ -30,15 +26,11 @@ import objetosNegocio.PedidoBO;
  */
 public class GestorOrdenEntrega {
     private IOrdenEntregaBO ordenEntregaBO;
-    private ICamionBO camionBO;
-    private ICamioneroBO camioneroBO;
     private IPedidoBO pedidoBO;
     private List<CamioneroDTO> camionerosAsignados = new ArrayList<>();
 
     public GestorOrdenEntrega() {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
-        this.camionBO = CamionBO.getInstance();
-        this.camioneroBO = CamioneroBO.getInstance();
         this.pedidoBO = PedidoBO.getInstance();
     }
     
