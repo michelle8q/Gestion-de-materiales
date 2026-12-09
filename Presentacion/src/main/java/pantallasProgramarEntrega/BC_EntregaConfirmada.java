@@ -5,6 +5,7 @@
 package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
+import dtos.PedidoSeleccionadoDTO;
 
 /**
  *

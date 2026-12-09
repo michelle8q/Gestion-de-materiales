@@ -6,7 +6,6 @@ package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
 import dtos.CamionDTO;
-import dtos.CamioneroDTO;
 import dtos.DireccionDTO;
 import dtos.PedidoSeleccionadoDTO;
 import java.awt.event.ActionListener;
@@ -29,6 +28,8 @@ import javax.swing.table.TableModel;
  */
 public class BC_ProgramacionEntrega extends javax.swing.JPanel {
     private final NavegadorProgramacionEntrega navegador;
+    private final PedidoSeleccionadoDTO pedidoSeleccionado;
+
 
     /**
      * Creates new form BC_ProgramacionEntrega
@@ -36,6 +37,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
     public BC_ProgramacionEntrega(NavegadorProgramacionEntrega navegador, PedidoSeleccionadoDTO pedidoSeleccionado) {
         initComponents();
         this.navegador = navegador;
+        this.pedidoSeleccionado = pedidoSeleccionado;
         mostrarPedido(pedidoSeleccionado);
         inicializarProgramacion();
     }
@@ -242,8 +244,31 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
 
     private void btnConfirmarEntregaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarEntregaActionPerformed
         navegador.mostrarEntregaProgramada();
+        confirmarEntrega();
     }//GEN-LAST:event_btnConfirmarEntregaActionPerformed
+ 
+    private void confirmarEntrega() {
+        RangoFechas fechaSeleccionada = (RangoFechas) cmbFechas.getSelectedItem();
+        RangoHorario horarioSeleccionado = (RangoHorario) cmbHorarioEntrega.getSelectedItem();
 
+        if (fechaSeleccionada == null || horarioSeleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona la fecha y el horario de entrega.");
+            return;
+        }
+
+        Date fechaEntrega = Date.from(fechaSeleccionada.getFecha().atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+        try {
+            navegador.confirmarEntrega(pedidoSeleccionado.getPedido(), obtenerCamionesSeleccionados(), new Date(),
+                    horarioSeleccionado.getHoraInicio(), fechaEntrega, horarioSeleccionado.getHoraFin(), pesoTotalPedido);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+            return;
+        }
+
+        navegador.mostrarEntregaProgramada();
+    }
+    
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         navegador.mostrarListaPedidosConfirmados();
     }//GEN-LAST:event_btnRegresarActionPerformed

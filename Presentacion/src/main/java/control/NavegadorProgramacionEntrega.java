@@ -7,7 +7,7 @@ package control;
 import GestionEntrega.ISubsistemaGestionEntregaFachada;
 import GestionEntrega.SubsistemaGestionEntregaFachada;
 import dtos.CamionDTO;
-import dtos.CamioneroDTO;
+import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
 import dtos.PedidoSeleccionadoDTO;
 import java.time.LocalTime;
@@ -37,6 +37,8 @@ public class NavegadorProgramacionEntrega {
     public void mostrarListaPedidosConfirmados() {
         if(pedidosConfirmados == null) {
            pedidosConfirmados = new BC_PedidosConfirmados(this);
+        } else {
+            pedidosConfirmados.cargarPedidos(obtenerPedidosSinEntregaProgramada());
         }
         navegadorPrincipal.cambiarPanel(pedidosConfirmados);    
     }
@@ -75,6 +77,10 @@ public class NavegadorProgramacionEntrega {
    
     public float quitarCamionSeleccionado(int idCamion) {
         return subsistemaGestionEntrega.quitarCamionSeleccionado(idCamion);
+    }
+    
+    public OrdenEntregaDTO confirmarEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
+        return subsistemaGestionEntrega.confirmarOrdenEntrega(pedido, camiones, fecha, horaInicio, fechaEntrega, horaEntrega, pesoTotal);       
     }
 
 }
