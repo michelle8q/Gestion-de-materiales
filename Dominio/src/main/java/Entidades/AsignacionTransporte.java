@@ -9,20 +9,20 @@ package Entidades;
  * @author cinca
  */
 public class AsignacionTransporte {
-    private Camion camioon;
+    private Camion camion;
     private Camionero camionero;
 
-    public AsignacionTransporte(Camion camioon, Camionero camionero) {
-        this.camioon = camioon;
+    public AsignacionTransporte(Camion camion, Camionero camionero) {
+        this.camion = camion;
         this.camionero = camionero;
     }
 
     public Camion getCamioon() {
-        return camioon;
+        return camion;
     }
 
     public void setCamioon(Camion camioon) {
-        this.camioon = camioon;
+        this.camion = camioon;
     }
 
     public Camionero getCamionero() {
