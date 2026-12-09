@@ -59,6 +59,11 @@ public class Almacen {
         
         Date hoy = new Date();
         Date manana = Date.from(LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        
+        List<DetallePedido> detallesConfirmado = new ArrayList<>();         
+        detallesConfirmado.add(new DetallePedido(materiales.get(0), 100, 12f, 1200f)); 
+        pedidos.add(new Pedido(2, "DOMICILIO", hoy, "CONFIRMADO", 1200f, clientes.get(0), detallesConfirmado, direcciones.get(0)));
+        
         List<DetallePedido> detallesProgramado = new ArrayList<>();
         detallesProgramado.add(new DetallePedido(materiales.get(1), 50, 20f, 1000f));
         Pedido pedidoProgramado = new Pedido(1, "DOMICILIO", hoy, "PROGRAMADO", 1000f, clientes.get(0), detallesProgramado, direcciones.get(0));

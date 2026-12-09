@@ -5,7 +5,6 @@
 package GestionEntrega;
 
 import dtos.CamionDTO;
-import dtos.CamioneroDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
 import dtos.PedidoSeleccionadoDTO;
