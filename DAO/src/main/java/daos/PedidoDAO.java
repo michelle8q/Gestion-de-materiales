@@ -75,7 +75,7 @@ public class PedidoDAO implements IPedidoDAO {
         Pedido pedido = consultarPedido(idPedido);
         
         if(pedido == null) {
-            return null;
+            throw new PersistenciaException("No se encontro el pedido a actualizar");
         }
         
         pedido.setEstado(estado);
