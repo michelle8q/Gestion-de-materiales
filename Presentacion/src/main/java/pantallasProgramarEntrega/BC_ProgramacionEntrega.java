@@ -327,8 +327,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
                      return;
                 }
                 
-                CamioneroDTO camionero = navegador.obtenerCamioneroAsignado(idCamion);
-                modelo.setValueAt(camionero.getNombre(), fila, 1);
+                modelo.setValueAt("Se asigna al confirmar", fila, 1);
                 
             } else {
                  suma = navegador.quitarCamionSeleccionado(idCamion);

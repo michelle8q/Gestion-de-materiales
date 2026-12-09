@@ -69,10 +69,6 @@ public class NavegadorProgramacionEntrega {
         return subsistemaGestionEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
     
-    public CamioneroDTO obtenerCamioneroAsignado(int idCamion) {
-        return subsistemaGestionEntrega.asignarCamionero(idCamion);
-    }
-    
     public float agregarCamionSeleccionado(int idCamion) {
         return subsistemaGestionEntrega.agregarCamionSeleccionado(idCamion);
     }

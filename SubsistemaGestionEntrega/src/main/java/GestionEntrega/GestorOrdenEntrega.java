@@ -29,7 +29,6 @@ public class GestorOrdenEntrega {
     private IPedidoBO pedidoBO;
     private GestorCamion gestorCamion;
     private GestorCamionero gestorCamionero;
-    private List<CamioneroDTO> camionerosAsignados = new ArrayList<>();
 
     public GestorOrdenEntrega(GestorCamion gestorCamion, GestorCamionero gestorCamionero) {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();

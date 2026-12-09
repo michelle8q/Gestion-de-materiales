@@ -64,18 +64,8 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     }
 
     @Override
-    public List<CamioneroDTO> obtenerCamioneros(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        return gestorCamionero.obtenerCamionerosLibres(fecha, horaInicio, horaFin);
-    }
-
-    @Override
     public PedidoDTO buscarPedidoPorTelefono(String telefono) {
         return gestorOrdenEntrega.buscarPedidoPorTelefono(telefono);
-    }
-
-    @Override
-    public CamioneroDTO asignarCamionero(int idCamion) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }
