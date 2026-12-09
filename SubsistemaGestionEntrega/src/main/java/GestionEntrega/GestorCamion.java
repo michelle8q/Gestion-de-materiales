@@ -70,5 +70,8 @@ public class GestorCamion {
         return sumarCapacidadSeleccionada();
     }
     
+    public void limpiarSeleccion() {
+       camionesSeleccionados.clear();
+    }
 
 }

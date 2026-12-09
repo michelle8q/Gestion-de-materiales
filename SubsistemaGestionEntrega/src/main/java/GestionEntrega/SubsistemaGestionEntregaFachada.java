@@ -28,9 +28,9 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
      * control del las clases de control.
      */
     public SubsistemaGestionEntregaFachada() {
-        gestorOrdenEntrega = new GestorOrdenEntrega();
         gestorCamion = new GestorCamion();
         gestorCamionero = new GestorCamionero();
+        gestorOrdenEntrega = new GestorOrdenEntrega(gestorCamion, gestorCamionero);
     }
     
     @Override

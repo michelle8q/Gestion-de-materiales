@@ -27,11 +27,17 @@ import objetosNegocio.PedidoBO;
 public class GestorOrdenEntrega {
     private IOrdenEntregaBO ordenEntregaBO;
     private IPedidoBO pedidoBO;
+    private GestorCamion gestorCamion;
+    private GestorCamionero gestorCamionero;
     private List<CamioneroDTO> camionerosAsignados = new ArrayList<>();
 
-    public GestorOrdenEntrega() {
+    public GestorOrdenEntrega(GestorCamion gestorCamion, GestorCamionero gestorCamionero) {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
         this.pedidoBO = PedidoBO.getInstance();
+        this.gestorCamion = gestorCamion;
+        this.gestorCamionero = gestorCamionero;
+
+        
     }
     
     public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
@@ -60,9 +66,10 @@ public class GestorOrdenEntrega {
         if(pedido == null) {
             throw new GestionEntregaException("No se encontro el pedido");
         }
-        camionerosAsignados.clear();
+        gestorCamion.limpiarSeleccion();
         return new PedidoSeleccionadoDTO(pedido, calcularPesoTotalMateriales(pedido));
     }
+    
     
     private float calcularPesoTotalMateriales(PedidoDTO pedido) {
         float pesoTotal = 0.0f;
