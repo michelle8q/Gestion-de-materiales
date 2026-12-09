@@ -17,12 +17,12 @@ public class AsignacionTransporte {
         this.camionero = camionero;
     }
 
-    public Camion getCamioon() {
+    public Camion getCamion() {
         return camion;
     }
 
-    public void setCamioon(Camion camioon) {
-        this.camion = camioon;
+    public void setCamion(Camion camion) {
+        this.camion = camion;
     }
 
     public Camionero getCamionero() {

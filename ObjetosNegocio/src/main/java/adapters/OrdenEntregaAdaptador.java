@@ -22,8 +22,7 @@ public class OrdenEntregaAdaptador {
         return new OrdenEntrega(
                 ordenEntregaDTO.getIdOrdenEntrega(),
                 PedidoAdaptador.covertirAEntidad(ordenEntregaDTO.getPedido()),
-                CamionAdaptador.convertirAEntidad(ordenEntregaDTO.getCamion()),
-                CamioneroAdaptador.convertirAEntidad(ordenEntregaDTO.getCamionero()),
+                AsignacionTransporteAdaptador.listaEntidades(ordenEntregaDTO.getAsignaciones()),
                 ordenEntregaDTO.getFecha(),
                 ordenEntregaDTO.getFechaEntrega(),
                 ordenEntregaDTO.getHoraInicio(),
@@ -42,8 +41,7 @@ public class OrdenEntregaAdaptador {
         return new OrdenEntregaDTO(
                 ordenEntrega.getIdOrdenEntrega(),
                 PedidoAdaptador.convertirADTO(ordenEntrega.getPedido()),
-                CamionAdaptador.convertirADTO(ordenEntrega.getCamion()),
-                CamioneroAdaptador.convertirADTO(ordenEntrega.getCamionero()),
+                AsignacionTransporteAdaptador.listaDTOS(ordenEntrega.getAsignaciones()),
                 ordenEntrega.getFecha(),
                 ordenEntrega.getFechaEntrega(),
                 ordenEntrega.getHoraInicio(),
