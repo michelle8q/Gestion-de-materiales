@@ -69,7 +69,7 @@ public class GestorOrdenEntrega {
     private void validarCamionesLibres(List<CamionDTO> camiones, List<CamionDTO> camionesLibres) {
         for(int i= 0; i < camiones.size(); i++) {
             boolean estaLibre = false;
-            for(int j =0; j < camiones.size(); j++) {
+            for(int j =0; j < camionesLibres.size(); j++) {
                 if(camionesLibres.get(j).getIdCamion() == camiones.get(i).getIdCamion()){
                     estaLibre= true;
                     break;
