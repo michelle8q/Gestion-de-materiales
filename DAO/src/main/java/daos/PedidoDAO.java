@@ -70,4 +70,16 @@ public class PedidoDAO implements IPedidoDAO {
         
         return pedido;       }
 
+    @Override
+    public Pedido cambiarEstadoPedido(int idPedido, String estado) throws PersistenciaException {
+        Pedido pedido = consultarPedido(idPedido);
+        
+        if(pedido == null) {
+            return null;
+        }
+        
+        pedido.setEstado(estado);
+        return pedido;
+    }
+
 }

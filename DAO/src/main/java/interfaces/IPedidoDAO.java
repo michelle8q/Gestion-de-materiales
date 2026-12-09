@@ -17,4 +17,5 @@ public interface IPedidoDAO {
     Pedido consultarPedido(int idPedido) throws PersistenciaException;
     Pedido consultarPedidoPorTelefono(String telefono) throws PersistenciaException;
     List<Pedido> consultarPedidosConfirmados() throws PersistenciaException;
+    Pedido cambiarEstadoPedido(int idPedido, String estado) throws PersistenciaException;
 }
