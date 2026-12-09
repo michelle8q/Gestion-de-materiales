@@ -4,6 +4,7 @@
  */
 package daos;
 
+import Entidades.AsignacionTransporte;
 import Entidades.Camionero;
 import Entidades.OrdenEntrega;
 import almacen.Almacen;
@@ -71,7 +72,8 @@ public class CamioneroDAO implements ICamioneroDAO {
             
     private boolean validarCamioneroEstaAsignado(Camionero camionero, List<OrdenEntrega> ordenesEnHorario) {
         for(int i = 0; i < ordenesEnHorario.size(); i++) {
-            if(ordenesEnHorario.get(i).getCamionero().getIdCamionero() == camionero.getIdCamionero()) {
+            List<AsignacionTransporte> asignaciones = ordenesEnHorario.get(i).getAsignaciones();
+            if(asignaciones.get(i).getCamionero().getIdCamionero() == camionero.getIdCamionero()) {
                 return true;
             }
         }
