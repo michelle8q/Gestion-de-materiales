@@ -85,11 +85,12 @@ public class CamionDAO implements ICamionDAO {
     private boolean validarCamionEstaAsignado(Camion camion, List<OrdenEntrega> ordenesEnHorario) {
         for(int i = 0; i < ordenesEnHorario.size(); i++) {
             List<AsignacionTransporte> asignaciones = ordenesEnHorario.get(i).getAsignaciones();
-            if(asignaciones.get(i).getCamion().getIdCamion() == camion.getIdCamion()) {
-                return true;
+            for(int j= 0; j<asignaciones.size(); j++) {
+                if(asignaciones.get(i).getCamion().getIdCamion() == camion.getIdCamion()) {
+                    return true;
+                }
             }
         }
-        
         return false;
     }
 }
