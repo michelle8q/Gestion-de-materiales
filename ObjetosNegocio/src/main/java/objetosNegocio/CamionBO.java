@@ -60,7 +60,7 @@ public class CamionBO implements ICamionBO {
     }
 
     @Override
-    public List<CamionDTO> obtenerCamionLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+    public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
        try { 
             return CamionAdaptador.listaDTOS(camionDAO.obtenerCamionesLibres(fecha, horaInicio, horaFin));
         } catch (PersistenciaException e) {

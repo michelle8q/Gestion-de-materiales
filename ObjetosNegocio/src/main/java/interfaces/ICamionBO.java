@@ -20,5 +20,5 @@ public interface ICamionBO {
    List<CamionDTO> consultarCamiones() throws NegocioException;
    float consultarCapacidad(int idCamion) throws NegocioException;
    CamionDTO consultarCamionPorId(int idCamion) throws NegocioException;
-   List<CamionDTO> obtenerCamionLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);   
+   List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);   
 }

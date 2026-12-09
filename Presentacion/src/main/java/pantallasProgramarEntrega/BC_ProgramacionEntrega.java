@@ -6,6 +6,7 @@ package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
 import dtos.CamionDTO;
+import dtos.CamioneroDTO;
 import dtos.DireccionDTO;
 import dtos.PedidoSeleccionadoDTO;
 import java.awt.event.ActionListener;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
@@ -317,11 +319,22 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
             boolean marcado = Boolean.TRUE.equals(modelo.getValueAt(fila, 4));
             float suma;
             if (marcado) {
-                suma = navegador.agregarCamionSeleccionado(idCamion);
+                try {
+                     suma = navegador.agregarCamionSeleccionado(idCamion);
+                } catch (RuntimeException ex) {
+                     JOptionPane.showMessageDialog(this, ex.getMessage());
+                     modelo.setValueAt(false, fila, 4);
+                     return;
+                }
+                
+                CamioneroDTO camionero = navegador.obtenerCamioneroAsignado(idCamion);
+                modelo.setValueAt(camionero.getNombre(), fila, 1);
+                
             } else {
-                suma = navegador.quitarCamionSeleccionado(idCamion);
+                 suma = navegador.quitarCamionSeleccionado(idCamion);
+                 modelo.setValueAt("", fila, 1);
             }
-            mostrarSumaCapacidad(suma);
+
         }
     });
    }

@@ -7,7 +7,6 @@ package GestionEntrega;
 import dtos.CamionDTO;
 import dtos.CamioneroDTO;
 import dtos.DetallePedidoDTO;
-import dtos.DireccionDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
 import dtos.PedidoSeleccionadoDTO;
@@ -34,7 +33,11 @@ public class GestorOrdenEntrega {
     private ICamionBO camionBO;
     private ICamioneroBO camioneroBO;
     private IPedidoBO pedidoBO;
+    private List<OrdenEntregaDTO> ordenesEnHorario = new ArrayList<>();
+    private List<CamionDTO> camionesAsignados = new ArrayList<>();
     private List<CamionDTO> camionesSeleccionados = new ArrayList<>();
+    private List<CamioneroDTO> camionerosAsignados = new ArrayList<>();
+    private List<CamioneroDTO> camionerosLibres = new ArrayList<>();
 
     public GestorOrdenEntrega() {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
@@ -70,6 +73,7 @@ public class GestorOrdenEntrega {
             throw new GestionEntregaException("No se encontro el pedido");
         }
         camionesSeleccionados.clear();
+        camionerosAsignados.clear();
         return new PedidoSeleccionadoDTO(pedido, calcularPesoTotalMateriales(pedido));
     }
     
@@ -94,8 +98,8 @@ public class GestorOrdenEntrega {
         return pesoTotal;
     }
     
-    private OrdenEntregaDTO crearOrdenEntrega(int id, PedidoDTO pedido, List<CamionDTO> camiones, List<CamioneroDTO> camioneros, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {
-        return new OrdenEntregaDTO(id, pedido, camiones, camioneros, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), "PROGRAMADA");
+    private OrdenEntregaDTO crearOrdenEntrega(int id, PedidoDTO pedido, CamionDTO camion, CamioneroDTO camionero, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {
+        return new OrdenEntregaDTO(id, pedido, camion, camionero, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), "PROGRAMADA");
     }
     
     private Boolean guardarPedidoProgramado(int idPedido, String estado) {
@@ -114,44 +118,14 @@ public class GestorOrdenEntrega {
     }
     
     public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
-        List<CamionDTO> camiones = camionBO.consultarCamiones();
-        List<OrdenEntregaDTO> ordenesEnHorario = ordenEntregaBO.obtenerOrdenesEnHorario(fecha, horaInicio, horaFin);
-        
-        return filtrarCamionesLibres(camiones, ordenesEnHorario);
-    }
-    
-    private List<CamionDTO> filtrarCamionesLibres(List<CamionDTO> camiones,  List<OrdenEntregaDTO> ordenesEnHorario) {
-        List<CamionDTO> camionesLibres = new ArrayList<>();
-        for(int i = 0; i < camiones.size(); i++) {
-            if(!validarCamionAsignado(camiones.get(i), ordenesEnHorario)) {
-                camionesLibres.add(camiones.get(i));
-            }
-        }
-        return camionesLibres;
-    }
-    
-    private boolean validarCamionAsignado(CamionDTO camion, List<OrdenEntregaDTO> ordenesEnHorario) {
-        for(int i = 0; i < ordenesEnHorario.size(); i++) {
-            if(buscarCamionEnOrdenEntrega(camion, ordenesEnHorario.get(i).getCamiones())) {
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    private boolean buscarCamionEnOrdenEntrega(CamionDTO camion, List<CamionDTO> camiones) {
-        for(int i = 0; i < camiones.size(); i++) {
-            if(camiones.get(i).getIdCamion() == camion.getIdCamion()) {
-                return true;
-            }
-        }
-         return false;
+        return camionBO.obtenerCamionesLibres(fecha, horaInicio, horaFin);
     }
     
     public float quitarCamionSeleccionado(int idCamion) {
         for(int i = 0; i < camionesSeleccionados.size(); i++) {
             if(camionesSeleccionados.get(i).getIdCamion() == idCamion) {
                 camionesSeleccionados.remove(i);
+                camionerosAsignados.remove(i);
                 break;
             }
         }
@@ -166,6 +140,7 @@ public class GestorOrdenEntrega {
         return suma;
     }
     
+    
     public float agregarCamionSeleccionado(int idCamion) {
         CamionDTO camion = camionBO.consultarCamionPorId(idCamion);
         if(camion == null) {
@@ -176,5 +151,19 @@ public class GestorOrdenEntrega {
         return sumarCapacidadSeleccionada();
     }
     
- 
+    public List<CamioneroDTO> obtenerCamionerosLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        return camioneroBO.obtenerCamionerosLibres(fecha, horaInicio, horaFin);
+
+    }
+    
+
+    public CamioneroDTO obtenerCamioneroAsignado(int idCamion) {
+        for(int i = 0; i < camionesSeleccionados.size(); i++) {
+            if(camionesSeleccionados.get(i).getIdCamion() == idCamion) {
+                return camionerosAsignados.get(i);
+            }
+        }
+        return null;
+    }
+    
 }

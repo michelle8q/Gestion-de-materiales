@@ -7,6 +7,7 @@ package control;
 import GestionEntrega.ISubsistemaGestionEntregaFachada;
 import GestionEntrega.SubsistemaGestionEntregaFachada;
 import dtos.CamionDTO;
+import dtos.CamioneroDTO;
 import dtos.PedidoDTO;
 import dtos.PedidoSeleccionadoDTO;
 import java.time.LocalTime;
@@ -66,6 +67,10 @@ public class NavegadorProgramacionEntrega {
     
     public List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
         return subsistemaGestionEntrega.obtenerCamionesLibres(fecha, horaInicio, horaFin);
+    }
+    
+    public CamioneroDTO obtenerCamioneroAsignado(int idCamion) {
+        return subsistemaGestionEntrega.asignarCamionero(idCamion);
     }
     
     public float agregarCamionSeleccionado(int idCamion) {
