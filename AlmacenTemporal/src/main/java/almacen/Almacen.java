@@ -4,6 +4,7 @@
  */
 package almacen;
 
+import Entidades.AsignacionTransporte;
 import Entidades.Camion;
 import Entidades.Camionero;
 import Entidades.Cliente;
@@ -68,11 +69,11 @@ public class Almacen {
         detallesProgramado.add(new DetallePedido(materiales.get(1), 50, 20f, 1000f));
         Pedido pedidoProgramado = new Pedido(1, "DOMICILIO", hoy, "PROGRAMADO", 1000f, clientes.get(0), detallesProgramado, direcciones.get(0));
         pedidos.add(pedidoProgramado);
-        Camion camionOrden = camiones.get(1);
         
-        Camionero camioneroOrden = camioneros.get(1);
-        
-        ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, camionOrden, camioneroOrden, hoy, manana,
+        List<AsignacionTransporte> asignaciones = new ArrayList<>();
+        asignaciones.add(new AsignacionTransporte(camiones.get(1), camioneros.get(1)));
+
+        ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, asignaciones, hoy, manana,
         LocalTime.of(8, 0), LocalTime.of(12, 0), direcciones.get(0), "PROGRAMADA"));
     }
     
