@@ -15,8 +15,7 @@ import java.util.List;
 public class OrdenEntrega {
     private int idOrdenEntrega;
     private Pedido pedido;
-    private Camion camion;
-    private Camionero camionero;
+    private List<AsignacionTransporte> asignaciones;
     private Date fecha;
     private Date fechaEntrega;
     private LocalTime horaInicio;
@@ -24,10 +23,9 @@ public class OrdenEntrega {
     private Direccion direccion;
     private String estado;
 
-    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, Camion camion, Camionero camionero, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
+    public OrdenEntrega(int idOrdenEntrega,Pedido pedido, List<AsignacionTransporte> asignaciones , Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, Direccion direccion, String estado) {
         this.pedido = pedido;
-        this.camion = camion;
-        this.camionero = camionero;
+        this.asignaciones = asignaciones;
         this.fecha = fecha;
         this.fechaEntrega = fechaEntrega;
         this.horaInicio = horaInicio;
@@ -45,21 +43,15 @@ public class OrdenEntrega {
         this.pedido = pedido;
     }
 
-    public Camion getCamion() {
-        return camion;
+    public List<AsignacionTransporte> getAsignaciones() {
+        return asignaciones;
     }
 
-    public void setCamion(Camion camion) {
-        this.camion = camion;
+    public void setAsignaciones(List<AsignacionTransporte> asignaciones) {
+        this.asignaciones = asignaciones;
     }
 
-    public Camionero getCamionero() {
-        return camionero;
-    }
 
-    public void setCamionero(Camionero camionero) {
-        this.camionero = camionero;
-    }
 
     public Date getFecha() {
         return fecha;
