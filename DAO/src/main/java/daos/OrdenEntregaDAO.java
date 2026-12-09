@@ -74,11 +74,21 @@ public class OrdenEntregaDAO implements IOrdenEntregaDAO {
 
     @Override
     public List<OrdenEntrega> obtenerOrdenesEnHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) throws PersistenciaException {
+        validarHorario(fecha, horaInicio, horaFin);
         List<OrdenEntrega> ordenes = obtenerOrdenesEntrega();
         if(ordenes == null) {
             throw new PersistenciaException("No se encontraron ordenes en entrega");
         }
         return filtrarOrdenesHorario(ordenes, fecha, horaInicio, horaFin);       
+    }
+    
+    private void validarHorario(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+        if(horaInicio == null || fecha == null || horaFin == null) {
+           throw new PersistenciaException("La fecha y el horario no deben estar vacios");
+        }
+        if(!horaInicio.isBefore(horaFin)) {
+           throw new PersistenciaException("La hora de inicio debe ser anterior a la hora fin/entrega.");
+        }
     }
         
 }
