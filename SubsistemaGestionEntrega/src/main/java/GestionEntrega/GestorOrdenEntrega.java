@@ -4,6 +4,7 @@
  */
 package GestionEntrega;
 
+import dtos.AsignacionTransporteDTO;
 import dtos.CamionDTO;
 import dtos.CamioneroDTO;
 import dtos.DetallePedidoDTO;
@@ -34,9 +35,64 @@ public class GestorOrdenEntrega {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
         this.pedidoBO = PedidoBO.getInstance();
         this.gestorCamion = gestorCamion;
-        this.gestorCamionero = gestorCamionero;
-
+        this.gestorCamionero = gestorCamionero;  
+    }
+    
+    public OrdenEntregaDTO confimarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
+        if(pedido == null) {
+            throw new GestionEntregaException("No hay un pedido seleccionado");
+        }        
+        if(camiones == null || camiones.isEmpty()) {
+           throw new GestionEntregaException("selecciona minimo un camion");
+        }
+                
+        List<CamionDTO> camionesLibres = gestorCamion.obtenerCamionesLibres(fecha, horaInicio, horaInicio);
+        validarCamionesLibres(camiones, camionesLibres);        
+        gestorCamion.validarCapacidadSuficiente(camiones, pesoTotal);
         
+        List<CamioneroDTO> camionerosLibres = gestorCamionero.obtenerCamionerosLibres(fecha, horaInicio, horaInicio);
+       
+        if(camionerosLibres.size() < camiones.size()) {
+            throw new GestionEntregaException("no hay camioneros libres en ese horario.");
+        }
+        
+        List<AsignacionTransporteDTO> asignaciones = crearAsignaciones(camiones, camionerosLibres);
+        OrdenEntregaDTO orden = crearOrdenEntrega(pedido, asignaciones, fecha, horaInicio, fechaEntrega, horaEntrega);
+        
+        OrdenEntregaDTO ordenAlmacenada = ordenEntregaBO.guardarOrdenEntrega(orden);
+                
+        gestorCamion.limpiarSeleccion();
+        return ordenAlmacenada;
+        
+    }
+    
+    private void validarCamionesLibres(List<CamionDTO> camiones, List<CamionDTO> camionesLibres) {
+        for(int i= 0; i < camiones.size(); i++) {
+            boolean estaLibre = false;
+            for(int j =0; j < camiones.size(); j++) {
+                if(camionesLibres.get(j).getIdCamion() == camiones.get(i).getIdCamion()){
+                    estaLibre= true;
+                    break;
+                }
+            }
+            if(!estaLibre) {
+               throw new GestionEntregaException("El camion: " + camiones.get(i).getIdCamion() + "ya no esta libre en ese horario"); 
+            }
+        }     
+    }
+    
+    private List<AsignacionTransporteDTO> crearAsignaciones(List<CamionDTO> camiones, List<CamioneroDTO> camionerosLibres) {
+        List<AsignacionTransporteDTO> asignaciones = new ArrayList();
+        
+        for(int i = 0; i< camiones.size(); i++) {
+            CamioneroDTO camioneroLibre = tomarSiguienteCamionero(camionerosLibres);
+            asignaciones.add(new AsignacionTransporteDTO(camiones.get(i), camioneroLibre));
+        }
+        return asignaciones;
+    }
+    
+    private CamioneroDTO tomarSiguienteCamionero( List<CamioneroDTO> libres) {
+        return libres.get(0);
     }
     
     public List<PedidoDTO> obtenerPedidosSinEntregaProgramada() {
@@ -91,8 +147,8 @@ public class GestorOrdenEntrega {
         return pesoTotal;
     }
     
-    private OrdenEntregaDTO crearOrdenEntrega(int id, PedidoDTO pedido, CamionDTO camion, CamioneroDTO camionero, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {
-        return new OrdenEntregaDTO(id, pedido, camion, camionero, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), "PROGRAMADA");
+    private OrdenEntregaDTO crearOrdenEntrega(PedidoDTO pedido, List<AsignacionTransporteDTO> asignaciones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {
+        return new OrdenEntregaDTO(0, pedido, asignaciones, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), "PROGRAMADA");
     }
     
     private Boolean guardarPedidoProgramado(int idPedido, String estado) {
