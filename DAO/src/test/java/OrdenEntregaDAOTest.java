@@ -1,4 +1,5 @@
 
+import Entidades.AsignacionTransporte;
 import Entidades.Camion;
 import Entidades.Camionero;
 import Entidades.Cliente;
@@ -49,7 +50,10 @@ public class OrdenEntregaDAOTest {
         
         Date fechaEntrega = new Date();
         
-        OrdenEntrega orden = new OrdenEntrega(2, pedido, camion, camionero, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
+        List<AsignacionTransporte> asignaciones = new ArrayList<>();
+        asignaciones.add(new AsignacionTransporte(camion, camionero));
+        
+        OrdenEntrega orden = new OrdenEntrega(2, pedido, asignaciones, new Date(), fechaEntrega, LocalTime.of(10, 30), LocalTime.of(12, 0),
         direccion, "PROGRAMADA");
         ordenes.add(orden);
         List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFechaEntrega(), LocalTime.of(10, 0), LocalTime.of(12, 0));
