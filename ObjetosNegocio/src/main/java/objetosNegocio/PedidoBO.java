@@ -64,8 +64,7 @@ public class PedidoBO implements IPedidoBO {
     @Override
     public Boolean guardarPedidoProgramado(int idPedido, String estado) throws NegocioException {
         try {
-            PedidoDTO pedido = consultarPedido(idPedido);
-            pedido.setEstado(estado);
+            pedidoDAO.cambiarEstadoPedido(idPedido, estado);
             return true;
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
