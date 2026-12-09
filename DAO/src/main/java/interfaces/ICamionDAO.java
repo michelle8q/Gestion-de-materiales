@@ -5,6 +5,8 @@
 package interfaces;
 
 import Entidades.Camion;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -15,5 +17,5 @@ public interface ICamionDAO {
     List<Camion> consultarCamiones();
     float consultarCapacidad(int idCamion);
     Camion consultarCamionPorId(int idCamion);
-    
+    List<Camion> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);   
 }
