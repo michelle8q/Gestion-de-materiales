@@ -50,7 +50,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public OrdenEntregaDTO confirmarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return gestorOrdenEntrega.confimarOrdenEntrega(pedido, camiones, fecha, horaInicio, fechaEntrega, horaEntrega, pesoTotal);
     }
 
     @Override
