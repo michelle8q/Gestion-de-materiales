@@ -333,6 +333,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
                  suma = navegador.quitarCamionSeleccionado(idCamion);
                  modelo.setValueAt("", fila, 1);
             }
+            mostrarSumaCapacidad(suma);
 
         }
     });
@@ -347,7 +348,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
        TableModel modelo = tblCamiones.getModel();
 
        for (int fila = 0; fila < modelo.getRowCount(); fila++) {
-           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 5);
+           Boolean seleccionado = (Boolean) modelo.getValueAt(fila, 4);
 
            if (Boolean.TRUE.equals(seleccionado)
                    && fila < camionesMostrados.size()) {
