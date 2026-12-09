@@ -260,7 +260,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         OrdenEntregaDTO orden = null;
         
         try {
-            navegador.confirmarEntrega(pedidoSeleccionado.getPedido(), obtenerCamionesSeleccionados(), new Date(),
+            orden = navegador.confirmarEntrega(pedidoSeleccionado.getPedido(), obtenerCamionesSeleccionados(), new Date(),
                     horarioSeleccionado.getHoraInicio(), fechaEntrega, horarioSeleccionado.getHoraFin(), pesoTotalPedido);
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
