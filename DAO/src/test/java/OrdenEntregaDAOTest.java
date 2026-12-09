@@ -7,14 +7,19 @@ import Entidades.Direccion;
 import Entidades.Material;
 import Entidades.OrdenEntrega;
 import Entidades.Pedido;
+import daos.CamionDAO;
 import daos.OrdenEntregaDAO;
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /*
@@ -50,5 +55,31 @@ public class OrdenEntregaDAOTest {
         List<OrdenEntrega> resultado = dao.filtrarOrdenesHorario(ordenes, orden.getFechaEntrega(), LocalTime.of(10, 0), LocalTime.of(12, 0));
         
         assertEquals(1, resultado.size());
+    }
+    
+    @Test
+    public void camionOcupadoNoApareceLibre() {
+        Date manana = Date.from(LocalDate.now().plusDays(1)
+                      .atStartOfDay(ZoneId.systemDefault()).toInstant());
+        List<Camion> libres = CamionDAO.getInstance()
+                      .obtenerCamionesLibres(manana, LocalTime.of(9, 0), LocalTime.of(10, 0));
+        
+        assertFalse(contieneCamion(libres, 2));
+    }
+    
+    private boolean contieneCamion(List<Camion> camiones, int idCamion) {
+        for(int i = 0; i<camiones.size(); i++) {
+            if(camiones.get(i).getIdCamion()== idCamion) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    @Test
+    public void camionNoTieneEmpalmeApareceLibre() {
+       Date manana = Date.from(LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        List<Camion> camionesLibres = CamionDAO.getInstance().obtenerCamionesLibres(manana, LocalTime.of(12,0), LocalTime.of(13,0));
+        assertTrue(contieneCamion(camionesLibres, 2));
     }
 }
