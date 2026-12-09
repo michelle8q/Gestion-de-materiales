@@ -10,6 +10,8 @@ import dtos.CamionDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.ICamionBO;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -56,5 +58,14 @@ public class CamionBO implements ICamionBO {
             throw new NegocioException(e.getMessage());
         } 
     }
+
+    @Override
+    public List<CamionDTO> obtenerCamionLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin) {
+       try { 
+            return CamionAdaptador.listaDTOS(camionDAO.obtenerCamionesLibres(fecha, horaInicio, horaFin));
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }            
+    }       
     
 }

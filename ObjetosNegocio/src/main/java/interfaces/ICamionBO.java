@@ -5,7 +5,10 @@
 package interfaces;
 
 import dtos.CamionDTO;
+import dtos.CamioneroDTO;
 import excepciones.NegocioException;
+import java.time.LocalTime;
+import java.util.Date;
 import java.util.List;
 
 
@@ -17,5 +20,5 @@ public interface ICamionBO {
    List<CamionDTO> consultarCamiones() throws NegocioException;
    float consultarCapacidad(int idCamion) throws NegocioException;
    CamionDTO consultarCamionPorId(int idCamion) throws NegocioException;
-    
+   List<CamionDTO> obtenerCamionLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);   
 }
