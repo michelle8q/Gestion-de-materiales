@@ -46,11 +46,11 @@ public class GestorOrdenEntrega {
            throw new GestionEntregaException("selecciona minimo un camion");
         }
                 
-        List<CamionDTO> camionesLibres = gestorCamion.obtenerCamionesLibres(fecha, horaInicio, horaEntrega);
-        validarCamionesLibres(camiones, camionesLibres);        
+        List<CamionDTO> camionesLibres = gestorCamion.obtenerCamionesLibres(fechaEntrega, horaInicio, horaEntrega);            
         gestorCamion.validarCapacidadSuficiente(camiones, pesoTotal);
+        validarCamionesLibres(camiones, camionesLibres);   
         
-        List<CamioneroDTO> camionerosLibres = gestorCamionero.obtenerCamionerosLibres(fecha, horaInicio, horaEntrega);
+        List<CamioneroDTO> camionerosLibres = gestorCamionero.obtenerCamionerosLibres(fechaEntrega, horaInicio, horaEntrega);
        
         if(camionerosLibres.size() < camiones.size()) {
             throw new GestionEntregaException("no hay camioneros libres en ese horario.");
@@ -60,6 +60,7 @@ public class GestorOrdenEntrega {
         OrdenEntregaDTO orden = crearOrdenEntrega(pedido, asignaciones, fecha, horaInicio, fechaEntrega, horaEntrega);
         
         OrdenEntregaDTO ordenAlmacenada = ordenEntregaBO.guardarOrdenEntrega(orden);
+        guardarPedidoProgramado(pedido.getIdPedido(), "PROGRAMADO");
                 
         gestorCamion.limpiarSeleccion();
         return ordenAlmacenada;

@@ -86,7 +86,7 @@ public class CamionDAO implements ICamionDAO {
         for(int i = 0; i < ordenesEnHorario.size(); i++) {
             List<AsignacionTransporte> asignaciones = ordenesEnHorario.get(i).getAsignaciones();
             for(int j= 0; j<asignaciones.size(); j++) {
-                if(asignaciones.get(i).getCamion().getIdCamion() == camion.getIdCamion()) {
+                if(asignaciones.get(j).getCamion().getIdCamion() == camion.getIdCamion()) {
                     return true;
                 }
             }

@@ -74,7 +74,7 @@ public class CamioneroDAO implements ICamioneroDAO {
         for(int i = 0; i < ordenesEnHorario.size(); i++) {
             List<AsignacionTransporte> asignaciones = ordenesEnHorario.get(i).getAsignaciones();
             for(int j= 0; j<asignaciones.size(); j++) {
-                if(asignaciones.get(i).getCamionero().getIdCamionero() == camionero.getIdCamionero()) {
+                if(asignaciones.get(j).getCamionero().getIdCamionero() == camionero.getIdCamionero()) {
                     return true;
                 }
             }

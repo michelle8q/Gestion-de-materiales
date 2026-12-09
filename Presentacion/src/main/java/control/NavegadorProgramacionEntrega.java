@@ -49,10 +49,10 @@ public class NavegadorProgramacionEntrega {
         navegadorPrincipal.cambiarPanel(programacionEntrega);   
     }        
     
-    public void mostrarEntregaProgramada() {
-        entregaConfirmada = new BC_EntregaConfirmada(navegadorPrincipal.framePrincipal, this);
-               
-        entregaConfirmada.setVisible(true);    
+    public void mostrarEntregaProgramada(OrdenEntregaDTO orden) {
+        entregaConfirmada = new BC_EntregaConfirmada(navegadorPrincipal.framePrincipal, this, orden);              
+        entregaConfirmada.setVisible(true);   
+        mostrarListaPedidosConfirmados();
     }         
     
     public void mostrarMenuPrincipal() {

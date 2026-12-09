@@ -5,7 +5,12 @@
 package pantallasProgramarEntrega;
 
 import control.NavegadorProgramacionEntrega;
+import dtos.AsignacionTransporteDTO;
+import dtos.CamioneroDTO;
+import dtos.OrdenEntregaDTO;
 import dtos.PedidoSeleccionadoDTO;
+import java.text.SimpleDateFormat;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -18,11 +23,42 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
     /**
      * Creates new form BC_EntregaConfirmada
      */
-    public BC_EntregaConfirmada(java.awt.Frame parent, NavegadorProgramacionEntrega navegador) {
+    public BC_EntregaConfirmada(java.awt.Frame parent, NavegadorProgramacionEntrega navegador, OrdenEntregaDTO orden) {
         super(parent, true);
         initComponents();
         setLocationRelativeTo(parent);
         this.navegador = navegador;
+        cargarOrden(orden);
+    }
+    
+    private void cargarOrden(OrdenEntregaDTO orden) {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new Object[]{"Orden", "Vehiculo", "Camionero", "Fecha", "Horario"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        if (orden != null && orden.getAsignaciones() != null) {
+            String fecha = new SimpleDateFormat("dd/MM/yyyy").format(orden.getFechaEntrega());
+            String horario = orden.getHoraInicio() + " - " + orden.getHoraEntrega();
+
+            for (int i = 0; i < orden.getAsignaciones().size(); i++) {
+                AsignacionTransporteDTO asignacion = orden.getAsignaciones().get(i);
+                CamioneroDTO camionero = asignacion.getCamionero();
+
+                modelo.addRow(new Object[]{
+                    orden.getIdOrdenEntrega(),
+                    asignacion.getCamion().getIdCamion(),
+                    camionero.getNombre() + " " + camionero.getApellidoPaterno(),
+                    fecha,
+                    horario
+                });
+            }
+        }
+
+        jTable1.setModel(modelo);
     }
 
     /**
@@ -109,7 +145,6 @@ public class BC_EntregaConfirmada extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegresarPedidosConfirmadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarPedidosConfirmadosActionPerformed
-        navegador.mostrarListaPedidosConfirmados();
         dispose();
     }//GEN-LAST:event_btnRegresarPedidosConfirmadosActionPerformed
 

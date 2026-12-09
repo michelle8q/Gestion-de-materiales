@@ -7,6 +7,7 @@ package pantallasProgramarEntrega;
 import control.NavegadorProgramacionEntrega;
 import dtos.CamionDTO;
 import dtos.DireccionDTO;
+import dtos.OrdenEntregaDTO;
 import dtos.PedidoSeleccionadoDTO;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
@@ -243,7 +244,6 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnConfirmarEntregaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarEntregaActionPerformed
-        navegador.mostrarEntregaProgramada();
         confirmarEntrega();
     }//GEN-LAST:event_btnConfirmarEntregaActionPerformed
  
@@ -257,7 +257,8 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
         }
 
         Date fechaEntrega = Date.from(fechaSeleccionada.getFecha().atStartOfDay(ZoneId.systemDefault()).toInstant());
-
+        OrdenEntregaDTO orden = null;
+        
         try {
             navegador.confirmarEntrega(pedidoSeleccionado.getPedido(), obtenerCamionesSeleccionados(), new Date(),
                     horarioSeleccionado.getHoraInicio(), fechaEntrega, horarioSeleccionado.getHoraFin(), pesoTotalPedido);
@@ -266,7 +267,7 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
             return;
         }
 
-        navegador.mostrarEntregaProgramada();
+        navegador.mostrarEntregaProgramada(orden);
     }
     
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
