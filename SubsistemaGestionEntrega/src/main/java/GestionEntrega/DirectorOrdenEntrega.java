@@ -28,9 +28,10 @@ public class DirectorOrdenEntrega {
     public void construirOrdenProgramada(PedidoDTO pedido, List<AsignacionTransporteDTO> asignaciones, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega) {
         builder.reset();
         builder.conPedido(pedido);
+        builder.conDireccion(pedido.getDireccion());
         builder.conAsignaciones(asignaciones);
         builder.conFechas(fecha, fechaEntrega);
-        builder.conHorario(horaInicio, horaInicio);
+        builder.conHorario(horaInicio, horaEntrega);
         builder.conEstado("PROGRAMADA");
     }
 }

@@ -5,6 +5,7 @@
 package GestionEntrega;
 
 import dtos.AsignacionTransporteDTO;
+import dtos.DireccionDTO;
 import dtos.PedidoDTO;
 import java.time.LocalTime;
 import java.util.Date;
@@ -19,6 +20,7 @@ public interface IOrdenEntregaBuilder {
     void conPedido(PedidoDTO pedido);
     void conAsignaciones(List<AsignacionTransporteDTO> asignaciones);
     void conFechas(Date fecha, Date fechaEntrega);
-    void conHorario(LocalTime horaInicio, LocalTime horaFin);
+    void conHorario(LocalTime horaInicio, LocalTime horaEntrega);
     void conEstado(String estado);
+    void conDireccion(DireccionDTO direccion);
 }

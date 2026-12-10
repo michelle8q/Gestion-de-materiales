@@ -5,6 +5,7 @@
 package GestionEntrega;
 
 import dtos.AsignacionTransporteDTO;
+import dtos.DireccionDTO;
 import dtos.OrdenEntregaDTO;
 import dtos.PedidoDTO;
 import excepciones.GestionEntregaException;
@@ -24,6 +25,7 @@ public class OrdenEntregaBuilder implements IOrdenEntregaBuilder {
     private LocalTime horaInicio;
     private LocalTime horaEntrega;
     private String estado;
+    private DireccionDTO direccion;
     
     @Override
     public void reset() {
@@ -34,6 +36,7 @@ public class OrdenEntregaBuilder implements IOrdenEntregaBuilder {
         horaInicio = null;
         horaEntrega = null;
         estado = null;
+        direccion = null;
     }
 
     @Override
@@ -53,7 +56,7 @@ public class OrdenEntregaBuilder implements IOrdenEntregaBuilder {
     }
 
     @Override
-    public void conHorario(LocalTime horaInicio, LocalTime horaFin) {
+    public void conHorario(LocalTime horaInicio, LocalTime horaEntrega) {
         this.horaInicio = horaInicio;
         this.horaEntrega = horaEntrega;
     }
@@ -63,10 +66,16 @@ public class OrdenEntregaBuilder implements IOrdenEntregaBuilder {
         this.estado = estado;
     }
     
+    @Override
+    public void conDireccion(DireccionDTO direccion) {
+        this.direccion = direccion;
+    }    
+    
     public OrdenEntregaDTO obtenerResultado() {
-        if(pedido == null || asignaciones ==null || asignaciones.isEmpty() || horaInicio == null || fechaEntrega == null || horaEntrega ==null) {
+        if(pedido == null || asignaciones ==null || asignaciones.isEmpty() || horaInicio == null || fechaEntrega == null || horaEntrega ==null || direccion == null) {
             throw new GestionEntregaException("Faltan datos para crear la orden de entrega");
         }
-        return new OrdenEntregaDTO(0, pedido, asignaciones, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), estado);        
+   
+        return new OrdenEntregaDTO(0, pedido, asignaciones, fecha, fechaEntrega, horaInicio, horaEntrega, direccion, estado);        
     }   
 }
