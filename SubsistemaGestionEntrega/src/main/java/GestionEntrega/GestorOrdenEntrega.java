@@ -159,7 +159,11 @@ public class GestorOrdenEntrega {
     }
     
     private OrdenEntregaDTO crearOrdenEntrega(PedidoDTO pedido, List<AsignacionTransporteDTO> asignaciones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega) {
-        return new OrdenEntregaDTO(0, pedido, asignaciones, fecha, fechaEntrega, horaInicio, horaEntrega, pedido.getDireccion(), "PROGRAMADA");
+        OrdenEntregaBuilder builder = new OrdenEntregaBuilder();
+        DirectorOrdenEntrega director = new DirectorOrdenEntrega(builder);
+        director.construirOrdenProgramada(pedido, asignaciones, fecha, fechaEntrega, horaInicio, horaEntrega);
+        
+        return builder.obtenerResultado();
     }
     
     private Boolean guardarPedidoProgramado(int idPedido, String estado) {

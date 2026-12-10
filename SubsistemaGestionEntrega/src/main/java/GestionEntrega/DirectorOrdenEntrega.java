@@ -25,7 +25,7 @@ public class DirectorOrdenEntrega {
         this.builder = builder;
     }
     
-    public void construirOrdenProgramada(PedidoDTO pedido, List<AsignacionTransporteDTO> asignaciones, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega, String estado) {
+    public void construirOrdenProgramada(PedidoDTO pedido, List<AsignacionTransporteDTO> asignaciones, Date fecha, Date fechaEntrega, LocalTime horaInicio, LocalTime horaEntrega) {
         builder.reset();
         builder.conPedido(pedido);
         builder.conAsignaciones(asignaciones);
