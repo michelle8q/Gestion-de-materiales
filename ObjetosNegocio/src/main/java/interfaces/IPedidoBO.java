@@ -18,5 +18,5 @@ public interface IPedidoBO {
     PedidoDTO consultarPedido(int idPedido) throws NegocioException;
     List<PedidoDTO> consultarPedidosConfirmados() throws NegocioException;
     Boolean guardarPedidoProgramado(int idPedido, String estado) throws NegocioException;
-    PedidoDTO consultarPedidoPorTelefono(String telefono) throws NegocioException;
+    List<PedidoDTO> consultarPedidoPorTelefono(String telefono) throws NegocioException;
 }

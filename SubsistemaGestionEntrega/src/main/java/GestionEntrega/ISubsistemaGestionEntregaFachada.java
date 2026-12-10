@@ -23,5 +23,5 @@ public interface ISubsistemaGestionEntregaFachada {
     OrdenEntregaDTO confirmarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal);
     List<CamionDTO> obtenerCamionesLibres(Date fecha, LocalTime horaInicio, LocalTime horaFin);
     PedidoSeleccionadoDTO seleccionarPedido(int idPedido);
-    PedidoDTO buscarPedidoPorTelefono(String telefono);
+    List<PedidoDTO> buscarPedidoPorTelefono(String telefono);
 }

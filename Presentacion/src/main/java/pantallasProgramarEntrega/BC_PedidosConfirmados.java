@@ -80,14 +80,14 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
         tblPedidos.setForeground(new java.awt.Color(0, 0, 0));
         tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Folio", "Cliente", "Telefono", "Vehiculo", "Materiales", "Peso total", "Estado"
+                "Folio", "Cliente", "Telefono", "Materiales", "Estado"
             }
         ));
         tblPedidos.setRowHeight(45);
@@ -182,14 +182,15 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
         String telefono = txtBuscar.getText().trim();
-        List<PedidoDTO> pedidos = new ArrayList<>();
+        if(telefono.isEmpty()) {
+           cargarPedidos(navegador.obtenerPedidosSinEntregaProgramada());
+           return;
+        }
         try {
-            PedidoDTO pedido = navegador.buscarPedidoPorTelefono(telefono);
-            pedidos.add(pedido);
+            cargarPedidos(navegador.buscarPedidoPorTelefono(telefono));
         } catch (RuntimeException e){
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
-        cargarPedidos(pedidos);
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     public void cargarPedidos(List<PedidoDTO> pedidos) {
@@ -234,10 +235,8 @@ public class BC_PedidosConfirmados extends javax.swing.JPanel {
                 pedido.getIdPedido(),
                 nombreCliente,
                 telefono,
-                "Pendiente",
                 materiales,
-                //pedido.getPesoTotal() + " kg",
-                "Sin programar"
+                pedido.getEstado()
             });
         }
 }

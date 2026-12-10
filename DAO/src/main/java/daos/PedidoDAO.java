@@ -61,14 +61,15 @@ public class PedidoDAO implements IPedidoDAO {
     }
 
     @Override
-    public Pedido consultarPedidoPorTelefono(String telefono) throws PersistenciaException {
-        Pedido pedido = Almacen.consultarPedidoPorTelefono(telefono);
+    public List<Pedido> consultarPedidoPorTelefono(String telefono) throws PersistenciaException {
+        List<Pedido> pedidos = Almacen.consultarPedidoPorTelefono(telefono);
 
-        if(pedido == null) {
-           throw new PersistenciaException("No se encontro el pedido con el telefono ingresado");
+        if(pedidos.isEmpty()) {
+           throw new PersistenciaException("No se encontraron pedidos con el telefono ingresado");
         }
         
-        return pedido;       }
+        return pedidos;       
+    }
 
     @Override
     public Pedido cambiarEstadoPedido(int idPedido, String estado) throws PersistenciaException {
