@@ -430,6 +430,11 @@ public class BC_ProgramacionEntrega extends javax.swing.JPanel {
 
         List<CamionDTO> camionesDisponibles = navegador.obtenerCamionesLibres(fechaDate, horaInicio, horaFin);
         cargarTablaCamiones(camionesDisponibles);
+
+        if (camionesDisponibles == null || camionesDisponibles.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No hay vehiculos disponibles para este horario. Seleccione otro horario.", 
+                    "No hay camiones disponibles", JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 
     private class RangoFechas {

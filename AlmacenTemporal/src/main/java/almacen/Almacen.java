@@ -75,6 +75,19 @@ public class Almacen {
 
         ordenesEntrega.add(new OrdenEntrega(1, pedidoProgramado, asignaciones, hoy, manana,
         LocalTime.of(8, 0), LocalTime.of(12, 0), direcciones.get(0), "PROGRAMADA"));
+        
+        List<DetallePedido> detallesProgramadoCompleto = new ArrayList<>();
+        detallesProgramadoCompleto.add(new DetallePedido(materiales.get(3), 40, 48f, 1920f));
+        Pedido pedidoProgramadoCompleto = new Pedido(3, "DOMICILIO", hoy, "PROGRAMADO", 1920f, clientes.get(0), detallesProgramadoCompleto, direcciones.get(0));
+        pedidos.add(pedidoProgramadoCompleto);
+
+        List<AsignacionTransporte> asignacionesCompletas = new ArrayList<>();
+        asignacionesCompletas.add(new AsignacionTransporte(camiones.get(0), camioneros.get(0)));
+        asignacionesCompletas.add(new AsignacionTransporte(camiones.get(1), camioneros.get(1)));
+        asignacionesCompletas.add(new AsignacionTransporte(camiones.get(2), camioneros.get(2)));
+
+        ordenesEntrega.add(new OrdenEntrega(2, pedidoProgramadoCompleto, asignacionesCompletas, hoy, manana,
+        LocalTime.of(12, 0), LocalTime.of(16, 0), direcciones.get(0), "PROGRAMADA"));
     }
     
     public static Cliente obtenerCliente() {

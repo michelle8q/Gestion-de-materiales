@@ -83,7 +83,7 @@ public class OrdenEntregaDAOTest {
     @Test
     public void camionNoTieneEmpalmeApareceLibre() {
        Date manana = Date.from(LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
-        List<Camion> camionesLibres = CamionDAO.getInstance().obtenerCamionesLibres(manana, LocalTime.of(12,0), LocalTime.of(13,0));
+        List<Camion> camionesLibres = CamionDAO.getInstance().obtenerCamionesLibres(manana, LocalTime.of(16,0), LocalTime.of(17,0));
         assertTrue(contieneCamion(camionesLibres, 2));
     }
 }
