@@ -87,9 +87,13 @@ public class GestorOrdenEntrega {
         
         for(int i = 0; i< camiones.size(); i++) {
             CamioneroDTO camioneroLibre = tomarSiguienteCamionero(camionerosLibres);
-            asignaciones.add(new AsignacionTransporteDTO(camiones.get(i), camioneroLibre));
+            asignaciones.add(crearAsignacion(camiones.get(i), camioneroLibre));
         }
         return asignaciones;
+    }
+    
+    private AsignacionTransporteDTO crearAsignacion(CamionDTO camion, CamioneroDTO camionero) {
+        return new AsignacionTransporteDTO(camion, camionero);
     }
     
     private CamioneroDTO tomarSiguienteCamionero( List<CamioneroDTO> libres) {
