@@ -27,6 +27,10 @@ public class GestorCamion {
     }
     
     public void validarCapacidadSuficiente(List<CamionDTO> camiones, float pesoTotal) {
+        if(camiones == null || camiones.isEmpty()) {
+           throw new GestionEntregaException("selecciona minimo un camion");
+        }
+        
         float capacidadCamion = 0;
         for(int i = 0; i < camiones.size(); i++) {
             capacidadCamion += camiones.get(i).getCapacidad();

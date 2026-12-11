@@ -28,30 +28,17 @@ import objetosNegocio.PedidoBO;
 public class GestorOrdenEntrega {
     private IOrdenEntregaBO ordenEntregaBO;
     private IPedidoBO pedidoBO;
-    private GestorCamion gestorCamion;
-    private GestorCamionero gestorCamionero;
 
-    public GestorOrdenEntrega(GestorCamion gestorCamion, GestorCamionero gestorCamionero) {
+    public GestorOrdenEntrega() {
         this.ordenEntregaBO = OrdenEntregaBO.getInstance();
-        this.pedidoBO = PedidoBO.getInstance();
-        this.gestorCamion = gestorCamion;
-        this.gestorCamionero = gestorCamionero;  
+        this.pedidoBO = PedidoBO.getInstance(); 
     }
     
-    public OrdenEntregaDTO confimarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
+    public OrdenEntregaDTO confimarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, List<CamionDTO> camionesLibres, List<CamioneroDTO> camionerosLibres, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
         if(pedido == null) {
             throw new GestionEntregaException("No hay un pedido seleccionado");
         }        
-        if(camiones == null || camiones.isEmpty()) {
-           throw new GestionEntregaException("selecciona minimo un camion");
-        }
-                
-        List<CamionDTO> camionesLibres = gestorCamion.obtenerCamionesLibres(fechaEntrega, horaInicio, horaEntrega);            
-        gestorCamion.validarCapacidadSuficiente(camiones, pesoTotal);
-        validarCamionesLibres(camiones, camionesLibres);   
-        
-        List<CamioneroDTO> camionerosLibres = gestorCamionero.obtenerCamionerosLibres(fechaEntrega, horaInicio, horaEntrega);
-       
+                       
         if(camionerosLibres.size() < camiones.size()) {
             throw new GestionEntregaException("no hay camioneros libres en ese horario.");
         }
@@ -62,7 +49,6 @@ public class GestorOrdenEntrega {
         OrdenEntregaDTO ordenAlmacenada = ordenEntregaBO.guardarOrdenEntrega(orden);
         guardarPedidoProgramado(pedido.getIdPedido(), "PROGRAMADO");
                 
-        gestorCamion.limpiarSeleccion();
         return ordenAlmacenada;
         
     }
@@ -132,7 +118,6 @@ public class GestorOrdenEntrega {
         if(pedido == null) {
             throw new GestionEntregaException("No se encontro el pedido");
         }
-        gestorCamion.limpiarSeleccion();
         return new PedidoSeleccionadoDTO(pedido, calcularPesoTotalMateriales(pedido));
     }
     

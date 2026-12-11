@@ -36,5 +36,9 @@ public class ControlValidaciones {
             return null;
         }
     }
+    
+    public static boolean vlidarSeleccion(Object seleccion) {
+        return seleccion != null;
+    }
 
 }

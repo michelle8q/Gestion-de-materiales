@@ -30,7 +30,7 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
     public SubsistemaGestionEntregaFachada() {
         gestorCamion = new GestorCamion();
         gestorCamionero = new GestorCamionero();
-        gestorOrdenEntrega = new GestorOrdenEntrega(gestorCamion, gestorCamionero);
+        gestorOrdenEntrega = new GestorOrdenEntrega();
     }
     
     @Override
@@ -50,7 +50,13 @@ public class SubsistemaGestionEntregaFachada implements ISubsistemaGestionEntreg
 
     @Override
     public OrdenEntregaDTO confirmarOrdenEntrega(PedidoDTO pedido, List<CamionDTO> camiones, Date fecha, LocalTime horaInicio, Date fechaEntrega, LocalTime horaEntrega, float pesoTotal) {
-        return gestorOrdenEntrega.confimarOrdenEntrega(pedido, camiones, fecha, horaInicio, fechaEntrega, horaEntrega, pesoTotal);
+        gestorCamion.validarCapacidadSuficiente(camiones, pesoTotal);
+        List<CamionDTO> camionesLibres = gestorCamion.obtenerCamionesLibres(fecha, horaInicio, horaEntrega);
+        List<CamioneroDTO> camionerosLibres = gestorCamionero.obtenerCamionerosLibres(fecha, horaInicio, horaEntrega);
+        
+        OrdenEntregaDTO ordenCreada = gestorOrdenEntrega.confimarOrdenEntrega(pedido, camiones,camionesLibres, camionerosLibres, fecha, horaInicio, fechaEntrega, horaEntrega, pesoTotal);
+        gestorCamion.limpiarSeleccion();
+        return ordenCreada;
     }
 
     @Override
